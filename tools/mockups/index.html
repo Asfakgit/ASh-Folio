@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=390, initial-scale=1" />
+<title>App screen mockups (demo data)</title>
+<!--
+  Mobile screen mockups for the portfolio, recreated with DEMO data (no real users or balances).
+  Open with ?s=<screen-id> to show one screen at 390x844. Render all with: node tools/mockups/render.mjs
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow: hidden; background: #000; }
+  .screen { display: none; width: 390px; height: 844px; position: relative; overflow: hidden; }
+  .screen.on { display: flex; flex-direction: column; }
+  .status { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px 0 30px; font: 600 15px 'Inter', sans-serif; color: #fff; flex-shrink: 0; }
+  .status .r { display: flex; gap: 6px; align-items: center; }
+  .bar { display: inline-block; width: 17px; height: 11px; border-radius: 3px; border: 1.5px solid #fff; position: relative; }
+  .bar::after { content: ''; position: absolute; inset: 1.5px 3px 1.5px 1.5px; background: #fff; border-radius: 1px; }
+  .sig { display: flex; gap: 2px; align-items: flex-end; height: 11px; }
+  .sig i { width: 3px; background: #fff; border-radius: 1px; }
+  .home { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: rgba(255,255,255,.85); }
+
+  /* ================= ASH FLOW ================= */
+  .af { background: radial-gradient(circle at 50% -20%, #1C2638 0%, #0C1017 60%, #07090E 100%); color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; }
+  .af .top { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px 12px; }
+  .af .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; letter-spacing: .02em; }
+  .af .brand img { height: 26px; }
+  .af .ib { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.12); background: rgba(28,28,30,.75); color: #8E8E93; position: relative; }
+  .af .ib.g { color: #34C759; border-color: rgba(52,199,89,.35); background: rgba(52,199,89,.12); }
+  .af .dotb { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #FF3B30; font-size: 10px; font-weight: 800; display: grid; place-items: center; border: 2px solid #0C1017; }
+  .af h1 { font-size: 26px; font-weight: 800; letter-spacing: -.03em; padding: 0 16px; }
+  .af .sub { color: #8E8E93; font-size: 13px; font-weight: 500; padding: 2px 16px 0; }
+  .af .tabs { display: flex; gap: 6px; margin: 14px 16px 12px; padding: 4px; border-radius: 12px; background: rgba(28,28,30,.75); border: 1px solid rgba(255,255,255,.1); }
+  .af .tab { flex: 1; text-align: center; padding: 8px 0; border-radius: 9px; font-size: 13px; font-weight: 700; color: #8E8E93; position: relative; }
+  .af .tab.on { background: linear-gradient(135deg,#34C759,#248A3D); color: #fff; box-shadow: 0 4px 14px rgba(52,199,89,.3); }
+  .af .tab .n { display: inline-grid; place-items: center; min-width: 17px; height: 17px; border-radius: 9px; background: #FF3B30; color: #fff; font-size: 10px; margin-left: 5px; padding: 0 4px; }
+  .af .search { margin: 0 16px 12px; height: 42px; border-radius: 10px; background: rgba(44,44,46,.6); border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; gap: 10px; padding: 0 14px; color: #636366; font-size: 14px; }
+  .af .card { margin: 0 16px; border-radius: 12px; background: linear-gradient(145deg, rgba(28,28,30,.85), rgba(18,18,20,.95)); border: 1px solid rgba(255,255,255,.1); }
+  .af .notif { margin: 0 16px 12px; padding: 12px 14px; border-radius: 12px; display: flex; gap: 12px; align-items: center; background: rgba(52,199,89,.1); border: 1px solid rgba(52,199,89,.28); }
+  .af .notif b { font-size: 13px; display: block; }
+  .af .notif span { font-size: 11.5px; color: #8E8E93; }
+  .af .btn { padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; background: linear-gradient(135deg,#34C759,#248A3D); color: #fff; white-space: nowrap; }
+  .af .btn.ghost { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: #fff; }
+  .af .row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .af .row:last-child { border-bottom: none; }
+  .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 17px; position: relative; flex-shrink: 0; }
+  .av.sm { width: 34px; height: 34px; font-size: 13px; }
+  .av .on { position: absolute; right: 0; bottom: 1px; width: 12px; height: 12px; border-radius: 50%; background: #34C759; border: 2.5px solid #121214; }
+  .c1 { background: linear-gradient(135deg,#34C759,#1f7a39); } .c2 { background: linear-gradient(135deg,#0A84FF,#0056B3); } .c3 { background: linear-gradient(135deg,#BF5AF2,#7d2fb0); } .c4 { background: linear-gradient(135deg,#FF9F0A,#c76a00); } .c5 { background: linear-gradient(135deg,#FF375F,#b0213f); } .c6 { background: linear-gradient(135deg,#5AC8FA,#1f8ab8); }
+  .af .meta { flex: 1; min-width: 0; }
+  .af .meta b { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .af .meta p { font-size: 13px; color: #8E8E93; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .af .meta p.typing { color: #34C759; font-weight: 600; }
+  .af .side { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .af .time { font-size: 11.5px; color: #8E8E93; }
+  .af .time.g { color: #34C759; font-weight: 700; }
+  .af .badge { min-width: 21px; height: 21px; padding: 0 6px; border-radius: 11px; background: #34C759; color: #000; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+  .af .grp { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; padding: 2px 6px; border-radius: 5px; background: rgba(10,132,255,.16); color: #5AC8FA; border: 1px solid rgba(10,132,255,.3); }
+  .af .fab { position: absolute; right: 18px; bottom: 34px; height: 52px; padding: 0 20px; border-radius: 16px; display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; background: linear-gradient(135deg,#34C759,#248A3D); box-shadow: 0 10px 30px rgba(52,199,89,.4); }
+  .af .sect { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #8E8E93; padding: 4px 18px 8px; display: flex; justify-content: space-between; }
+
+  /* conversation */
+  .af .chathead { display: flex; align-items: center; gap: 10px; padding: 6px 14px 12px; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(12,16,23,.7); }
+  .af .chathead .meta b { font-size: 16px; }
+  .af .msgs { flex: 1; padding: 14px 14px 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .af .day { align-self: center; font-size: 11px; font-weight: 700; color: #8E8E93; padding: 4px 10px; border-radius: 8px; background: rgba(28,28,30,.8); border: 1px solid rgba(255,255,255,.08); margin: 4px 0; }
+  .af .m { max-width: 78%; padding: 9px 12px 7px; border-radius: 16px; font-size: 14px; line-height: 1.4; position: relative; }
+  .af .m .who { font-size: 11.5px; font-weight: 800; margin-bottom: 2px; }
+  .af .m .t { font-size: 10.5px; color: rgba(255,255,255,.55); text-align: right; margin-top: 3px; display: flex; gap: 4px; justify-content: flex-end; align-items: center; }
+  .af .in { align-self: flex-start; background: rgba(44,44,46,.85); border: 1px solid rgba(255,255,255,.08); border-bottom-left-radius: 5px; }
+  .af .out { align-self: flex-end; background: linear-gradient(135deg,#2fb352,#1f7a39); border-bottom-right-radius: 5px; }
+  .af .seen { align-self: flex-end; font-size: 11px; color: #8E8E93; font-weight: 600; margin-top: -2px; }
+  .af .tx { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; font-size: 12.5px; gap: 10px; }
+  .af .typingb { align-self: flex-start; display: flex; gap: 4px; padding: 12px 14px; border-radius: 16px; background: rgba(44,44,46,.85); border-bottom-left-radius: 5px; }
+  .af .typingb i { width: 7px; height: 7px; border-radius: 50%; background: #8E8E93; }
+  .af .typingb i:nth-child(2) { opacity: .6; } .af .typingb i:nth-child(3) { opacity: .35; }
+  .af .composer { display: flex; gap: 10px; align-items: center; padding: 10px 12px 30px; border-top: 1px solid rgba(255,255,255,.08); background: rgba(12,16,23,.85); }
+  .af .composer .in2 { flex: 1; height: 44px; border-radius: 22px; background: rgba(44,44,46,.7); border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; padding: 0 16px; color: #636366; font-size: 14px; }
+  .af .send { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg,#34C759,#248A3D); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(52,199,89,.4); }
+
+  /* requests */
+  .af .req { margin: 0 16px 10px; padding: 14px; border-radius: 12px; background: linear-gradient(145deg, rgba(28,28,30,.85), rgba(18,18,20,.95)); border: 1px solid rgba(255,255,255,.1); }
+  .af .req .top2 { display: flex; gap: 12px; align-items: center; }
+  .af .req .acts { display: flex; gap: 8px; margin-top: 12px; }
+  .af .req .acts div { flex: 1; text-align: center; padding: 9px 0; }
+  .af .pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+  .af .pill.g { color: #34C759; background: rgba(52,199,89,.12); border: 1px solid rgba(52,199,89,.28); }
+  .af .pill.y { color: #F5D77F; background: rgba(245,215,127,.1); border: 1px solid rgba(245,215,127,.28); }
+
+  /* audit */
+  .af .tl { padding: 4px 16px; position: relative; }
+  .af .tl::before { content: ''; position: absolute; left: 33px; top: 14px; bottom: 30px; width: 2px; background: linear-gradient(#34C759, rgba(52,199,89,.1)); }
+  .af .ev { display: flex; gap: 14px; margin-bottom: 14px; position: relative; }
+  .af .ev .dot { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: #121214; border: 2px solid #34C759; color: #34C759; z-index: 1; }
+  .af .ev .dot.b { border-color: #0A84FF; color: #0A84FF; }
+  .af .ev .body { flex: 1; padding: 12px; border-radius: 12px; background: linear-gradient(145deg, rgba(28,28,30,.85), rgba(18,18,20,.95)); border: 1px solid rgba(255,255,255,.1); }
+  .af .tag { font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 3px 7px; border-radius: 5px; }
+  .af .tag.c { background: rgba(52,199,89,.14); color: #34C759; } .af .tag.m { background: rgba(10,132,255,.16); color: #5AC8FA; }
+  .af .diff { margin-top: 8px; display: grid; gap: 5px; font-size: 12.5px; }
+  .af .diff div { display: flex; justify-content: space-between; padding: 6px 8px; border-radius: 7px; background: rgba(0,0,0,.25); }
+  .af .old { color: #FF6961; text-decoration: line-through; opacity: .8; }
+  .af .new { color: #34C759; font-weight: 800; }
+  .af .reason { margin-top: 8px; font-size: 12px; color: #c7c7cc; padding: 7px 9px; border-left: 2px solid #F5D77F; background: rgba(245,215,127,.06); border-radius: 0 7px 7px 0; }
+
+  /* ================= BOXY POS ================= */
+  .bx { background: #0b0f19; color: #f1f5f9; font-family: 'Inter', sans-serif; letter-spacing: -0.01em; }
+  .bx .top { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px 12px; }
+  .bx .brand { display: flex; align-items: center; gap: 10px; }
+  .bx .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .bx .brand b { font-size: 16px; font-weight: 800; display: block; }
+  .bx .brand small { font-size: 11px; color: #94a3b8; font-weight: 500; }
+  .bx .chipset { display: flex; gap: 6px; align-items: center; }
+  .bx .sync { font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 8px; background: rgba(245,184,61,.12); color: #F5B83D; border: 1px solid rgba(245,184,61,.3); display: flex; gap: 5px; align-items: center; }
+  .bx .sync i { width: 6px; height: 6px; border-radius: 50%; background: #F5B83D; }
+  .bx .sync.ok { background: rgba(34,197,94,.12); color: #4ade80; border-color: rgba(34,197,94,.3); } .bx .sync.ok i { background: #4ade80; }
+  .bx .search { margin: 0 16px 12px; height: 42px; border-radius: 12px; background: #131a2a; border: 1px solid #1e293b; display: flex; align-items: center; gap: 10px; padding: 0 14px; color: #64748b; font-size: 14px; }
+  .bx .cats { display: flex; gap: 8px; padding: 0 16px 12px; overflow: hidden; }
+  .bx .cat { padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; background: #131a2a; border: 1px solid #1e293b; color: #94a3b8; white-space: nowrap; }
+  .bx .cat.on { background: linear-gradient(135deg,#F5C451,#D99A1E); color: #111; border-color: transparent; }
+  .bx .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px; }
+  .bx .item { border-radius: 14px; padding: 12px; background: #131a2a; border: 1px solid #1e293b; position: relative; }
+  .bx .item .em { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; background: #1b2438; margin-bottom: 10px; }
+  .bx .item b { font-size: 14px; display: block; font-weight: 700; }
+  .bx .item small { font-size: 11.5px; color: #64748b; }
+  .bx .item .p { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #F5C451; }
+  .bx .item .q { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: #F5C451; color: #111; font-weight: 900; }
+  .bx .item.in { border-color: rgba(245,196,81,.55); box-shadow: 0 0 0 1px rgba(245,196,81,.25) inset; }
+  .bx .item .cnt { position: absolute; top: 10px; right: 10px; min-width: 22px; height: 22px; border-radius: 11px; background: #F5C451; color: #111; font-size: 12px; font-weight: 900; display: grid; place-items: center; padding: 0 6px; }
+  .bx .cart { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 30px; border-radius: 22px 22px 0 0; background: #111827; border-top: 1px solid #263248; box-shadow: 0 -20px 50px rgba(0,0,0,.6); }
+  .bx .cart .l { display: flex; justify-content: space-between; font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
+  .bx .cart .l b { color: #e2e8f0; }
+  .bx .pay { display: flex; gap: 8px; margin: 10px 0 12px; }
+  .bx .pay div { flex: 1; text-align: center; padding: 8px 0; border-radius: 10px; font-size: 12px; font-weight: 700; background: #131a2a; border: 1px solid #1e293b; color: #94a3b8; }
+  .bx .pay div.on { border-color: #F5C451; color: #F5C451; background: rgba(245,196,81,.08); }
+  .bx .charge { height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-weight: 800; font-size: 15px; background: linear-gradient(135deg,#F5C451,#D99A1E); color: #111; box-shadow: 0 10px 30px rgba(245,196,81,.3); }
+  .bx h2 { font-size: 22px; font-weight: 800; padding: 0 16px; letter-spacing: -.02em; }
+  .bx .muted { color: #94a3b8; font-size: 12.5px; padding: 2px 16px 12px; }
+  .bx .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px 12px; }
+  .bx .kpi { padding: 12px; border-radius: 14px; background: #131a2a; border: 1px solid #1e293b; }
+  .bx .kpi small { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #64748b; }
+  .bx .kpi b { display: block; font-size: 20px; font-weight: 800; margin-top: 4px; }
+  .bx .kpi .d { font-size: 11px; font-weight: 700; color: #4ade80; }
+  .bx .kpi.hl { background: linear-gradient(145deg, rgba(245,196,81,.16), rgba(19,26,42,1) 70%); border-color: rgba(245,196,81,.35); }
+  .bx .kpi.hl b { color: #F5C451; }
+  .bx .panel { margin: 0 16px 12px; padding: 14px; border-radius: 14px; background: #131a2a; border: 1px solid #1e293b; }
+  .bx .panel h3 { font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .bx .panel h3 span { font-size: 11px; color: #64748b; font-weight: 600; }
+  .bx .bars { display: flex; align-items: flex-end; gap: 7px; height: 96px; }
+  .bx .bars div { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(#F5C451, rgba(217,154,30,.35)); }
+  .bx .bars div.dim { background: #1e293b; }
+  .bx .xl { display: flex; gap: 7px; margin-top: 6px; } .bx .xl span { flex: 1; text-align: center; font-size: 10px; color: #64748b; }
+  .bx .li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #1e293b; font-size: 13px; }
+  .bx .li:last-child { border-bottom: none; }
+  .bx .warn { color: #f87171; font-weight: 700; font-size: 12px; }
+  .bx .ok { color: #4ade80; font-weight: 700; font-size: 12px; }
+  .bx .meter { height: 6px; border-radius: 4px; background: #1e293b; margin-top: 5px; overflow: hidden; } .bx .meter i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#ef4444,#f97316); }
+  .bx .dish { margin: 0 16px 12px; padding: 14px; border-radius: 16px; display: flex; gap: 12px; align-items: center; background: linear-gradient(145deg, rgba(245,196,81,.14), #131a2a 65%); border: 1px solid rgba(245,196,81,.35); }
+  .bx .dish .em { font-size: 30px; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: #1b2438; }
+  .bx .flow { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: #F5C451; margin-top: 4px; }
+  .bx .pie { width: 112px; height: 112px; border-radius: 50%; background: conic-gradient(#F5C451 0 45%, #60a5fa 45% 75%, #a78bfa 75% 100%); position: relative; flex-shrink: 0; }
+  .bx .pie::after { content: ''; position: absolute; inset: 22px; border-radius: 50%; background: #131a2a; }
+  .bx .leg { display: grid; gap: 8px; font-size: 12.5px; flex: 1; }
+  .bx .leg div { display: flex; justify-content: space-between; align-items: center; }
+  .bx .leg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
+  .bx .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; padding: 10px 18px 0; display: flex; justify-content: space-between; background: rgba(11,15,25,.95); border-top: 1px solid #1e293b; }
+  .bx .tabbar div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: #64748b; }
+  .bx .tabbar div.on { color: #F5C451; }
+
+  /* ================= ASH FLOW (real current UI) ================= */
+  .ar { background: #0a0a0b; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; }
+  .ar .hd { display: flex; align-items: center; gap: 10px; padding: 6px 14px 10px; }
+  .ar .lg { width: 38px; height: 38px; border-radius: 9px; background: #0f1f14; border: 1px solid #1f3a27; display: grid; place-items: center; }
+  .ar .lg img { width: 28px; }
+  .ar .hd .nm { flex: 1; } .ar .hd .nm b { font-size: 16px; font-weight: 800; display: block; letter-spacing: .01em; } .ar .hd .nm small { font-size: 12px; color: #34C759; font-weight: 700; }
+  .ar .ic { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #2c2c30; background: #141416; display: grid; place-items: center; color: #d1d1d6; }
+  .ar .ic.g { background: #0f3d1f; border-color: #1f6b37; color: #34C759; }
+  .ar .ttl { text-align: center; font-size: 27px; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(180deg,#fff,#9a9aa0); -webkit-background-clip: text; color: transparent; margin-top: 4px; }
+  .ar .quote { text-align: center; font-size: 13px; color: #8E8E93; padding: 2px 26px 12px; line-height: 1.4; }
+  .ar .box { margin: 0 12px 10px; border-radius: 10px; background: #121214; border: 1px solid #26262a; }
+  .ar .get { margin: 0 12px 10px; padding: 10px 12px; border-radius: 10px; display: flex; gap: 10px; align-items: center; background: linear-gradient(90deg, rgba(52,199,89,.12), rgba(52,199,89,.03)); border: 1px solid rgba(52,199,89,.45); }
+  .ar .get .ci { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #34C759; display: grid; place-items: center; color: #34C759; }
+  .ar .get small { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: #34C759; display: block; }
+  .ar .get b { font-size: 19px; font-weight: 800; }
+  .ar .sh { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+  .ar .sh .si { width: 26px; height: 26px; border-radius: 7px; background: #15233d; color: #5AC8FA; display: grid; place-items: center; }
+  .ar .sh b { flex: 1; font-size: 15px; font-weight: 800; }
+  .ar .gb { padding: 7px 11px; border-radius: 7px; background: #22c55e; color: #fff; font-size: 12.5px; font-weight: 800; }
+  .ar .th { display: flex; justify-content: space-between; padding: 7px 14px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #8E8E93; background: #18181b; border-top: 1px solid #26262a; border-bottom: 1px solid #26262a; }
+  .ar .tr { display: flex; align-items: center; gap: 10px; padding: 7px 14px; border-bottom: 1px solid #1c1c1f; font-size: 14px; font-weight: 600; }
+  .ar .tr:last-child { border-bottom: none; }
+  .ar .sq { width: 20px; height: 20px; border-radius: 5px; background: #123a1f; color: #34C759; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+  .ar .tr span.n { flex: 1; }
+  .ar .lent { font-size: 11.5px; font-weight: 700; color: #34C759; padding: 3px 7px; border-radius: 5px; border: 1px solid rgba(52,199,89,.5); background: rgba(52,199,89,.08); display: flex; gap: 10px; }
+  .ar .sect { display: flex; gap: 10px; align-items: center; padding: 14px 14px 4px; }
+  .ar .sect .si { width: 30px; height: 30px; border-radius: 8px; background: #0f3d1f; color: #34C759; display: grid; place-items: center; }
+  .ar .sect b { font-size: 17px; font-weight: 800; display: block; } .ar .sect small { font-size: 12px; color: #8E8E93; }
+  .ar .srch { margin: 8px 12px; height: 40px; border-radius: 9px; background: #18181b; border: 1px solid #2c2c30; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #8E8E93; font-size: 14px; }
+  /* reports */
+  .ar .rhd { display: flex; align-items: center; gap: 10px; padding: 8px 14px 12px; }
+  .ar .rhd b { flex: 1; font-size: 18px; font-weight: 800; }
+  .ar .viz { display: flex; gap: 14px; align-items: center; padding: 0 14px 12px; }
+  .ar .donut { width: 96px; height: 96px; border-radius: 50%; background: conic-gradient(#22c55e 0 100%); position: relative; flex-shrink: 0; }
+  .ar .donut::after { content: ''; position: absolute; inset: 15px; border-radius: 50%; background: #0a0a0b; }
+  .ar .donut i { position: absolute; left: 50%; top: 50%; width: 9px; height: 20px; margin: -10px 0 0 -4px; border-radius: 5px; background: #F5C451; z-index: 1; }
+  .ar .chart { flex: 1; height: 96px; position: relative; display: flex; align-items: flex-end; gap: 9px; padding: 0 6px; }
+  .ar .chart div { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(#34C759, #1c7a37); }
+  .ar .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ar .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px 10px; }
+  .ar .kc { padding: 10px; border-radius: 9px; border: 1px solid; }
+  .ar .kc.g { border-color: rgba(52,199,89,.45); background: linear-gradient(160deg, rgba(52,199,89,.1), #121214 70%); }
+  .ar .kc.r { border-color: rgba(255,69,58,.45); background: linear-gradient(160deg, rgba(255,69,58,.12), #121214 70%); }
+  .ar .kc .h { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; }
+  .ar .kc .h span { font-size: 9.5px; padding: 2px 6px; border-radius: 5px; border: 1px solid currentColor; }
+  .ar .kc b { display: block; font-size: 21px; font-weight: 800; margin-top: 5px; }
+  .ar .kc small { font-size: 10.5px; color: #8E8E93; }
+  .ar .lhs { margin: 0 12px 10px; padding: 10px 12px; border-radius: 9px; background: #121214; border: 1px solid #26262a; }
+  .ar .lhs .h { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+  .ar .lhs .h span { color: #34C759; font-size: 10px; padding: 2px 6px; border-radius: 5px; border: 1px solid rgba(52,199,89,.5); }
+  .ar .lhs .tk { height: 5px; border-radius: 3px; background: #34C759; margin: 9px 0 6px; box-shadow: 0 0 10px rgba(52,199,89,.6); }
+  .ar .lhs .lg2 { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; }
+  .ar .nt { margin: 0 12px 10px; padding: 11px 12px; border-radius: 10px; background: linear-gradient(160deg, #141a2a, #111114 60%); border: 1px solid #2a3350; }
+  .ar .nt .h { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+  .ar .nt .live { font-size: 10px; color: #5AC8FA; padding: 2px 7px; border-radius: 5px; border: 1px solid rgba(90,200,250,.45); background: rgba(90,200,250,.1); }
+  .ar .nt .ins { margin: 9px 0; padding: 8px 10px; border-radius: 8px; background: #0c1220; border: 1px solid #22304e; font-size: 13px; }
+  .ar .nt .ins b { color: #5AC8FA; }
+  .ar .nt .m3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+  .ar .nt .m3 div { padding: 8px; border-radius: 8px; background: #0e0e11; border: 1px solid #26262a; font-size: 10.5px; color: #8E8E93; font-weight: 700; }
+  .ar .nt .m3 b { display: block; font-size: 18px; margin-top: 3px; }
+  .ar .nt .m3 i { display: block; height: 3px; border-radius: 2px; margin-top: 5px; }
+  /* chat */
+  .ar .chd { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px; }
+  .ar .chd b { flex: 1; font-size: 19px; font-weight: 800; }
+  .ar .ctabs { display: flex; border-bottom: 1px solid #26262a; margin: 2px 0 4px; }
+  .ar .ctabs div { flex: 1; text-align: center; padding: 10px 0; font-size: 14px; font-weight: 700; color: #8E8E93; }
+  .ar .ctabs div.on { color: #34C759; box-shadow: inset 0 -2px 0 #34C759; }
+  .ar .ci { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+  .ar .ci.sel { background: #1a1a1d; border-radius: 10px; margin: 0 6px; padding: 10px 8px; }
+  .ar .ava { width: 42px; height: 42px; border-radius: 9px; background: #123a1f; color: #34C759; font-weight: 800; font-size: 14px; display: grid; place-items: center; flex-shrink: 0; position: relative; }
+  .ar .ava.p { background: linear-gradient(135deg,#3a1d24,#6b2836); color: #ffd0d8; font-size: 20px; }
+  .ar .ava .on { position: absolute; right: -2px; bottom: -2px; width: 11px; height: 11px; border-radius: 50%; background: #34C759; border: 2px solid #0a0a0b; }
+  .ar .ci .mt { flex: 1; min-width: 0; } .ar .ci .mt b { font-size: 15px; font-weight: 800; display: block; } .ar .ci .mt p { font-size: 13px; color: #8E8E93; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ar .ci .mt p.ty { color: #34C759; font-weight: 600; }
+  .ar .ci .sd { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; font-size: 12px; color: #8E8E93; }
+  .ar .ci .sd .g { color: #34C759; font-weight: 700; }
+  .ar .ub { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #34C759; color: #04140a; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+  .ar .newg { display: flex; gap: 8px; align-items: center; padding: 14px 16px; color: #34C759; font-weight: 800; font-size: 14px; }
+  .ar .cv { flex: 1; padding: 10px 14px 0; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+  .ar .conn { align-self: center; font-size: 12px; color: #9fe3b0; padding: 6px 12px; border-radius: 9px; background: rgba(52,199,89,.08); border: 1px solid rgba(52,199,89,.35); display: flex; gap: 6px; align-items: center; }
+  .ar .dy { align-self: center; font-size: 11.5px; font-weight: 700; color: #c7c7cc; padding: 3px 10px; border-radius: 7px; background: #1c1c1f; margin: 2px 0; }
+  .ar .bb { max-width: 76%; padding: 8px 13px; border-radius: 17px; font-size: 14.5px; line-height: 1.35; }
+  .ar .bo { align-self: flex-end; background: #22c55e; color: #fff; border-bottom-right-radius: 6px; }
+  .ar .bi { align-self: flex-start; background: #26262a; border-bottom-left-radius: 6px; }
+  .ar .tm { font-size: 11px; color: #8E8E93; margin-top: -3px; }
+  .ar .tm.r { align-self: flex-end; } .ar .tm.l { align-self: flex-start; }
+  .ar .ccomp { display: flex; gap: 10px; align-items: center; padding: 10px 12px 30px; border-top: 1px solid #1f1f22; }
+  .ar .ccomp .f { flex: 1; height: 42px; border-radius: 21px; background: #18181b; border: 1px solid #2c2c30; display: flex; align-items: center; padding: 0 16px; color: #636366; font-size: 14px; }
+  .ar .ccomp .s { width: 42px; height: 42px; border-radius: 50%; background: #22c55e; display: grid; place-items: center; }
+  /* features */
+  .ar .fc { margin: 0 12px 10px; padding: 12px; border-radius: 12px; background: #121214; border: 1px solid #26262a; display: flex; gap: 12px; }
+  .ar .fc .art { width: 92px; height: 70px; border-radius: 9px; flex-shrink: 0; position: relative; overflow: hidden; border: 1px solid #2a2a2e; }
+  .ar .fc b { font-size: 15px; font-weight: 800; display: block; }
+  .ar .fc .on2 { display: inline-flex; gap: 4px; align-items: center; font-size: 11px; font-weight: 800; color: #34C759; padding: 2px 7px; border-radius: 5px; border: 1px solid rgba(52,199,89,.5); margin: 4px 0; }
+  .ar .fc p { font-size: 12.5px; color: #a1a1a6; line-height: 1.35; }
+  .ar .fc .dt { font-size: 12.5px; color: #34C759; font-weight: 800; margin-top: 4px; }
+  /* settings */
+  .ar .seg { display: flex; margin: 0 12px 10px; padding: 4px; border-radius: 10px; background: #121214; border: 1px solid #26262a; }
+  .ar .seg div { flex: 1; text-align: center; padding: 8px 0; border-radius: 7px; font-size: 13px; font-weight: 700; color: #8E8E93; }
+  .ar .seg div.on { background: #1f1f23; color: #fff; border: 1px solid #34343a; }
+  .ar .seg.g div.on { background: #22c55e; color: #fff; border-color: transparent; }
+  .ar .st { margin: 0 12px 10px; padding: 12px; border-radius: 10px; background: #121214; border: 1px solid #26262a; }
+  .ar .st .r { display: flex; align-items: center; gap: 10px; }
+  .ar .st .r b { font-size: 15px; font-weight: 800; display: block; } .ar .st .r small { font-size: 12px; color: #8E8E93; }
+  .ar .tg { width: 42px; height: 25px; border-radius: 13px; background: #22c55e; position: relative; flex-shrink: 0; margin-left: auto; }
+  .ar .tg::after { content: ''; position: absolute; right: 3px; top: 3px; width: 19px; height: 19px; border-radius: 50%; background: #fff; }
+  .ar .days { display: flex; gap: 6px; margin-top: 10px; }
+  .ar .days div { flex: 1; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: #22c55e; }
+  .ar .days div.off { background: #1c1c1f; color: #8E8E93; border: 1px solid #2c2c30; }
+
+
+  /* ================= BOXY (real current UI) ================= */
+  .bq { background: #000; color: #fafafa; font-family: 'Inter', sans-serif; letter-spacing: -0.01em; --v: #7C1CF5; --v2: #a259ff; --line: #1f1f23; --card: #0b0b0d; }
+  .bq.desk { width: 1440px; height: 900px; flex-direction: row !important; }
+  .bq .sb { width: 236px; border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 14px 10px; flex-shrink: 0; }
+  .bq .sb .br { display: flex; gap: 10px; align-items: center; padding: 2px 8px 18px; }
+  .bq .sb .br img { width: 30px; height: 30px; border-radius: 8px; }
+  .bq .sb .br b { display: block; font-size: 15px; } .bq .sb .br small { color: #8b8b93; font-size: 12px; }
+  .bq .sb .gl { font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #6b6b73; padding: 10px 10px 6px; }
+  .bq .sb .it { display: flex; gap: 12px; align-items: center; padding: 9px 12px; border-radius: 9px; font-size: 14px; color: #b4b4bb; position: relative; }
+  .bq .sb .it.on { background: #121214; color: #fff; }
+  .bq .sb .it.on::before { content: ''; position: absolute; left: -10px; top: 8px; bottom: 8px; width: 2px; background: var(--v); border-radius: 2px; }
+  .bq .sb .it small { margin-left: auto; font-size: 10px; color: #6b6b73; }
+  .bq .sb .ft { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; }
+  .bq .sb .sync { display: flex; gap: 10px; align-items: center; padding: 6px 10px 14px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .bq .sb .sync .ic { width: 34px; height: 34px; border-radius: 9px; background: #121214; display: grid; place-items: center; }
+  .bq .sb .sync b { font-size: 14px; display: block; font-weight: 600; } .bq .sb .sync small { font-size: 12px; color: #8b8b93; }
+  .bq .sb .sync small i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; margin-right: 5px; }
+  .bq .av { width: 32px; height: 32px; border-radius: 50%; background: #1f1f23; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .bq .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .bq .tb { height: 60px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 16px; padding: 0 34px; font-size: 18px; font-weight: 700; }
+  .bq .tb .sp { flex: 1; }
+  .bq .vb { display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 9px; background: var(--v); color: #fff; font-weight: 600; font-size: 14px; }
+  .bq .ob { display: inline-flex; gap: 8px; align-items: center; padding: 9px 14px; border-radius: 9px; background: #121214; border: 1px solid #27272b; font-weight: 600; font-size: 13px; }
+  .bq .pg { padding: 26px 34px; flex: 1; overflow: hidden; }
+  .bq .pg h1 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+  .bq .pg .sub { font-size: 13px; color: #9b9ba3; margin-top: 2px; }
+  .bq .ph { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
+  .bq .k4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 20px; }
+  .bq .kc { padding: 18px 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+  .bq .kc small { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #b4b4bb; text-transform: uppercase; }
+  .bq .kc b { display: block; font-size: 24px; font-weight: 800; margin-top: 6px; }
+  .bq .pur { color: var(--v2) !important; } .bq .grn { color: #22c55e !important; } .bq .org { color: #f59e0b !important; } .bq .red { color: #ef4444 !important; }
+  .bq .fl { display: flex; gap: 8px; align-items: center; padding: 14px 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); margin-bottom: 20px; font-size: 13px; font-weight: 600; }
+  .bq .ch { padding: 6px 12px; border-radius: 8px; background: #1a1a1d; font-size: 13px; font-weight: 600; color: #c4c4cb; }
+  .bq .ch.on { background: var(--v); color: #fff; }
+  .bq .srch { display: flex; gap: 10px; align-items: center; height: 42px; padding: 0 14px; border-radius: 10px; background: var(--card); border: 1px solid #27272b; color: #77777f; font-size: 14px; }
+  .bq table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .bq .tw { border-radius: 14px; border: 1px solid var(--line); overflow: hidden; background: #050506; }
+  .bq th { text-align: left; font-size: 12.5px; font-weight: 600; color: #b4b4bb; padding: 13px 16px; border-bottom: 1px solid var(--line); background: #0b0b0d; }
+  .bq td { padding: 12px 16px; border-bottom: 1px solid #141417; vertical-align: middle; }
+  .bq tr:last-child td { border-bottom: none; }
+  .bq .inv { display: flex; gap: 10px; align-items: center; color: var(--v2); font-weight: 700; }
+  .bq .inv i { width: 30px; height: 30px; border-radius: 8px; background: #141418; display: grid; place-items: center; font-style: normal; font-size: 13px; }
+  .bq .dt b { display: block; font-size: 13px; } .bq .dt small { font-size: 11px; color: #8b8b93; }
+  .bq .mt { display: inline-flex; gap: 5px; align-items: center; padding: 3px 9px; border-radius: 999px; background: #1a1a1d; border: 1px solid #2a2a2e; font-size: 12px; color: #d4d4d8; }
+  .bq .mt::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #9b9ba3; }
+  .bq .stt { display: inline-flex; gap: 5px; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; color: #4ade80; background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.4); }
+  .bq .stt::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #22c55e; }
+  .bq .stt.lo { color: #fbbf24; background: rgba(251,191,36,.1); border-color: rgba(251,191,36,.4); } .bq .stt.lo::before { background: #fbbf24; }
+  .bq .stt.out { color: #f87171; background: rgba(248,113,113,.1); border-color: rgba(248,113,113,.4); } .bq .stt.out::before { background: #ef4444; }
+  .bq .tabs { display: inline-flex; gap: 4px; padding: 6px; border-radius: 14px; background: #0b0b0d; border: 1px solid var(--line); margin-bottom: 20px; }
+  .bq .tabs div { padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; color: #9b9ba3; display: flex; gap: 7px; align-items: center; }
+  .bq .tabs div.on { background: #17171a; color: var(--v2); }
+  .bq .thumb { width: 40px; height: 40px; border-radius: 10px; background: #141418; display: grid; place-items: center; font-size: 20px; }
+  .bq .qa { display: inline-flex; gap: 6px; } .bq .qa span { width: 28px; height: 28px; border-radius: 7px; background: #17171a; display: grid; place-items: center; color: #c4c4cb; font-weight: 700; }
+  .bq .code { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9b9ba3; }
+  .bq .bar2 { height: 5px; border-radius: 3px; background: #1a1a1d; width: 110px; overflow: hidden; margin-top: 5px; } .bq .bar2 i { display: block; height: 100%; background: var(--v); }
+  .bq .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .bq .mi { padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+  .bq .mi .im { height: 118px; border-radius: 10px; background: radial-gradient(circle at 50% 40%, #222 0%, #141416 70%); display: grid; place-items: center; font-size: 54px; margin-bottom: 10px; position: relative; }
+  .bq .mi .im em { position: absolute; top: 8px; right: 8px; font-style: normal; min-width: 24px; height: 24px; border-radius: 12px; background: var(--v); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+  .bq .mi b { font-size: 14px; display: block; }
+  .bq .mi .rw { display: flex; justify-content: space-between; align-items: center; } .bq .mi .rw small { font-size: 10px; font-weight: 700; color: #9b9ba3; letter-spacing: .05em; }
+  .bq .mi .pr { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; font-weight: 800; }
+  .bq .mi .pr span { width: 28px; height: 28px; border-radius: 8px; background: #17111f; color: var(--v2); display: grid; place-items: center; }
+  .bq .mi.sel { border-color: rgba(124,28,245,.7); box-shadow: 0 0 0 1px rgba(124,28,245,.35) inset; }
+  .bq .cartp { width: 360px; flex-shrink: 0; border-radius: 16px; background: var(--card); border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; }
+  .bq .ci { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #17171a; font-size: 13.5px; }
+  .bq .ci .q { display: inline-flex; gap: 8px; align-items: center; } .bq .ci .q span { width: 24px; height: 24px; border-radius: 6px; background: #17171a; display: grid; place-items: center; }
+  .bq .tot { display: flex; justify-content: space-between; font-size: 13px; color: #9b9ba3; padding: 4px 0; }
+  .bq .pay3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 12px 0; }
+  .bq .pay3 div { text-align: center; padding: 9px 0; border-radius: 9px; background: #121214; border: 1px solid #27272b; font-size: 13px; font-weight: 600; }
+  .bq .pay3 div.on { border-color: var(--v); color: var(--v2); background: rgba(124,28,245,.1); }
+  /* mobile */
+  .bq .mh { display: flex; align-items: center; gap: 14px; padding: 8px 18px 14px; font-size: 17px; font-weight: 700; }
+  .bq .mh .sp { flex: 1; }
+  .bq .mc { margin: 0 16px 12px; padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+  .bq .k2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px 12px; }
+  .bq .k2 .kc { padding: 14px; } .bq .k2 .kc small { text-transform: none; letter-spacing: 0; font-size: 12.5px; } .bq .k2 .kc b { font-size: 21px; margin: 12px 0 2px; }
+  .bq .k2 .kc p { font-size: 12px; color: #9b9ba3; }
+  .bq .kh { display: flex; justify-content: space-between; align-items: flex-start; }
+  .bq .ki { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; }
+  .bq .bars { display: flex; align-items: flex-end; gap: 10px; height: 110px; margin-top: 14px; }
+  .bq .bars div { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(var(--v2), rgba(124,28,245,.35)); }
+  .bq .bars div.dim { background: #1a1a1d; }
+  .bq .xl { display: flex; gap: 10px; margin-top: 6px; } .bq .xl span { flex: 1; text-align: center; font-size: 10.5px; color: #77777f; }
+  .bq .bt { position: absolute; left: 0; right: 0; bottom: 0; height: 80px; display: flex; justify-content: space-around; padding-top: 10px; border-top: 1px solid var(--line); background: #000; }
+  .bq .bt div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; color: #8b8b93; }
+  .bq .bt div.on { color: var(--v2); }
+  .bq .bt div.on svg { background: rgba(124,28,245,.18); border-radius: 9px; padding: 4px 10px; box-sizing: content-box; }
+  .bq .sheet { position: absolute; left: 0; right: 0; bottom: 0; top: 170px; border-radius: 22px 22px 0 0; background: #0b0b0d; border-top: 1px solid #27272b; padding: 10px 18px; }
+  .bq .grab { width: 40px; height: 4px; border-radius: 2px; background: #3a3a40; margin: 0 auto 14px; }
+  .bq .rc { background: #fff; color: #111; border-radius: 14px; padding: 20px 18px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.55; margin-top: 14px; }
+  .bq .rc .c { text-align: center; } .bq .rc .row { display: flex; justify-content: space-between; } .bq .rc hr { border: none; border-top: 1px dashed #aaa; margin: 9px 0; }
+
+
+  /* ================= ASH TRANS (real UI tokens) ================= */
+  .at { --bg:#f4f7f5; --sf:#fff; --sf2:#f8faf9; --sf3:#edf2ef; --out:#f3f9f5; --bd:rgba(15,40,25,.08); --bd2:rgba(15,40,25,.15); --tx:#0b1711; --tx2:#3a4d42; --mu:#66796e; --br:#16a34a; --brt:#0f7a37; --brs:rgba(22,163,74,.1); --ac:#0284c7;
+    background: radial-gradient(60% 40% at 15% 0%, rgba(34,197,94,.16), transparent 70%), radial-gradient(60% 40% at 100% 30%, rgba(14,165,233,.13), transparent 70%), var(--bg);
+    color: var(--tx); font-family: 'Inter', 'Noto Sans Malayalam', 'Noto Naskh Arabic', sans-serif; letter-spacing: -0.01em; }
+  .at.dk { --bg:#060a08; --sf:#0d1310; --sf2:#111915; --sf3:#0a0f0c; --out:#102019; --bd:rgba(255,255,255,.07); --bd2:rgba(255,255,255,.14); --tx:#eaf2ed; --tx2:#b5c5bc; --mu:#82958a; --br:#22c55e; --brt:#4ade80; --brs:rgba(34,197,94,.13); --ac:#38bdf8;
+    background: radial-gradient(60% 40% at 15% 0%, rgba(34,197,94,.11), transparent 70%), radial-gradient(60% 40% at 100% 30%, rgba(14,165,233,.09), transparent 70%), var(--bg); }
+  .at .status { color: var(--tx); } .at .status .bar { border-color: var(--tx); } .at .status .sig i { background: var(--tx); }
+  .at .hd { margin: 4px 14px 10px; padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,.74); border: 1px solid var(--bd); display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 20px -8px rgba(16,24,40,.12); }
+  .at.dk .hd { background: rgba(13,19,16,.72); }
+  .at .hd img { width: 36px; height: 36px; border-radius: 10px; }
+  .at .hd b { display: block; font-size: 15px; font-weight: 800; } .at .hd small { font-size: 11px; color: var(--mu); }
+  .at .hd .mode { margin-left: auto; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--bd2); display: grid; place-items: center; color: var(--tx2); }
+  .at .body { margin: 0 14px; padding: 12px; border-radius: 20px; background: var(--sf2); border: 1px solid var(--bd); flex: 1; overflow: hidden; box-shadow: 0 30px 60px -28px rgba(16,48,30,.22); }
+  .at .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 0 12px; }
+  .at .seg div { height: 38px; border-radius: 10px; background: var(--sf); border: 1px solid var(--bd); display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--tx2); }
+  .at .seg div.on { background: #dcf3e3; border-color: rgba(22,163,74,.45); color: var(--brt); font-weight: 600; box-shadow: 0 0 0 3px rgba(22,163,74,.08); }
+  .at.dk .seg div.on { background: #1d2a23; }
+  .at .langs { display: grid; grid-template-columns: 1fr 36px 1fr; gap: 8px; align-items: end; margin-bottom: 10px; }
+  .at .langs small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--tx2); margin-bottom: 5px; }
+  .at .sel { height: 40px; border-radius: 10px; background: var(--sf); border: 1px solid var(--bd2); display: flex; align-items: center; justify-content: space-between; padding: 0 11px; font-size: 13.5px; font-weight: 600; }
+  .at .sel::after { content: ''; border: 4.5px solid transparent; border-top-color: var(--mu); margin-top: 4px; }
+  .at .swap { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--bd2); background: var(--sf); display: grid; place-items: center; color: var(--br); margin-bottom: 2px; }
+  .at .cta { height: 46px; border-radius: 12px; background: linear-gradient(180deg,#1ca450,#13803d); color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 24px -10px rgba(19,128,61,.7); margin-bottom: 12px; }
+  .at .card { border-radius: 14px; background: var(--sf); border: 1px solid var(--bd); padding: 11px 12px; margin-bottom: 10px; }
+  .at .card.out { background: var(--out); }
+  .at .ch { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--tx2); margin-bottom: 8px; }
+  .at .ch span { display: flex; align-items: center; gap: 6px; } .at .ch i { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); } .at .card.out .ch i { background: var(--br); }
+  .at .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px; border: 1px solid var(--bd2); font-size: 11px; font-weight: 600; letter-spacing: 0; color: var(--tx2); background: var(--sf); }
+  .at .txt { font-size: 14px; line-height: 1.6; color: var(--tx); }
+  .at .ml { font-family: 'Noto Sans Malayalam', sans-serif; font-size: 14.5px; line-height: 1.75; }
+  .at .ar { font-family: 'Noto Naskh Arabic', serif; font-size: 17px; line-height: 1.8; direction: rtl; text-align: right; }
+  .at .cnt { display: flex; justify-content: space-between; font-size: 11px; color: var(--mu); border-top: 1px solid var(--bd); margin-top: 10px; padding-top: 8px; }
+  .at .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .at .meta span { font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--brs); color: var(--brt); }
+  .at .file { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; border: 1px solid var(--bd); background: var(--sf2); }
+  .at .fi { width: 38px; height: 46px; border-radius: 7px; background: linear-gradient(160deg,#fee2e2,#fecaca); color: #dc2626; font-size: 9px; font-weight: 800; display: grid; place-items: end center; padding-bottom: 6px; flex-shrink: 0; }
+  .at .file b { font-size: 13px; display: block; } .at .file small { font-size: 11px; color: var(--mu); }
+  .at .prog { height: 6px; border-radius: 3px; background: var(--sf3); overflow: hidden; margin: 10px 0 6px; } .at .prog i { display: block; height: 100%; background: linear-gradient(100deg,#16a34a,#10b981 40%,#0ea5e9); }
+  .at .row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--tx2); }
+  .at .opt { height: 38px; border-radius: 10px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 12.5px; color: var(--tx2); }
+  .at .page { border-radius: 8px; background: #fff; border: 1px solid var(--bd2); padding: 10px 11px; box-shadow: 0 6px 14px -8px rgba(16,24,40,.25); color: #0b1711; }
+  .at .page h6 { font-family: 'Noto Sans Malayalam'; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+  .at .page p { font-family: 'Noto Sans Malayalam'; font-size: 8.5px; line-height: 1.55; color: #3a4d42; }
+  .at .tbl { display: grid; grid-template-columns: 1.4fr 1fr; border: 1px solid #d5ddd8; border-radius: 4px; margin-top: 6px; font-family: 'Noto Sans Malayalam'; font-size: 8px; }
+  .at .tbl span { padding: 3px 5px; border-bottom: 1px solid #e3e9e5; } .at .tbl span:nth-child(odd) { background: #f3f7f4; }
+  .at .dl { height: 40px; border-radius: 10px; border: 1px solid rgba(22,163,74,.4); background: var(--brs); color: var(--brt); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .at .inp { height: 38px; border-radius: 9px; border: 1px solid var(--bd2); background: var(--sf); display: flex; align-items: center; padding: 0 11px; font-size: 13px; }
+  .at .rg { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 9px; background: var(--brs); border: 1px solid rgba(22,163,74,.35); color: var(--brt); font-size: 12px; font-weight: 700; }
+  .at .thumbs { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .at .th { position: relative; aspect-ratio: .78; border-radius: 10px; overflow: hidden; border: 1px solid var(--bd2); }
+  .at .th em { position: absolute; left: 6px; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: #16a34a; color: #fff; font-style: normal; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+  .at .th small { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 6px; font-size: 9px; font-weight: 600; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+  .at .steps { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 4px 0 10px; }
+  .at .steps span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 5px; border-radius: 999px; border: 1px solid var(--bd2); background: var(--sf); font-size: 12px; font-weight: 600; }
+  .at .steps span b { width: 20px; height: 20px; border-radius: 50%; background: var(--brs); color: var(--brt); display: grid; place-items: center; font-size: 11px; }
+  .at .steps span.done b { background: #16a34a; color: #fff; }
+  .at .fg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .at .fc { display: flex; gap: 9px; padding: 10px; border-radius: 12px; background: var(--sf); border: 1px solid var(--bd); }
+  .at .fc .ic { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0; }
+  .at .fc b { display: block; font-size: 12.5px; } .at .fc small { display: block; font-size: 10.5px; color: var(--mu); line-height: 1.4; margin-top: 2px; }
+
+  svg { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ============ ASH FLOW: CHAT LIST ============ -->
+<section class="screen af" id="af-chats">
+  <div class="status"><span>9:41</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="top">
+    <div class="brand"><img src="../../public/projects/ash-flow.webp" alt="" />ASH FLOW</div>
+    <div style="display:flex;gap:8px">
+      <div class="ib"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="ib g"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="dotb">4</span></div>
+    </div>
+  </div>
+  <h1>Chats</h1>
+  <p class="sub">Private messaging with the people you trust</p>
+  <div class="tabs"><div class="tab on">Chats</div><div class="tab">People</div><div class="tab">Requests<span class="n">2</span></div></div>
+  <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search your connections</div>
+  <div class="notif">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2.2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    <div style="flex:1"><b>Message notifications</b><span>Get a push alert even when Ash Flow is closed</span></div>
+    <div class="btn">Turn on</div>
+  </div>
+  <div class="card">
+    <div class="row"><div class="av c2">F4<span class="on"></span></div><div class="meta"><b>Flat 4B Expenses <span class="grp">GROUP</span></b><p class="typing">Meera is typing…</p></div><div class="side"><span class="time g">9:38</span><span class="badge">3</span></div></div>
+    <div class="row"><div class="av c1">AR<span class="on"></span></div><div class="meta"><b>Arjun Rao</b><p>Settled! Sent ₹2,500 on GPay 👍</p></div><div class="side"><span class="time g">9:12</span><span class="badge">1</span></div></div>
+    <div class="row"><div class="av c3">SK</div><div class="meta"><b>Sana Khan</b><p>You: I’ve added the dinner split</p></div><div class="side"><span class="time">Yesterday</span><svg width="18" height="12" viewBox="0 0 24 14" fill="none" stroke="#34C759" stroke-width="2.4"><path d="m1 7 5 5L17 1M9 12l1 0L21 1"/></svg></div></div>
+    <div class="row"><div class="av c4">WT</div><div class="meta"><b>Weekend Trip <span class="grp">GROUP</span></b><p>Rahul: Fuel was ₹3,200 total</p></div><div class="side"><span class="time">Mon</span></div></div>
+    <div class="row"><div class="av c6">IM<span class="on"></span></div><div class="meta"><b>Imran M.</b><p>Can you check the March entry?</p></div><div class="side"><span class="time">Sun</span></div></div>
+  </div>
+  <div class="fab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>New group</div>
+  <div class="home"></div>
+</section>
+
+<!-- ============ ASH FLOW: GROUP CONVERSATION ============ -->
+<section class="screen af" id="af-conversation">
+  <div class="status"><span>9:41</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="chathead">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2.6"><path d="m15 18-6-6 6-6"/></svg>
+    <div class="av sm c2">F4</div>
+    <div class="meta"><b>Flat 4B Expenses</b><p class="typing">Meera is typing…</p></div>
+    <div class="ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></div>
+  </div>
+  <div class="msgs">
+    <div class="day">Today</div>
+    <div class="m in"><div class="who" style="color:#5AC8FA">Rahul</div>Electricity bill came in: ₹4,800 for the month ⚡<div class="t">9:02</div></div>
+    <div class="m in"><div class="who" style="color:#BF5AF2">Meera</div>Split four ways? I can pay mine tonight<div class="t">9:05</div></div>
+    <div class="m out">Done. Added it to Ash Flow so everyone’s balance updates 👇
+      <div class="tx"><span>⚡ Electricity · Lent</span><b>₹1,200 × 3</b></div>
+      <div class="t">9:21 <svg width="15" height="10" viewBox="0 0 24 14" fill="none" stroke="#fff" stroke-width="2.6"><path d="m1 7 5 5L17 1M9 12l1 0L21 1"/></svg></div></div>
+    <div class="seen">Seen by 2 of 3</div>
+    <div class="m in"><div class="who" style="color:#FF9F0A">Imran</div>Perfect, settling via GPay now 🙌<div class="t">9:33</div></div>
+    <div class="m out">Thanks! I’ll close your entry once it lands<div class="t">9:35 <svg width="15" height="10" viewBox="0 0 24 14" fill="none" stroke="#fff" stroke-width="2.6"><path d="m1 7 5 5L17 1M9 12l1 0L21 1"/></svg></div></div>
+    <div class="seen">Seen by everyone</div>
+    <div class="typingb"><i></i><i></i><i></i></div>
+  </div>
+  <div class="composer"><div class="in2">Write a message…</div><div class="send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div></div>
+  <div class="home"></div>
+</section>
+
+<!-- ============ ASH FLOW: REQUESTS & PEOPLE ============ -->
+<section class="screen af" id="af-requests">
+  <div class="status"><span>9:41</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="top">
+    <div class="brand"><img src="../../public/projects/ash-flow.webp" alt="" />ASH FLOW</div>
+    <div class="ib g"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+  </div>
+  <h1>Connections</h1>
+  <p class="sub">Chat only opens once both people accept</p>
+  <div class="tabs"><div class="tab">Chats</div><div class="tab">People</div><div class="tab on">Requests<span class="n">2</span></div></div>
+  <div class="sect"><span>Received requests</span><span style="color:#34C759">2 new</span></div>
+  <div class="req"><div class="top2"><div class="av c5">DN<span class="on"></span></div><div class="meta"><b>Divya Nair</b><p>Wants to connect · 3 mutual</p></div><span class="pill y">New</span></div><div class="acts"><div class="btn">Accept</div><div class="btn ghost">Decline</div></div></div>
+  <div class="req"><div class="top2"><div class="av c4">KV</div><div class="meta"><b>Karthik V.</b><p>Wants to connect · 1 mutual</p></div><span class="pill y">New</span></div><div class="acts"><div class="btn">Accept</div><div class="btn ghost">Decline</div></div></div>
+  <div class="sect" style="margin-top:6px"><span>Sent requests</span><span>1</span></div>
+  <div class="card"><div class="row"><div class="av c6">NJ</div><div class="meta"><b>Nikhil J.</b><p>Waiting for them to accept</p></div><span class="pill g">Pending</span></div></div>
+  <div class="sect" style="margin-top:14px"><span>People</span><span>All members</span></div>
+  <div class="card">
+    <div class="row"><div class="av c3">PS<span class="on"></span></div><div class="meta"><b>Priya S.</b><p>Online now</p></div><div class="btn ghost">Connect</div></div>
+    <div class="row"><div class="av c1">AR<span class="on"></span></div><div class="meta"><b>Arjun Rao</b><p>Connected</p></div><span class="pill g">Friends</span></div>
+  </div>
+  <div class="home"></div>
+</section>
+
+<!-- ============ ASH FLOW: AUDIT TRAIL ============ -->
+<section class="screen af" id="af-audit">
+  <div class="status"><span>9:41</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="top">
+    <div class="brand"><img src="../../public/projects/ash-flow.webp" alt="" />ASH FLOW</div>
+    <div class="ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+  </div>
+  <h1>Audit History</h1>
+  <p class="sub">Immutable log · Electricity split · ID 1795…4821</p>
+  <div style="display:flex;gap:8px;padding:14px 16px 14px">
+    <span class="pill g">2 changes</span><span class="pill y">Reason required on edit</span>
+  </div>
+  <div class="tl">
+    <div class="ev"><div class="dot b"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <div class="body"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag m">MODIFIED</span><span class="time">Today · 9:24</span></div>
+        <div class="diff"><div><span style="color:#8E8E93">Amount</span><span><span class="old">₹1,600</span> → <span class="new">₹1,200</span></span></div><div><span style="color:#8E8E93">Method</span><span><span class="old">Cash</span> → <span class="new">GPay / UPI</span></span></div></div>
+        <div class="reason">“Bill was split four ways, not three.”</div>
+        <div style="margin-top:8px;font-size:11.5px;color:#8E8E93">by <b style="color:#fff">Ashfak</b></div></div></div>
+    <div class="ev"><div class="dot b"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <div class="body"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag m">MODIFIED</span><span class="time">Today · 9:22</span></div>
+        <div class="diff"><div><span style="color:#8E8E93">Notes</span><span><span class="old">Bill</span> → <span class="new">Electricity · May</span></span></div></div>
+        <div class="reason">“Clearer description for the group.”</div></div></div>
+    <div class="ev"><div class="dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="body"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag c">CREATED</span><span class="time">Today · 9:20</span></div>
+        <div class="diff"><div><span style="color:#8E8E93">Type</span><span class="new">Lent (I gave)</span></div><div><span style="color:#8E8E93">Amount</span><span class="new">₹1,600</span></div></div></div></div>
+  </div>
+  <div class="home"></div>
+</section>
+
+
+<!-- ============ ASH FLOW (real UI): OVERVIEW ============ -->
+<section class="screen ar" id="af-overview">
+  <div class="status"><span>16:24</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="hd"><div class="lg"><img src="../../public/projects/ash-flow.webp" alt="" /></div><div class="nm"><b>ASH FLOW</b><small>Ashfak Ahammed</small></div>
+    <div class="ic g"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 3v18h18"/><path d="M7 16V11M12 16V8M17 16v-5"/></svg></div>
+    <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+    <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></div></div>
+  <div class="ttl">Financial Overview</div>
+  <div class="quote">“It’s not how much you make, but how much you keep.” – Robert Kiyosaki</div>
+  <div class="get"><div class="ci"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div><div><small>TO GET BACK · 8 PEOPLE</small><b>₹5,541</b></div></div>
+  <div class="box">
+    <div class="sh"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><b>Person Balances</b><span class="gb">+ Add Transaction</span></div>
+    <div class="th"><span>PERSON</span><span>STATUS</span></div>
+    <div class="tr"><span class="sq">J</span><span class="n">Jafer</span><span class="lent"><span>You Lent</span><span>₹1,200</span></span></div>
+<div class="tr"><span class="sq">M</span><span class="n">Mym</span><span class="lent"><span>You Lent</span><span>₹1,121</span></span></div>
+<div class="tr"><span class="sq">N</span><span class="n">Naem</span><span class="lent"><span>You Lent</span><span>₹475</span></span></div>
+<div class="tr"><span class="sq">S</span><span class="n">Shammas</span><span class="lent"><span>You Lent</span><span>₹350</span></span></div>
+<div class="tr"><span class="sq">S</span><span class="n">Sheik</span><span class="lent"><span>You Lent</span><span>₹300</span></span></div>
+<div class="tr"><span class="sq">N</span><span class="n">Nazim</span><span class="lent"><span>You Lent</span><span>₹1,000</span></span></div>
+<div class="tr"><span class="sq">M</span><span class="n">Magesh</span><span class="lent"><span>You Lent</span><span>₹595</span></span></div>
+<div class="tr"><span class="sq">N</span><span class="n">Nazir</span><span class="lent"><span>You Lent</span><span>₹500</span></span></div>
+  </div>
+  <div class="sect"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6"/></svg></span><div><b>Transaction History</b><small>20 records found</small></div></div>
+  <div class="srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search by name, amount, date, type…</div>
+  <div class="home"></div>
+</section>
+
+<!-- ============ ASH FLOW (real UI): REPORTS ============ -->
+<section class="screen ar" id="af-reports">
+  <div class="status"><span>16:24</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="rhd"><div class="ic g"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 3v18h18"/><path d="M7 16V11M12 16V8M17 16v-5"/></svg></div><b>Reports &amp; Analytics</b><div class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6 6 18M6 6l12 12"/></svg></div></div>
+  <div class="viz"><div class="donut"><i></i></div>
+    <div class="chart"><div style="height:22%"></div><div style="height:30%"></div><div style="height:26%"></div><div style="height:44%"></div><div style="height:58%"></div>
+      <svg viewBox="0 0 100 96" preserveAspectRatio="none"><polyline points="4,80 24,62 44,66 64,40 84,22 98,6" fill="none" stroke="#F5C451" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="98" cy="6" r="3.2" fill="#F5C451"/></svg></div></div>
+  <div class="two">
+    <div class="kc g"><div class="h" style="color:#34C759">LENT <span>8 Active</span></div><b>₹5,541</b><small>Tot: ₹17,118</small></div>
+    <div class="kc r"><div class="h" style="color:#FF453A">BORROWED <span style="color:#34C759">Free ✓</span></div><b>₹0</b><small>Tot: ₹85 · Clean</small></div>
+  </div>
+  <div class="lhs"><div class="h"><span style="color:#fff;border:none;padding:0">LIQUIDITY HEALTH SCORE</span><span>100/100 · Pristine</span></div><div class="tk"></div><div class="lg2"><span style="color:#34C759">• Lent 100%</span><span style="color:#FF453A">• Borrowed 0%</span></div></div>
+  <div class="nt"><div class="h"><span>⟁ NEURAL TELEMETRY</span><span class="live">⚡ LIVE</span></div>
+    <div class="ins"><b>Insight:</b> Zero debt • ₹5,541 lent across 8 parties.</div>
+    <div class="m3"><div>Velocity<b style="color:#5AC8FA">68%</b><i style="background:linear-gradient(90deg,#5AC8FA 68%,#26262a 68%)"></i></div><div>Exposure<b style="color:#BF5AF2">22%</b><i style="background:linear-gradient(90deg,#BF5AF2 22%,#26262a 22%)"></i></div><div>Events<b style="color:#F5C451">26</b><i style="background:#F5C451;opacity:.7"></i></div></div></div>
+  <div class="two"><div class="kc" style="border-color:#26262a;background:#121214"><div class="h" style="color:#8E8E93">PEAK LOAN GIVEN</div><b style="font-size:17px;color:#34C759">₹10,000</b></div><div class="kc" style="border-color:#26262a;background:#121214"><div class="h" style="color:#8E8E93">AVG TICKET SIZE</div><b style="font-size:17px">₹1,133 <small>/tx</small></b></div></div>
+  <div class="lhs" style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">📊 Cash Flow (6M)</b><div class="seg g" style="margin:0;padding:3px;width:150px"><div>3M</div><div class="on">6M</div><div>1Y</div><div>ALL</div></div></div>
+  <div class="home"></div>
+</section>
+
+<!-- ============ ASH FLOW (real UI): CHAT LIST ============ -->
+<section class="screen ar" id="af-chatlist">
+  <div class="status"><span>16:24</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="chd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2.4"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><b>Chat</b>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e5e5ea" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+    <img src="../../public/ashfak-avatar.webp" style="width:28px;height:28px;border-radius:7px;margin-left:6px" alt="" />
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e5e5ea" stroke-width="2.4" style="margin-left:6px"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+  <div class="srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search chats</div>
+  <div class="ctabs"><div class="on">Chats</div><div>People</div><div>Requests</div></div>
+  <div class="ci sel"><div class="ava p">🌹</div><div class="mt"><b>Raihanath</b><p>You: Added the dinner split 🍽️</p></div><div class="sd">Yesterday</div></div>
+  <div class="ci"><div class="ava">JK<span class="on"></span></div><div class="mt"><b>Jaseem Kurikkal</b><p class="ty">typing…</p></div><div class="sd"><span class="g">6:12 pm</span><span class="ub">2</span></div></div>
+  <div class="ci"><div class="ava">FF</div><div class="mt"><b>Family Fund 👨‍👩‍👧</b><p>Mym: Received, thanks!</p></div><div class="sd"><span class="g">5:40 pm</span><span class="ub">5</span></div></div>
+  <div class="ci"><div class="ava">S<span class="on"></span></div><div class="mt"><b>Sheik</b><p>You: hi, did the ₹300 go through?</p></div><div class="sd">Yesterday</div></div>
+  <div class="ci"><div class="ava">M</div><div class="mt"><b>Mym</b><p>Will send the rest on Sunday 🙏</p></div><div class="sd">Wed</div></div>
+  <div class="newg"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>New group</div>
+  <div class="home"></div>
+</section>
+
+<!-- ============ ASH FLOW (real UI): CONVERSATION ============ -->
+<section class="screen ar" id="af-chat">
+  <div class="status"><span>16:24</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="chd" style="border-bottom:1px solid #1f1f22;padding-bottom:10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <div class="ava" style="width:36px;height:36px">JK<span class="on"></span></div><div class="mt" style="flex:1"><b style="font-size:16px;display:block">Jaseem Kurikkal</b><span style="font-size:12px;color:#34C759;font-weight:600">online</span></div>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#e5e5ea"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></div>
+  <div class="cv">
+    <div class="conn">💚 You’re now connected with Jaseem Kurikkal</div>
+    <div class="dy">Yesterday</div>
+    <div class="bb bo">Hi 👋</div><div class="tm r">5:40 pm</div>
+    <div class="bb bi">Hi</div><div class="tm l">5:41 pm</div>
+    <div class="bb bo">R u there</div><div class="tm r">6:08 pm</div>
+    <div class="dy">Today</div>
+    <div class="bb bi">Yes bro, tell me</div><div class="tm l">6:02 pm</div>
+    <div class="bb bo">Can you settle the ₹1,000 from last week? I’ve added it in Ash Flow 📒</div><div class="tm r">6:04 pm</div>
+    <div class="bb bi">Sure, sending on GPay now</div>
+    <div class="bb bi">Done ✅ check once</div><div class="tm l">6:11 pm</div>
+    <div class="bb bo">Got it 🙌 closing the entry now</div><div class="tm r">6:12 pm · Seen</div>
+  </div>
+  <div class="ccomp"><div class="f">Write a message…</div><div class="s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div></div>
+  <div class="home"></div>
+</section>
+
+<!-- ============ ASH FLOW (real UI): FEATURES ============ -->
+<section class="screen ar" id="af-features">
+  <div class="status"><span>16:24</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="chd"><div style="flex:1"><b style="font-size:20px;display:block">Features</b><span style="font-size:12.5px;color:#8E8E93">Tap a feature for details and to contact the admin</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e5e5ea" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+  <div style="height:8px"></div>
+  <div class="fc"><div class="art" style="background:linear-gradient(135deg,#2a0f3d,#0f0f12)"><div style="position:absolute;left:8px;top:14px;right:8px;padding:6px;border-radius:6px;background:#1c1c1f;font-size:8px;color:#ddd">🔔 Today’s summary<br/><span style="color:#8E8E93">2 entries today</span></div></div><div><b>Daily reminder</b><span class="on2">✓ On</span><p>An evening notification that sums up your day.</p><div class="dt">Details ⌄</div></div></div>
+  <div class="fc"><div class="art" style="background:#0f1a14"><div style="position:absolute;left:7px;right:7px;top:9px;padding:4px 6px;border-radius:5px;border:1px solid #ff453a;font-size:8px;color:#ff453a">YOU OWE ₹1,200</div><div style="position:absolute;left:7px;right:7px;top:36px;padding:4px 6px;border-radius:5px;border:1px solid #34C759;font-size:8px;color:#34C759">TO GET BACK ₹2,945</div></div><div><b>Balance summary</b><span class="on2">✓ On</span><p>Your total owed and to get back, above Person Balances.</p><div class="dt">Details ⌄</div></div></div>
+  <div class="fc"><div class="art" style="background:linear-gradient(135deg,#3a2a08,#121214)"><div style="position:absolute;left:10px;top:20px;font-size:15px;font-weight:800;color:#F5C451">₹2,945</div><div style="position:absolute;left:10px;top:44px;width:60px;height:3px;background:linear-gradient(90deg,#F5C451,transparent)"></div></div><div><b>Animations</b><span class="on2">✓ On</span><p>Smooth motion effects across the app.</p><div class="dt">Details ⌄</div></div></div>
+  <div class="fc"><div class="art" style="background:#0f1420"><div style="position:absolute;left:7px;top:8px;font-size:8px;color:#34C759">● Created</div><div style="position:absolute;left:7px;top:22px;font-size:8px;color:#5AC8FA">● Edited amount</div><div style="position:absolute;left:7px;bottom:8px;padding:3px 5px;border-radius:4px;background:#22c55e;font-size:7px">✎ Edit Transaction</div></div><div><b>Audit history &amp; editing</b><span class="on2">✓ On</span><p>See every change to a transaction and fix mistakes.</p><div class="dt">Details ⌄</div></div></div>
+  <div class="fc"><div class="art" style="background:#0f1a14"><div style="position:absolute;right:8px;top:12px;padding:4px 8px;border-radius:9px;background:#22c55e;font-size:8px">Hi 👋</div><div style="position:absolute;left:8px;top:34px;padding:4px 8px;border-radius:9px;background:#2c2c30;font-size:8px">Sent ✅</div></div><div><b>Chat</b><span class="on2">✓ On</span><p>Private and group messaging with your connections.</p><div class="dt">Details ⌄</div></div></div>
+  <div class="home"></div>
+</section>
+
+<!-- ============ ASH FLOW (real UI): SETTINGS ============ -->
+<section class="screen ar" id="af-settings">
+  <div class="status"><span>16:24</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="chd"><b style="font-size:21px">Settings</b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e5e5ea" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+  <div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#8E8E93;padding:8px 14px 8px">APPEARANCE</div>
+  <div class="seg"><div class="on">◐ OLED Black</div><div>☾ Emerald</div><div>☀ Light</div></div>
+  <div class="st"><div class="r"><div><b>Animations</b><small>Motion effects across the app</small></div><span class="tg"></span></div></div>
+  <div class="st"><div class="r"><div><b>Balance summary</b><small>Total shown above Person Balances</small></div></div><div class="seg g" style="margin:10px 0 0"><div>Borrowed</div><div class="on">Lent</div><div>Both</div><div>Hide</div></div></div>
+  <div class="st"><div class="r"><div><b>Notifications</b><small>Daily reminder and chat messages on this device</small></div><span class="tg"></span></div></div>
+  <div class="st"><div class="r"><div><b>Daily reminder</b><small>Mon, Tue, Wed, Thu, Fri, Sat at 6:46 PM</small></div><span class="tg"></span></div>
+    <div class="r" style="margin-top:12px"><span style="color:#8E8E93;font-size:14px">Time</span><span style="margin-left:auto;padding:6px 10px;border-radius:7px;background:#0f3d1f;color:#34C759;font-weight:800">6:46 PM</span></div>
+    <div class="days"><div class="off">S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div></div>
+  <div class="home"></div>
+</section>
+
+
+<!-- ============ BOXY (real UI) DESKTOP: POS BILLING ============ -->
+<section class="screen bq desk" id="boxy-d-pos">
+  <aside class="sb"><div class="br"><img src="../../public/projects/boxy.webp" alt=""/><div><b>Boxy</b><small>Cloud Kitchen</small></div></div><div class="gl">SALES</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</div><div class="it on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>POS Billing</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg>Orders & Invoices</div><div class="gl">KITCHEN</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Stock & Items</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Purchases</div><div class="gl">PEOPLE</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Customers</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>Suppliers</div><div class="it" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Admin<small>Locked</small></div><div class="ft"><div class="sync"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"/></svg></div><div><b>Sync data</b><small><i></i>All changes saved</small></div></div><div style="display:flex;gap:12px;align-items:center;padding:0 8px"><div class="av">B</div><div style="flex:1"><b style="font-size:14px;display:block">Boxy Admin</b><small style="color:#8b8b93;font-size:12px">Administrator</small></div><span style="color:#9b9ba3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span></div></div></aside>
+  <div class="main"><div class="tb"><span style="color:#8b8b93"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></span>POS Billing<span class="sp"></span><span style="color:#c4c4cb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></div>
+    <div class="pg" style="display:flex;gap:22px">
+      <div style="flex:1;min-width:0">
+        <div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search menu items by name or code (e.g. Shawarma, Burger, PRD-1)…</div>
+        <div style="display:flex;gap:8px;margin:14px 0 18px"><span class="ch on" style="border-radius:999px;padding:7px 16px">All Items</span><span class="ch" style="border-radius:999px;padding:7px 16px">Shawarma</span><span class="ch" style="border-radius:999px;padding:7px 16px">Grill</span><span class="ch" style="border-radius:999px;padding:7px 16px">Burgers</span><span class="ch" style="border-radius:999px;padding:7px 16px">Snacks</span><span class="ch" style="border-radius:999px;padding:7px 16px">Beverages</span></div>
+        <div class="grid4"><div class="mi sel"><div class="im">🌯<em>2</em></div><b>Chicken Shawarma</b><div class="rw"><span class="code">PRD-5186</span><small>SHAWARMA</small></div><div class="pr"><span style="width:auto;height:auto;background:none;color:#fff">₹ 140.00</span><span>+</span></div></div><div class="mi"><div class="im">🥙</div><b>Shawarma Box</b><div class="rw"><span class="code">PRD-5190</span><small>SHAWARMA</small></div><div class="pr"><span style="width:auto;height:auto;background:none;color:#fff">₹ 120.00</span><span>+</span></div></div><div class="mi"><div class="im">🍗</div><b>Al Faham Quarter</b><div class="rw"><span class="code">PRD-5201</span><small>GRILL</small></div><div class="pr"><span style="width:auto;height:auto;background:none;color:#fff">₹ 180.00</span><span>+</span></div></div><div class="mi sel"><div class="im">🍔<em>1</em></div><b>Zinger Burger</b><div class="rw"><span class="code">PRD-5212</span><small>BURGERS</small></div><div class="pr"><span style="width:auto;height:auto;background:none;color:#fff">₹ 160.00</span><span>+</span></div></div><div class="mi sel"><div class="im">🍟<em>1</em></div><b>Peri Peri Fries</b><div class="rw"><span class="code">PRD-5230</span><small>SNACKS</small></div><div class="pr"><span style="width:auto;height:auto;background:none;color:#fff">₹ 90.00</span><span>+</span></div></div><div class="mi"><div class="im">🌮</div><b>Shawarma Roll</b><div class="rw"><span class="code">PRD-5188</span><small>SHAWARMA</small></div><div class="pr"><span style="width:auto;height:auto;background:none;color:#fff">₹ 120.00</span><span>+</span></div></div><div class="mi"><div class="im">🍹</div><b>Fresh Lime Soda</b><div class="rw"><span class="code">PRD-5250</span><small>BEVERAGES</small></div><div class="pr"><span style="width:auto;height:auto;background:none;color:#fff">₹ 50.00</span><span>+</span></div></div><div class="mi"><div class="im">🥤</div><b>Mint Mojito</b><div class="rw"><span class="code">PRD-5252</span><small>BEVERAGES</small></div><div class="pr"><span style="width:auto;height:auto;background:none;color:#fff">₹ 80.00</span><span>+</span></div></div></div>
+      </div>
+      <div class="cartp">
+        <div style="display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f1f23"><div class="ki" style="background:#17111f;color:#a259ff;width:36px;height:36px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div style="flex:1"><small style="font-size:10px;font-weight:700;color:#9b9ba3;letter-spacing:.06em">CUSTOMER</small><b style="display:block;font-size:14px">Walk-in Customer</b></div><span class="ob">Change</span></div>
+        <div class="ci"><span>Chicken Shawarma<br/><small style="color:#8b8b93">₹ 140.00</small></span><span class="q"><span>−</span>2<span>+</span></span><b>₹ 280.00</b></div>
+        <div class="ci"><span>Zinger Burger<br/><small style="color:#8b8b93">₹ 160.00</small></span><span class="q"><span>−</span>1<span>+</span></span><b>₹ 160.00</b></div>
+        <div class="ci"><span>Peri Peri Fries<br/><small style="color:#8b8b93">₹ 90.00</small></span><span class="q"><span>−</span>1<span>+</span></span><b>₹ 90.00</b></div>
+        <div style="margin-top:auto">
+          <div class="tot"><span>Subtotal</span><span>₹ 530.00</span></div>
+          <div class="tot"><span>Discount</span><span class="grn">− ₹ 30.00</span></div>
+          <div class="tot" style="color:#fff;font-size:17px;font-weight:800;padding-top:8px"><span>Total</span><span>₹ 500.00</span></div>
+          <div class="pay3"><div class="on">Cash</div><div>UPI / Online</div><div>Credit</div></div>
+          <div class="vb" style="width:100%;justify-content:center;padding:14px;font-size:15px">Complete Order · ₹ 500.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOXY (real UI) DESKTOP: ORDERS & INVOICES ============ -->
+<section class="screen bq desk" id="boxy-d-orders">
+  <aside class="sb"><div class="br"><img src="../../public/projects/boxy.webp" alt=""/><div><b>Boxy</b><small>Cloud Kitchen</small></div></div><div class="gl">SALES</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>POS Billing</div><div class="it on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg>Orders & Invoices</div><div class="gl">KITCHEN</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Stock & Items</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Purchases</div><div class="gl">PEOPLE</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Customers</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>Suppliers</div><div class="it" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Admin<small>Locked</small></div><div class="ft"><div class="sync"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"/></svg></div><div><b>Sync data</b><small><i></i>All changes saved</small></div></div><div style="display:flex;gap:12px;align-items:center;padding:0 8px"><div class="av">B</div><div style="flex:1"><b style="font-size:14px;display:block">Boxy Admin</b><small style="color:#8b8b93;font-size:12px">Administrator</small></div><span style="color:#9b9ba3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span></div></div></aside>
+  <div class="main"><div class="tb"><span style="color:#8b8b93"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></span>Orders &amp; Invoices<span class="sp"></span><span class=vb><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14"/></svg>New sale</span><span style="color:#c4c4cb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></div>
+    <div class="pg">
+      <div class="ph"><div><h1>Orders &amp; Invoices History</h1><div class="sub">Complete audit log of all completed POS checkouts, stored directly in Google Sheets</div></div><div style="display:flex;gap:10px"><span class="ob"><span class="grn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>Google Sheet</span><span class="vb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Export to PDF</span></div></div>
+      <div class="k4"><div class="kc"><small>Total Invoiced</small><b>126 Orders</b></div><div class="kc"><small>Sales Volume</small><b class="pur">₹ 18,420.00</b></div><div class="kc"><small>Gross Profit</small><b class="grn">₹ 7,368.00</b></div><div class="kc"><small>Avg Order</small><b>₹ 146.19</b></div></div>
+      <div class="fl">Payment: <span class="ch on">ALL</span><span class="ch">Cash</span><span class="ch">UPI / Online</span><span class="ch">Credit</span></div>
+      <div class="srch" style="width:320px;margin-bottom:18px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search invoices, customer names…</div>
+      <div class="tw"><table><tr><th>Invoice #</th><th>Date &amp; Time</th><th>Customer</th><th>Items Ordered</th><th>Gross Profit</th><th>Total Paid</th><th>Method</th><th>Status</th><th>Actions</th></tr><tr><td><div class="inv"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg></i>INV-20914</div></td><td class="dt"><b>04/12/2026</b><small>08:42 PM</small></td><td><b>Walk-in Customer</b></td><td style="color:#d4d4d8">2x Chicken Shawarma, 1x Fries</td><td class="grn" style="font-weight:700">₹ 92.00</td><td style="font-weight:800">₹ 370.00</td><td><span class="mt">UPI</span></td><td><span class="stt">Completed</span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span></td></tr><tr><td><div class="inv"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg></i>INV-20913</div></td><td class="dt"><b>04/12/2026</b><small>08:31 PM</small></td><td><b>Sakeer</b></td><td style="color:#d4d4d8">5x Shawarma Box</td><td class="grn" style="font-weight:700">₹ 180.00</td><td style="font-weight:800">₹ 600.00</td><td><span class="mt">Cash</span></td><td><span class="stt">Completed</span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span></td></tr><tr><td><div class="inv"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg></i>INV-20912</div></td><td class="dt"><b>04/12/2026</b><small>08:17 PM</small></td><td><b>Fathima R.</b></td><td style="color:#d4d4d8">1x Zinger Burger, 2x Lime Soda</td><td class="grn" style="font-weight:700">₹ 96.00</td><td style="font-weight:800">₹ 260.00</td><td><span class="mt">UPI</span></td><td><span class="stt">Completed</span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span></td></tr><tr><td><div class="inv"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg></i>INV-20911</div></td><td class="dt"><b>04/12/2026</b><small>07:58 PM</small></td><td><b>Walk-in Customer</b></td><td style="color:#d4d4d8">3x Al Faham Quarter</td><td class="grn" style="font-weight:700">₹ 165.00</td><td style="font-weight:800">₹ 540.00</td><td><span class="mt">Cash</span></td><td><span class="stt">Completed</span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span></td></tr><tr><td><div class="inv"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg></i>INV-20910</div></td><td class="dt"><b>04/12/2026</b><small>07:40 PM</small></td><td><b>Hotel Grand (B2B)</b></td><td style="color:#d4d4d8">20x Shawarma Roll</td><td class="grn" style="font-weight:700">₹ 1,180.00</td><td style="font-weight:800">₹ 2,400.00</td><td><span class="mt">Credit</span></td><td><span class="stt">Completed</span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span></td></tr><tr><td><div class="inv"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg></i>INV-20909</div></td><td class="dt"><b>04/12/2026</b><small>07:22 PM</small></td><td><b>Ameen K.</b></td><td style="color:#d4d4d8">2x Peri Peri Fries</td><td class="grn" style="font-weight:700">₹ 58.00</td><td style="font-weight:800">₹ 180.00</td><td><span class="mt">Cash</span></td><td><span class="stt">Completed</span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span></td></tr><tr><td><div class="inv"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg></i>INV-20908</div></td><td class="dt"><b>04/12/2026</b><small>07:05 PM</small></td><td><b>Walk-in Customer</b></td><td style="color:#d4d4d8">1x Chicken Shawarma Plate</td><td class="grn" style="font-weight:700">₹ 58.00</td><td style="font-weight:800">₹ 140.00</td><td><span class="mt">UPI</span></td><td><span class="stt">Completed</span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span></td></tr></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOXY (real UI) DESKTOP: STOCK & ITEMS ============ -->
+<section class="screen bq desk" id="boxy-d-stock">
+  <aside class="sb"><div class="br"><img src="../../public/projects/boxy.webp" alt=""/><div><b>Boxy</b><small>Cloud Kitchen</small></div></div><div class="gl">SALES</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>POS Billing</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg>Orders & Invoices</div><div class="gl">KITCHEN</div><div class="it on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Stock & Items</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Purchases</div><div class="gl">PEOPLE</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Customers</div><div class="it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>Suppliers</div><div class="it" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Admin<small>Locked</small></div><div class="ft"><div class="sync"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"/></svg></div><div><b>Sync data</b><small><i></i>All changes saved</small></div></div><div style="display:flex;gap:12px;align-items:center;padding:0 8px"><div class="av">B</div><div style="flex:1"><b style="font-size:14px;display:block">Boxy Admin</b><small style="color:#8b8b93;font-size:12px">Administrator</small></div><span style="color:#9b9ba3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span></div></div></aside>
+  <div class="main"><div class="tb"><span style="color:#8b8b93"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></span>Stock &amp; Items<span class="sp"></span><span class=vb><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14"/></svg>New sale</span><span style="color:#c4c4cb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></div>
+    <div class="pg">
+      <div class="ph"><div><h1>Items &amp; Stock Inventory</h1><div class="sub">Real-time kitchen inventory counts, menu products, and raw ingredient restocking</div></div><div style="display:flex;gap:10px"><span class="vb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14"/></svg>Add Menu Item</span><span class="ob"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14"/></svg>Add Raw Material</span></div></div>
+      <div class="tabs"><div class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>All Stock (38)</div><div style="color:#c084fc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><path d="M6 17h12"/></svg>Menu Items (17)</div><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Raw Materials (21)</div><div>Categories (6)</div><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><path d="M6 17h12"/></svg>Recipes (17)</div></div>
+      <div class="k4" style="margin-bottom:18px"><div class="kc"><small>Stock Valuation</small><b class="pur">₹ 46,380</b></div><div class="kc"><small>Low-Stock Alerts</small><b class="org">2 items</b></div><div class="kc"><small>Out of Stock</small><b class="red">1 item</b></div><div class="kc"><small>Auto-deducted Today</small><b class="grn">42 plates</b></div></div>
+      <div class="tw"><table><tr><th>Item Details</th><th>Quantity</th><th>Status</th><th>Notes</th><th>Quick Adjust</th><th>Actions (Look / Edit)</th></tr><tr><td><div style="display:flex;gap:12px;align-items:center"><div class="thumb">🌯</div><div><b style="display:block">Chicken Shawarma Plate</b><span class="code">PRD-5186</span> <small style="color:#8b8b93;font-size:11px">• Menu · Shawarma</small></div></div></td><td><b>—</b></td><td><span class="stt ">In Stock</span></td><td style="color:#9b9ba3;font-size:12.5px">42 sold today</td><td><span class="qa"><span>−</span><span>+</span></span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:12px"><span class="pur"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span></span></td></tr><tr><td><div style="display:flex;gap:12px;align-items:center"><div class="thumb">🍗</div><div><b style="display:block">Chicken (boneless)</b><span class="code">RAW-1021</span> <small style="color:#8b8b93;font-size:11px">• Raw · Meat</small></div></div></td><td><b>2.4 kg</b><div class=bar2><i style=width:18%></i></div></td><td><span class="stt lo">Low Stock</span></td><td style="color:#9b9ba3;font-size:12.5px">Reorder at 3 kg</td><td><span class="qa"><span>−</span><span>+</span></span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:12px"><span class="pur"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span></span></td></tr><tr><td><div style="display:flex;gap:12px;align-items:center"><div class="thumb">🫓</div><div><b style="display:block">Kuboos Bread</b><span class="code">RAW-1007</span> <small style="color:#8b8b93;font-size:11px">• Raw · Bakery</small></div></div></td><td><b>22 pcs</b><div class=bar2><i style=width:30%></i></div></td><td><span class="stt lo">Low Stock</span></td><td style="color:#9b9ba3;font-size:12.5px">Reorder at 30 pcs</td><td><span class="qa"><span>−</span><span>+</span></span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:12px"><span class="pur"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span></span></td></tr><tr><td><div style="display:flex;gap:12px;align-items:center"><div class="thumb">🧄</div><div><b style="display:block">Garlic Mayo</b><span class="code">RAW-1033</span> <small style="color:#8b8b93;font-size:11px">• Raw · Sauces</small></div></div></td><td><b>3.1 L</b><div class=bar2><i style=width:72%></i></div></td><td><span class="stt ">In Stock</span></td><td style="color:#9b9ba3;font-size:12.5px">Healthy</td><td><span class="qa"><span>−</span><span>+</span></span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:12px"><span class="pur"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span></span></td></tr><tr><td><div style="display:flex;gap:12px;align-items:center"><div class="thumb">🍟</div><div><b style="display:block">French Fries (frozen)</b><span class="code">RAW-1042</span> <small style="color:#8b8b93;font-size:11px">• Raw · Frozen</small></div></div></td><td><b>14 kg</b><div class=bar2><i style=width:88%></i></div></td><td><span class="stt ">In Stock</span></td><td style="color:#9b9ba3;font-size:12.5px">Healthy</td><td><span class="qa"><span>−</span><span>+</span></span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:12px"><span class="pur"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span></span></td></tr><tr><td><div style="display:flex;gap:12px;align-items:center"><div class="thumb">🥤</div><div><b style="display:block">Lime Soda Syrup</b><span class="code">RAW-1058</span> <small style="color:#8b8b93;font-size:11px">• Raw · Beverages</small></div></div></td><td><b>0 L</b><div class=bar2><i style=width:0%></i></div></td><td><span class="stt out">Out of Stock</span></td><td style="color:#9b9ba3;font-size:12.5px">Restock now</td><td><span class="qa"><span>−</span><span>+</span></span></td><td style="color:#c4c4cb"><span style="display:inline-flex;gap:12px"><span class="pur"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span></span></td></tr></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOXY (real UI) MOBILE: DASHBOARD ============ -->
+<section class="screen bq" id="boxy-dashboard">
+  <div class="status"><span>16:27</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="mh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Dashboard<span class="sp"></span><span style="color:#c4c4cb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"/></svg></span><span style="color:#c4c4cb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></div>
+  <div class="mc"><div style="display:flex;gap:12px;align-items:center"><img src="../../public/projects/boxy.webp" style="width:40px;height:40px;border-radius:10px" alt=""/><div><b style="font-size:16px">Boxy Cloud Kitchen</b><div style="font-size:12.5px;color:#9b9ba3;display:flex;gap:6px;align-items:center;margin-top:2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Thursday, 4 Dec 2026</div></div></div>
+    <div style="display:flex;gap:10px;margin-top:14px"><span class="ob" style="flex:1;justify-content:center"><i style="width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block"></i>Synced</span><span class="vb" style="flex:1.3;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14"/></svg>New sale</span></div></div>
+  <div class="k2">
+    <div class="kc"><div class="kh"><small>Today’s Sales</small><span class="ki" style="background:#1d1030;color:#a259ff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span></div><b>₹ 18,420</b><p>126 orders today</p></div>
+    <div class="kc"><div class="kh"><small>Today’s Costs</small><span class="ki" style="background:#2a1a06;color:#f59e0b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span></div><b>₹ 11,052</b><p>Purchases &amp; expenses</p></div>
+    <div class="kc"><div class="kh"><small>Today’s Profit</small><span class="ki" style="background:#06210f;color:#22c55e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span></div><b class="grn">+₹ 7,368</b><p>Sales minus today’s costs</p></div>
+    <div class="kc"><div class="kh"><small>Stock Status</small><span class="ki" style="background:#2a1a06;color:#f59e0b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span></div><b class="org" style="font-size:19px">2 Low</b><p>Chicken &amp; kuboos</p></div>
+  </div>
+  <div class="mc"><b style="font-size:15px">Weekly Sales</b><div style="font-size:12.5px;color:#9b9ba3">Total sales revenue for the past 7 days</div>
+    <div class="bars"><div style="height:48%"></div><div style="height:62%"></div><div style="height:55%"></div><div style="height:70%"></div><div style="height:84%"></div><div style="height:100%"></div><div style="height:76%"></div></div>
+    <div class="xl"><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span></div></div>
+  <div class="bt"><div class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home</div><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>POS</div><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg>Orders</div><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Stock</div><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M3 12h18M3 18h18"/></svg>More</div></div>
+</section>
+
+<!-- ============ BOXY (real UI) MOBILE: POS CART ============ -->
+<section class="screen bq" id="boxy-pos">
+  <div class="status"><span>16:27</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="mh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M3 12h18M3 18h18"/></svg>POS Billing<span class="sp"></span><span style="color:#c4c4cb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"/></svg></span><span style="color:#c4c4cb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></div>
+  <div style="margin:0 16px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:12px;background:#0b0b0d;border:1px solid #1f1f23;font-size:13.5px;font-weight:600;text-align:center"><div style="padding:9px;color:#9b9ba3">Menu Grid (8)</div><div style="padding:9px;border-radius:8px;background:#17171a;color:#a259ff">Cart (4)</div></div>
+  <div class="mc" style="padding:6px 14px">
+    <div class="ci"><span>Chicken Shawarma<br/><small style="color:#8b8b93">₹ 140.00</small></span><span class="q"><span>−</span>2<span>+</span></span><b>₹ 280</b></div>
+    <div class="ci"><span>Zinger Burger<br/><small style="color:#8b8b93">₹ 160.00</small></span><span class="q"><span>−</span>1<span>+</span></span><b>₹ 160</b></div>
+    <div class="ci" style="border:none"><span>Peri Peri Fries<br/><small style="color:#8b8b93">₹ 90.00</small></span><span class="q"><span>−</span>1<span>+</span></span><b>₹ 90</b></div></div>
+  <div class="mc"><div style="display:flex;gap:10px;align-items:center"><div class="ki" style="background:#17111f;color:#a259ff;width:34px;height:34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div style="flex:1"><small style="font-size:10px;font-weight:700;color:#9b9ba3">CUSTOMER</small><b style="display:block;font-size:14px">Walk-in Customer</b></div><span class="ob">Change</span></div></div>
+  <div class="mc">
+    <div class="tot"><span>Subtotal</span><span>₹ 530.00</span></div><div class="tot"><span>Discount</span><span class="grn">− ₹ 30.00</span></div>
+    <div class="tot" style="color:#fff;font-size:18px;font-weight:800;padding-top:8px"><span>Total</span><span>₹ 500.00</span></div>
+    <div class="pay3"><div class="on">Cash</div><div>UPI</div><div>Credit</div></div>
+    <div class="vb" style="width:100%;justify-content:center;padding:14px;font-size:15px">Complete Order · ₹ 500.00</div></div>
+  <div class="bt"><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home</div><div class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>POS</div><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg>Orders</div><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Stock</div><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M3 12h18M3 18h18"/></svg>More</div></div>
+</section>
+
+<!-- ============ BOXY (real UI) MOBILE: RECEIPT ============ -->
+<section class="screen bq" id="boxy-receipt">
+  <div class="status"><span>16:27</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="mh" style="opacity:.35"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M3 12h18M3 18h18"/></svg>POS Billing<span class="sp"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+  <div class="sheet"><div class="grab"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><b style="font-size:19px">Order Completed Successfully!</b><div style="font-size:13px;color:#9b9ba3;margin-top:3px">Invoice #INV-20914</div></div><span style="color:#c4c4cb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
+    <div class="rc">
+      <div class="c"><img src="../../public/projects/boxy.webp" style="display:block;width:44px;height:44px;border-radius:10px;margin:0 auto 8px" alt=""/><b style="font-size:14px;letter-spacing:.12em">BOXY CLOUD KITCHEN</b><br/>Est. 2022<br/>Invoice: #INV-20914<br/>Date: 04/12/2026, 20:42:07<br/>Client: Walk-in Customer</div><hr/>
+      <div class="row" style="font-weight:700"><span>Item</span><span>Qty x Price</span><span>Amount</span></div><hr/>
+      <div class="row"><span>Chicken Shawarma</span><span>2 x ₹140</span><b>₹ 280.00</b></div>
+      <div class="row"><span>Zinger Burger</span><span>1 x ₹160</span><b>₹ 160.00</b></div>
+      <div class="row"><span>Peri Peri Fries</span><span>1 x ₹90</span><b>₹ 90.00</b></div><hr/>
+      <div class="row"><span>Subtotal:</span><span>₹ 530.00</span></div>
+      <div class="row"><span>Discount:</span><span>− ₹ 30.00</span></div>
+      <div class="row" style="font-size:14px;font-weight:800;margin-top:4px"><span>Total Paid (Cash):</span><span>₹ 500.00</span></div><hr/>
+      <div class="c">Thank you for your visit!</div></div>
+    <div style="display:flex;gap:10px;margin-top:14px"><span class="ob" style="flex:1;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Share PDF</span><span class="vb" style="flex:1;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print Receipt</span></div>
+  </div>
+</section>
+
+<!-- ============ BOXY (real UI) MOBILE: RECIPES ============ -->
+<section class="screen bq" id="boxy-recipe">
+  <div class="status"><span>16:27</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="mh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Recipes<span class="sp"></span><span style="color:#c4c4cb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"/></svg></span></div>
+  <div class="mc" style="border-color:rgba(124,28,245,.5);background:linear-gradient(150deg,rgba(124,28,245,.16),#0b0b0d 60%)"><div style="display:flex;gap:12px;align-items:center"><div class="thumb" style="width:52px;height:52px;font-size:28px">🌯</div><div><b style="font-size:16px">Chicken Shawarma Plate</b><div style="font-size:12px;color:#9b9ba3">Cost ₹58 · Price ₹140 · Margin 59%</div><div style="font-size:11px;font-weight:800;color:#a259ff;margin-top:4px;letter-spacing:.04em">SALE → AUTO STOCK DEDUCTION ✓</div></div></div></div>
+  <div class="mc"><b style="font-size:14px">Ingredients per plate</b>
+    <div class="ci"><span>Chicken (boneless)</span><b>120 g</b></div><div class="ci"><span>Kuboos bread</span><b>2 pcs</b></div><div class="ci"><span>Garlic mayo</span><b>30 ml</b></div><div class="ci"><span>Pickled vegetables</span><b>40 g</b></div><div class="ci" style="border:none"><span>Fries</span><b>80 g</b></div></div>
+  <div class="mc"><b style="font-size:14px">Today’s live deductions</b><span style="float:right;font-size:12px;color:#9b9ba3">42 plates</span>
+    <div class="ci"><span>Chicken</span><b class="red">− 5.04 kg</b></div><div class="ci"><span>Kuboos bread</span><b class="red">− 84 pcs</b></div><div class="ci" style="border:none"><span>Garlic mayo</span><b class="red">− 1.26 L</b></div></div>
+  <div class="bt"><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home</div><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>POS</div><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6c0 2.4-5 1.4-5 3.8 0 1 1 1.6 2.5 1.6s2.5-.5 2.5-1.5"/></svg>Orders</div><div class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Stock</div><div class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M3 12h18M3 18h18"/></svg>More</div></div>
+</section>
+
+
+
+<!-- ============ ASH TRANS: TEXT ============ -->
+<section class="screen at" id="at-text">
+  <div class="status"><span>16:38</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="hd"><img src="../../public/projects/ash-trans.webp" alt=""/><div><b>Ash Trans</b><small>Document &amp; Text Translator</small></div><span class="mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></div>
+  <div class="body">
+    <div class="seg"><div class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Text</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>PDF</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Split PDF</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Image to PDF</div></div><div class="langs"><div><small>FROM</small><div class="sel">English</div></div><span class="swap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h18"/><path d="m17 20 4-4-4-4"/><path d="M21 16H3"/></svg></span><div><small>TO</small><div class="sel">Malayalam</div></div></div><div class="cta">Translate <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    <div class="card"><div class="ch"><span><i></i>SOURCE TEXT</span></div><div class="txt">Good morning! Your order has been confirmed and will be delivered tomorrow before 5 PM. Thank you for shopping with us.</div><div class="cnt"><span>119 / 20,000</span><span>Auto-detected: English</span></div></div>
+    <div class="card out"><div class="ch"><span><i></i>TRANSLATION</span><span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</span></div><div class="txt ml">സുപ്രഭാതം! നിങ്ങളുടെ ഓർഡർ സ്ഥിരീകരിച്ചു, നാളെ വൈകുന്നേരം 5 മണിക്ക് മുമ്പ് ഡെലിവർ ചെയ്യും. ഞങ്ങളോടൊപ്പം ഷോപ്പിംഗ് ചെയ്തതിന് നന്ദി.</div>
+      <div class="meta"><span>NLLB-200 · int8</span><span>0.8 s</span><span>On-device</span></div></div>
+  </div>
+  <div style="height:16px"></div>
+</section>
+
+<!-- ============ ASH TRANS: PDF ============ -->
+<section class="screen at" id="at-pdf">
+  <div class="status"><span>16:38</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="hd"><img src="../../public/projects/ash-trans.webp" alt=""/><div><b>Ash Trans</b><small>Document &amp; Text Translator</small></div><span class="mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></div>
+  <div class="body">
+    <div class="seg"><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Text</div><div class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>PDF</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Split PDF</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Image to PDF</div></div><div class="langs"><div><small>FROM</small><div class="sel">English</div></div><span class="swap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h18"/><path d="m17 20 4-4-4-4"/><path d="M21 16H3"/></svg></span><div><small>TO</small><div class="sel">Malayalam</div></div></div><div class="cta">Translate PDF <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    <div class="card"><div class="ch"><span><i></i>DOCUMENT</span></div>
+      <div class="file"><span class="fi">PDF</span><div style="flex:1"><b>Rental_Agreement.pdf</b><small>4 pages · 312 KB · text + 1 scanned page</small></div><span style="color:var(--mu)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
+      <div class="prog"><i style="width:100%"></i></div><div class="row"><span>Page 4 / 4 · OCR on page 3</span><b style="color:var(--brt)">Done · 6.4 s</b></div>
+      <div class="opt" style="margin-top:10px"><span>Options: keep layout · fast</span><span>◂</span></div></div>
+    <div class="card out"><div class="ch"><span><i></i>TRANSLATION</span><span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</span></div>
+      <div class="page"><h6>വാടക കരാർ</h6><p>ഈ കരാർ 2026 ഡിസംബർ 1-ന് ഉടമയും വാടകക്കാരനും തമ്മിൽ ഒപ്പുവെച്ചതാണ്. പ്രതിമാസ വാടക മാസത്തിന്റെ 5-ാം തീയതിക്കുള്ളിൽ നൽകണം.</p>
+        <div class="tbl"><span>പ്രതിമാസ വാടക</span><span>₹ 12,000</span><span>സെക്യൂരിറ്റി ഡെപ്പോസിറ്റ്</span><span>₹ 36,000</span><span>കാലാവധി</span><span>11 മാസം</span></div></div>
+      <div class="dl" style="margin-top:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Rental_Agreement_ml.pdf</div></div>
+  </div>
+  <div style="height:16px"></div>
+</section>
+
+<!-- ============ ASH TRANS: SPLIT ============ -->
+<section class="screen at" id="at-split">
+  <div class="status"><span>16:38</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="hd"><img src="../../public/projects/ash-trans.webp" alt=""/><div><b>Ash Trans</b><small>Document &amp; Text Translator</small></div><span class="mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></div>
+  <div class="body">
+    <div class="seg"><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Text</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>PDF</div><div class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Split PDF</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Image to PDF</div></div><div class="cta">Split PDF <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    <div class="card"><div class="ch"><span><i></i>DOCUMENT &amp; PAGES</span></div>
+      <div class="file"><span class="fi">PDF</span><div style="flex:1"><b>Course_Notes_Sem5.pdf</b><small>48 pages · 6.2 MB</small></div><span style="color:var(--mu)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><div><small style="font-size:12px;color:var(--tx2)">From page</small><div class="inp" style="margin-top:5px">10</div></div><div><small style="font-size:12px;color:var(--tx2)">To page</small><div class="inp" style="margin-top:5px">15</div></div></div>
+      <div class="opt" style="justify-content:center;margin-top:8px;font-weight:600;background:var(--sf3)">+ Add range</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="rg">1–5 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="rg">8 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="rg">10–15 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="rg">40–48 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div></div>
+    <div class="card out"><div class="ch"><span><i></i>RESULTS</span><span class="pill">4 files</span></div>
+      <div class="file" style="margin-bottom:6px"><span class="fi">PDF</span><div style="flex:1"><b>Course_Notes_p1-5.pdf</b><small>5 pages</small></div><span style="color:var(--brt)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span></div>
+      <div class="file" style="margin-bottom:6px"><span class="fi">PDF</span><div style="flex:1"><b>Course_Notes_p8.pdf</b><small>1 page</small></div><span style="color:var(--brt)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span></div>
+      <div class="file"><span class="fi">PDF</span><div style="flex:1"><b>Course_Notes_p10-15.pdf</b><small>6 pages</small></div><span style="color:var(--brt)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span></div></div>
+  </div>
+  <div style="height:16px"></div>
+</section>
+
+<!-- ============ ASH TRANS: IMAGE TO PDF ============ -->
+<section class="screen at" id="at-image">
+  <div class="status"><span>16:38</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="hd"><img src="../../public/projects/ash-trans.webp" alt=""/><div><b>Ash Trans</b><small>Document &amp; Text Translator</small></div><span class="mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></div>
+  <div class="body">
+    <div class="seg"><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Text</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>PDF</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Split PDF</div><div class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Image to PDF</div></div><div class="cta">Convert to PDF <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    <div class="card"><div class="ch"><span><i></i>IMAGES</span><span class="pill">6 photos</span></div>
+      <div class="thumbs"><div class="th" style="background:linear-gradient(160deg,#fef3c7 0%,#fde68a 35%,#fff 36%,#f5f5f4 100%)"><em>1</em><small>IMG_2041.HEIC</small></div><div class="th" style="background:linear-gradient(170deg,#fff 0%,#f1f5f9 60%,#e2e8f0 100%)"><em>2</em><small>IMG_2042.HEIC</small></div><div class="th" style="background:repeating-linear-gradient(180deg,#fff 0 9px,#e5e7eb 9px 10px)"><em>3</em><small>receipt.jpg</small></div><div class="th" style="background:linear-gradient(160deg,#e0f2fe,#fff 50%,#f0fdf4)"><em>4</em><small>scan_04.png</small></div><div class="th" style="background:repeating-linear-gradient(180deg,#fffbeb 0 11px,#bfdbfe 11px 12px)"><em>5</em><small>notes.webp</small></div><div class="th" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0 50%,#86efac)"><em>6</em><small>id_back.jpg</small></div></div>
+      <div class="opt" style="margin-top:10px"><span>Options: A4 · One PDF · Best quality</span><span>◂</span></div></div>
+    <div class="card out"><div class="ch"><span><i></i>PAGES &amp; RESULTS</span><span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Clear all</span></div>
+      <div class="steps"><span class="done"><b>✓</b>Add images</span><span class="done"><b>✓</b>Arrange</span><span class="done"><b>✓</b>Convert to PDF</span></div>
+      <div class="file"><span class="fi">PDF</span><div style="flex:1"><b>Scans_04-Dec.pdf</b><small>6 pages · A4 · 2.1 MB</small></div><span style="color:var(--brt)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span></div></div>
+  </div>
+  <div style="height:16px"></div>
+</section>
+
+<!-- ============ ASH TRANS: FEATURES ============ -->
+<section class="screen at" id="at-features">
+  <div class="status"><span>16:38</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="hd"><img src="../../public/projects/ash-trans.webp" alt=""/><div><b>Ash Trans</b><small>Document &amp; Text Translator</small></div><span class="mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></div>
+  <div class="body" style="background:transparent;border:none;box-shadow:none;padding:4px 0 0">
+    <div class="card" style="padding:14px"><div style="font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Translate anything.<br/><span style="background:linear-gradient(100deg,#16a34a,#10b981 40%,#0ea5e9);-webkit-background-clip:text;color:transparent">Privately, on your device.</span></div>
+      <div style="font-size:12.5px;color:var(--tx2);margin-top:6px;line-height:1.5">Text, PDFs, scans and photos in seven languages. Powered by Meta’s NLLB-200, running locally.</div></div>
+    <div class="fg"><div class="fc"><span class="ic" style="background:#dcfce7;color:#15803d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span><div><b>Text translation</b><small>Type or paste, get it translated instantly.</small></div></div><div class="fc"><span class="ic" style="background:#e0f2fe;color:#0369a1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div><b>PDF translation</b><small>Same layout; only the words change.</small></div></div><div class="fc"><span class="ic" style="background:#ffedd5;color:#c2410c"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8h8M7 12h10M7 16h6"/></svg></span><div><b>Scanned PDFs</b><small>Built-in OCR reads scans and photos.</small></div></div><div class="fc"><span class="ic" style="background:#fce7f3;color:#be185d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><b>Split PDF</b><small>Pick pages, get separate PDFs.</small></div></div><div class="fc"><span class="ic" style="background:#dcfce7;color:#15803d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><div><b>Image to PDF</b><small>JPG, PNG, HEIC &amp; more into one PDF.</small></div></div><div class="fc"><span class="ic" style="background:#ede9fe;color:#6d28d9"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></span><div><b>Seven languages</b><small>English മലയാളം தமிழ் ಕನ್ನಡ العربية हिंदी Manglish</small></div></div><div class="fc"><span class="ic" style="background:#ede9fe;color:#6d28d9"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Private &amp; offline</b><small>Runs on your computer; files stay with you.</small></div></div><div class="fc"><span class="ic" style="background:#f3e8ff;color:#7e22ce"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>On your phone</b><small>Android app and mobile-friendly.</small></div></div></div>
+    <div class="card" style="margin-top:10px;display:flex;justify-content:space-around;text-align:center"><div><b style="font-size:18px;color:var(--brt)">7</b><small style="display:block;font-size:10.5px;color:var(--mu)">Languages</small></div><div><b style="font-size:18px;color:var(--brt)">600M</b><small style="display:block;font-size:10.5px;color:var(--mu)">Model params</small></div><div><b style="font-size:18px;color:var(--brt)">0</b><small style="display:block;font-size:10.5px;color:var(--mu)">Cloud calls</small></div></div>
+  </div>
+</section>
+
+<!-- ============ ASH TRANS: DARK / ARABIC ============ -->
+<section class="screen at dk" id="at-dark">
+  <div class="status"><span>16:38</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bar"></span></span></div>
+  <div class="hd"><img src="../../public/projects/ash-trans.webp" alt=""/><div><b>Ash Trans</b><small>Document &amp; Text Translator</small></div><span class="mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg></span></div>
+  <div class="body">
+    <div class="seg"><div class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Text</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>PDF</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Split PDF</div><div class=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Image to PDF</div></div><div class="langs"><div><small>FROM</small><div class="sel">English</div></div><span class="swap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h18"/><path d="m17 20 4-4-4-4"/><path d="M21 16H3"/></svg></span><div><small>TO</small><div class="sel">Arabic</div></div></div><div class="cta">Translate <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    <div class="card"><div class="ch"><span><i></i>SOURCE TEXT</span></div><div class="txt">Good morning! Your order has been confirmed and will be delivered tomorrow before 5 PM. Thank you for shopping with us.</div><div class="cnt"><span>119 / 20,000</span><span>Cached: 0</span></div></div>
+    <div class="card out"><div class="ch"><span><i></i>TRANSLATION · RTL</span><span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</span></div><div class="txt ar">صباح الخير! تم تأكيد طلبك وسيتم توصيله غدًا قبل الساعة الخامسة مساءً. شكرًا لتسوقك معنا.</div>
+      <div class="meta"><span>NLLB-200 · int8</span><span>GPU auto</span><span>0.9 s</span></div></div>
+  </div>
+  <div style="height:16px"></div>
+</section>
+
+<script>
+  const id = new URLSearchParams(location.search).get('s') || 'af-chats';
+  (document.getElementById(id) || document.querySelector('.screen')).classList.add('on');
+</script>
+</body>
+</html>

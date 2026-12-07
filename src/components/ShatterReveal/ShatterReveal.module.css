@@ -1,0 +1,35 @@
+.wrap {
+  position: relative;
+}
+
+/* The ice sheet covers the first screen-height of the section, which is all that's visible while it breaks */
+.sheet {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(100vh, 100%);
+  z-index: 4;
+  pointer-events: none;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.shard {
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+/* Glowing fault lines; they also hide the hairline seams between shards */
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 3px rgba(125, 211, 252, 0.9));
+}
+
+.lines line {
+  stroke: rgba(224, 242, 254, 0.75);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}

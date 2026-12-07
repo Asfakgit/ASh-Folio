@@ -1,0 +1,83 @@
+.blob,
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width, height;
+}
+
+.blob {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 17px;
+  transition: opacity 0.3s, background 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+/* Free-floating gradient blob; "difference" inverts whatever it passes over */
+.isDefault {
+  background: radial-gradient(circle at 32% 30%, #f0f9ff 0%, #7dd3fc 45%, #a5b4fc 100%);
+  mix-blend-mode: difference;
+}
+
+/* Wraps buttons and links */
+.isMagnet {
+  background: rgba(125, 211, 252, 0.1);
+  border: 1px solid rgba(125, 211, 252, 0.75);
+  box-shadow: 0 0 24px -4px rgba(125, 211, 252, 0.55), inset 0 0 18px rgba(165, 180, 252, 0.12);
+  backdrop-filter: blur(1px);
+}
+
+/* DRAG / VIEW */
+.labelText {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-primary);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.blob.isLabel {
+  background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 50%, #a5b4fc 100%);
+  box-shadow: 0 10px 40px -8px rgba(125, 211, 252, 0.6);
+}
+
+.blob.isLabel .labelText {
+  opacity: 1;
+}
+
+/* Thin caret over text fields */
+.isText {
+  background: #7dd3fc;
+  box-shadow: 0 0 12px rgba(125, 211, 252, 0.8);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  box-shadow: 0 0 10px #7dd3fc;
+  transition: opacity 0.3s;
+}
+
+.blob.isMagnet ~ .dot,
+.blob.isLabel ~ .dot,
+.blob.isText ~ .dot {
+  opacity: 0 !important;
+}
+
+@media (hover: none) {
+  .blob,
+  .dot {
+    display: none;
+  }
+}

@@ -1,0 +1,52 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Ice ring + soft glow that bursts out from the tap point */
+.ripple {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(186, 230, 253, 0.85);
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.28) 0%, rgba(125, 211, 252, 0.08) 45%, transparent 70%);
+  box-shadow: 0 0 18px rgba(125, 211, 252, 0.55), inset 0 0 12px rgba(165, 180, 252, 0.4);
+  animation: ripple 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ripple::after {
+  /* a second, slower ring for depth */
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(165, 180, 252, 0.6);
+  animation: ripple2 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.15);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes ripple2 {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}

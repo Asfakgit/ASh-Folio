@@ -1,0 +1,103 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: radial-gradient(circle at 50% 40%, #13202b 0%, #0a0e14 55%, #05070a 100%);
+  clip-path: inset(0 0 0 0);
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.count {
+  position: absolute;
+  top: clamp(1.2rem, 4vw, 2.5rem);
+  left: clamp(1.2rem, 4vw, 3rem);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4rem, 12vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.count span {
+  font-size: 0.35em;
+  margin-left: 0.1em;
+  color: var(--green);
+  -webkit-text-fill-color: var(--green);
+}
+
+.tagline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15em 0.45em;
+  max-width: 14em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 3.2vw, 2.4rem);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.word {
+  display: inline-block;
+  color: #e9e9ee;
+}
+
+.hl {
+  color: var(--green);
+  text-shadow: 0 0 24px var(--green-glow);
+}
+
+.track {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(2rem, 8vh, 4rem);
+  width: min(320px, 60vw);
+  height: 2px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: var(--primary-gradient);
+  box-shadow: 0 0 16px var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.brand {
+  position: absolute;
+  right: clamp(1.2rem, 4vw, 3rem);
+  bottom: clamp(1.2rem, 4vw, 2.5rem);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.brand span {
+  color: var(--green);
+}

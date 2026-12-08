@@ -114,11 +114,11 @@ const About: React.FC = () => {
                   <div className={styles.frame}>
                     <div className={styles.photoBox}>
                       <div className={styles.glow} />
-                      <img src={profile.portrait} alt={`${profile.name} portrait`} loading="lazy" />
+                      <img src={profile.aboutPhoto} alt={`${profile.name} portrait`} loading="lazy" />
                     </div>
                     <div className={styles.plate}>
                       <strong>{profile.name.toUpperCase()}</strong>
-                      <span>Independent Developer</span>
+                      <span>Full-Stack Developer</span>
                     </div>
                     <span className={styles.glare} />
                   </div>

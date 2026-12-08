@@ -18,10 +18,11 @@
   transition: opacity 0.3s, background 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 
-/* Free-floating gradient blob; "difference" inverts whatever it passes over */
+/* Free-floating glass blob: a soft see-through glow, so content under it keeps its true colours */
 .isDefault {
-  background: radial-gradient(circle at 32% 30%, #f0f9ff 0%, #7dd3fc 45%, #a5b4fc 100%);
-  mix-blend-mode: difference;
+  background: radial-gradient(circle at 32% 30%, rgba(240, 249, 255, 0.35) 0%, rgba(125, 211, 252, 0.22) 45%, rgba(165, 180, 252, 0.16) 100%);
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  box-shadow: 0 0 18px -2px rgba(125, 211, 252, 0.45);
 }
 
 /* Wraps buttons and links */

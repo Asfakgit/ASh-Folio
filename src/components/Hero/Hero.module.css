@@ -9,31 +9,88 @@
   width: min(1400px, 100%);
   height: 100%;
   margin-inline: auto;
-  border-radius: 24px;
-  overflow: hidden;
-  background: linear-gradient(160deg, rgba(28, 38, 56, 0.55), rgba(7, 9, 14, 0.7));
-  border: 1px solid var(--divider);
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   isolation: isolate;
   will-change: transform;
 }
 
-.panes {
+/* ---------- Broken glass card ---------- */
+
+/* Hidden holder for the shared gradients */
+.defs {
   position: absolute;
-  inset: -2px;
-  width: calc(100% + 4px);
-  height: calc(100% + 4px);
+  width: 0;
+  height: 0;
+}
+
+/* One piece of the card: a full copy of the scene, cut to the piece's rounded shape (mask set from Hero.tsx) */
+.layer {
+  position: absolute;
+  inset: 0;
   z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.layerBg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(28, 38, 56, 0.75), rgba(7, 9, 14, 0.85));
+}
+
+.layerSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 
-.pane {
-  transform-box: fill-box;
-  transform-origin: center;
+/* Glass tint and lit edge sit above the photo */
+.layerTop {
+  z-index: 2;
 }
 
-.streak {
-  filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.9));
+/* Lit glass edge around each piece. The stroke is centred on the cut line and the mask insets the piece by
+   half the gap, so only a thin rim shows. */
+.rim {
+  fill: none;
+  stroke: rgba(186, 230, 253, 0.5);
+  stroke-width: 15px;
+  stroke-dasharray: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Light glint that sweeps across the glass each time the pointer enters the card */
+.glint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(224, 242, 254, 0.16) 48%, rgba(224, 242, 254, 0.05) 52%, transparent 62%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage:hover .glint {
+    animation: glint 1.3s var(--ease-out) forwards;
+  }
+}
+
+@keyframes glint {
+  0% {
+    opacity: 1;
+    background-position: 100% 0;
+  }
+  100% {
+    opacity: 1;
+    background-position: 0% 0;
+  }
 }
 
 /* Photo */
@@ -47,11 +104,6 @@
   pointer-events: none;
 }
 
-.photoInner {
-  position: absolute;
-  inset: 0;
-}
-
 .photo {
   position: absolute;
   right: 0;
@@ -60,90 +112,18 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
-  -webkit-mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
-  filter: saturate(0.9) contrast(1.06) brightness(0.95);
+  /* Only the side facing the text fades out; the rest stays sharp and true to colour */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 14%, #000 32%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 14%, #000 32%);
 }
 
-.aura {
-  position: absolute;
-  left: 22%;
-  top: 8%;
-  width: 72%;
-  height: 84%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(125, 211, 252, 0.45) 0%, rgba(56, 189, 248, 0.2) 40%, transparent 70%);
-  filter: blur(40px);
-  animation: breathe 6s ease-in-out infinite;
-}
-
-/* Icy glow wrapped around the portrait (the reference's smoke halo, in the site's ice palette) */
-.halo {
-  position: absolute;
-  inset: 0;
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-
-.halo::before,
-.halo::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(34px);
-}
-
-.halo::before {
-  left: 14%;
-  top: 4%;
-  width: 76%;
-  height: 92%;
-  background: radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(56, 189, 248, 0.34) 58%, rgba(125, 211, 252, 0.12) 74%, transparent 86%);
-  animation: breathe 6s ease-in-out infinite;
-}
-
-.halo::after {
-  left: 6%;
-  top: 30%;
-  width: 40%;
-  height: 60%;
-  background: radial-gradient(circle, rgba(165, 180, 252, 0.28), transparent 65%);
-  animation: wisp 11s ease-in-out infinite;
-}
-
-@keyframes wisp {
-  50% {
-    transform: translate(18%, -14%) scale(1.15);
-    opacity: 0.55;
-  }
-}
-
-/* Recolour the photo background to the ice palette (face left untouched), then darken its edges.
-   Masked like the photo so it never shows a hard rectangle edge. */
-.photoShine {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse var(--face-rx, 17%) var(--face-ry, 25%) at var(--face-x, 47%) var(--face-y, 42%), transparent 62%, #2563eb 100%);
-  mix-blend-mode: hue;
-  opacity: 0.85;
-  -webkit-mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
-}
-
+/* Soft floor shadow so the photo settles into the card */
 .photoFade {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
-  background: radial-gradient(ellipse 30% 46% at var(--face-x, 47%) var(--face-y, 42%), transparent 50%, rgba(4, 10, 22, 0.5) 100%),
-    linear-gradient(0deg, rgba(7, 9, 14, 0.85) 0%, rgba(7, 9, 14, 0) 26%);
-}
-
-@keyframes breathe {
-  50% {
-    opacity: 0.6;
-    transform: scale(1.06);
-  }
+  background: linear-gradient(0deg, rgba(5, 9, 18, 0.7) 0%, rgba(5, 9, 18, 0) 22%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 14%, #000 32%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 14%, #000 32%);
 }
 
 /* Content */
@@ -288,33 +268,17 @@
     top: 0;
     bottom: auto;
   }
-  .photo,
-  .photoShine,
-  .photoFade {
+  .photo {
     object-position: 50% 25%;
-    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 96%);
-    mask-image: linear-gradient(180deg, #000 45%, transparent 96%);
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 98%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 98%);
   }
-  .photoWrap {
-    --face-x: 47%;
-    --face-y: 37%;
-    --face-rx: 32%;
-    --face-ry: 26%;
-  }
-  /* Only the top shard on narrow screens: stretched tall, the other edges would cut through the photo and text */
-  .paneL,
-  .paneM,
-  .paneR,
-  .streak {
+  .photoFade {
     display: none;
   }
-  .halo::before {
-    left: 10%;
-    width: 80%;
-  }
-  .aura {
-    left: 15%;
-    width: 70%;
+  /* Stacked break pattern: one break across the card, a small piece chipped off the top corner */
+  .rim {
+    stroke-width: 11px;
   }
   .content {
     position: relative;
@@ -325,21 +289,31 @@
   }
 }
 
-/* Slow idle float on touch screens (no pointer to follow) */
-.drift .photoInner {
+/* Slow idle float on touch screens (no pointer to follow): each piece drifts on its own rhythm.
+   Uses the separate translate property so it adds to the GSAP transforms. */
+.drift .layer {
   animation: drift 10s ease-in-out infinite;
+}
+
+.drift .layer:nth-of-type(2) {
+  animation-duration: 13s;
+  animation-direction: reverse;
+}
+
+.drift .layer:nth-of-type(3) {
+  animation-duration: 8s;
 }
 
 @keyframes drift {
   0%,
   100% {
-    transform: translate3d(0, 0, 0);
+    translate: 0 0;
   }
   33% {
-    transform: translate3d(-7px, 5px, 0);
+    translate: -5px 4px;
   }
   66% {
-    transform: translate3d(6px, -4px, 0);
+    translate: 4px -3px;
   }
 }
 
@@ -400,10 +374,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aura,
-  .halo::before,
-  .halo::after,
-  .drift .photoInner {
+  .stage:hover .glint,
+  .drift .layer {
     animation: none;
   }
 }

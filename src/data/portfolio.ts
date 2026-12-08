@@ -4,7 +4,7 @@ export const profile = {
   name: 'Ashfak',
   fullTitle: 'Full-Stack Developer',
   secondaryTitle: 'App Builder',
-  eyebrow: 'Software Engineer · Independent Developer',
+  eyebrow: 'Software Engineer · Full-Stack Developer',
   tagline: 'I build offline-first apps that run real businesses and everyday lives.',
   email: 'asfakahammd@gmail.com',
   /** WhatsApp number in international format, digits only (91 = India). */
@@ -12,6 +12,8 @@ export const profile = {
   github: 'https://github.com/Asfakgit',
   githubHandle: 'Asfakgit',
   portrait: '/ashfak-portrait.webp',
+  /** Suit photo for the About section's hanging frame */
+  aboutPhoto: '/professional.jpg',
   avatar: '/ashfak-avatar.webp',
 };
 

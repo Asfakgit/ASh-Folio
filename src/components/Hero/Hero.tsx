@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
@@ -8,19 +8,86 @@ import styles from './Hero.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+type Pt = [number, number];
+type Piece = {
+  pts: Pt[];
+  /** dark: the tinted glass the text sits on. glass: a lighter, see-through chip. */
+  tint?: 'dark' | 'glass';
+  /** How far the piece follows the mouse (negative moves against it) and how much it tilts */
+  depth: number;
+  spin: number;
+  /** Where the piece drifts while scrolling away, in % of the card */
+  scroll: Pt;
+  /** The piece that shows the face carries the photo's alt text */
+  face?: boolean;
+};
+
+/** The broken glass card, in a 1200 × 700 box stretched over the hero card. Wide screens: a break beside the text
+ *  and a V chipped off the top right. Phones: one break across the photo and a chip off the top corner.
+ *  No break ever crosses the text. */
+const PIECES: Record<'wide' | 'tall', Piece[]> = {
+  wide: [
+    { pts: [[0, 0], [394, 0], [700, 430], [558, 700], [0, 700]], tint: 'dark', depth: 0, spin: 0, scroll: [-6, 3] },
+    {
+      pts: [[394, 0], [941, 0], [1060, 220], [1154, 0], [1200, 0], [1200, 700], [558, 700], [700, 430]],
+      depth: 1,
+      spin: 0.6,
+      scroll: [4, 3],
+      face: true,
+    },
+    { pts: [[941, 0], [1154, 0], [1060, 220]], tint: 'glass', depth: 2, spin: 6, scroll: [6, -40] },
+  ],
+  tall: [
+    { pts: [[0, 0], [674, 0], [930, 150], [1200, 92], [1200, 249], [0, 330]], depth: 1, spin: 0.6, scroll: [0, -4], face: true },
+    { pts: [[0, 330], [1200, 249], [1200, 700], [0, 700]], tint: 'dark', depth: 0, spin: 0, scroll: [0, 4] },
+    { pts: [[674, 0], [1200, 0], [1200, 92], [930, 150]], tint: 'glass', depth: 2, spin: 6, scroll: [8, -30] },
+  ],
+};
+
+const NARROW = '(max-width: 900px)';
+
+/** Average of a piece's corners, in the 1200 × 700 box: the point it tilts around and pushes away from */
+const centre = (pts: Pt[]): Pt => [
+  pts.reduce((t, [x]) => t + x, 0) / pts.length,
+  pts.reduce((t, [, y]) => t + y, 0) / pts.length,
+];
+
+/** One piece's outline as an SVG mask image, in real pixels: inset by half the gap, every corner rounded (blur + threshold). */
+function pieceMask(w: number, h: number, pts: Pt[], gap: number, round: number) {
+  const p = pts.map(([x, y]) => `${((x * w) / 1200).toFixed(1)},${((y * h) / 700).toFixed(1)}`).join(' ');
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>` +
+    `<filter id="r" x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation="${round}"/>` +
+    `<feComponentTransfer><feFuncA type="linear" slope="18" intercept="-8.5"/></feComponentTransfer></filter>` +
+    `<mask id="m"><polygon points="${p}" fill="#fff"/>` +
+    `<polygon points="${p}" fill="none" stroke="#000" stroke-width="${gap}" stroke-linejoin="round"/></mask></defs>` +
+    `<g filter="url(#r)"><rect width="${w}" height="${h}" fill="#fff" mask="url(#m)"/></g></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
 const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [kind, setKind] = useState<'wide' | 'tall'>(() => (window.matchMedia(NARROW).matches ? 'tall' : 'wide'));
+  const pieces = PIECES[kind];
 
-  // Intro once the loader has finished, then scroll-linked motion
+  useEffect(() => {
+    const mq = window.matchMedia(NARROW);
+    const onChange = () => setKind(mq.matches ? 'tall' : 'wide');
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // Intro once the loader has finished: the pieces settle, the photo sharpens, the edges light up, then the text
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = gsap.context(() => {
-      gsap.set([`.${styles.pane}`, `.${styles.photoWrap}`, `.${styles.letter}`, `.${styles.fade}`, `.${styles.streak}`], {
+      gsap.set([`.${styles.layer}`, `.${styles.photoWrap}`, `.${styles.letter}`, `.${styles.fade}`], {
         autoAlpha: 0,
       });
+      gsap.set(`.${styles.rim}`, { strokeDashoffset: 1 });
     }, root);
     if (!ready) return () => ctx.revert();
 
@@ -28,72 +95,126 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
       const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
       intro
         .fromTo(
-          `.${styles.pane}`,
-          { autoAlpha: 0, y: (i: number) => (i % 2 ? -120 : 120), rotate: (i: number) => (i - 1.5) * 3 },
-          { autoAlpha: 1, y: 0, rotate: 0, duration: 1.6, stagger: 0.1 },
+          `.${styles.layer}`,
+          { autoAlpha: 0, y: (i: number) => (i % 2 ? -60 : 60), rotation: (i: number) => (i - 1) * 2 },
+          { autoAlpha: 1, y: 0, rotation: 0, duration: 1.4, stagger: 0.1 },
         )
-        .fromTo(
-          `.${styles.photoWrap}`,
-          { autoAlpha: 0, scale: 1.12, filter: 'blur(20px)' },
-          { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 1.6, clearProps: 'filter' },
-          0.2,
-        )
+        .fromTo(`.${styles.photoWrap}`, { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 1.6 }, 0.2)
+        .to(`.${styles.rim}`, { strokeDashoffset: 0, duration: 1.1, stagger: 0.12, ease: 'power3.inOut' }, 0.35)
         .fromTo(
           `.${styles.letter}`,
           { autoAlpha: 0, yPercent: 110, rotateX: -70 },
           { autoAlpha: 1, yPercent: 0, rotateX: 0, duration: 1.2, stagger: 0.06 },
           0.45,
         )
-        .fromTo(`.${styles.fade}`, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.09 }, 0.75)
-        .fromTo(
-          `.${styles.streak}`,
-          { autoAlpha: 1, strokeDashoffset: 1400 },
-          { autoAlpha: 1, strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' },
-          0.6,
-        );
+        .fromTo(`.${styles.fade}`, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.09 }, 0.75);
       if (reduced) intro.progress(1);
-    });
-
-    // Scroll: panes split apart and the stage recedes
-    ctx.add(() => {
-      const st = { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.8 };
-      gsap.to(`.${styles.paneTop}`, { yPercent: -30, scrollTrigger: st });
-      gsap.to(`.${styles.paneL}`, { xPercent: -10, yPercent: 6, scrollTrigger: st });
-      gsap.to(`.${styles.paneM}`, { yPercent: -18, scrollTrigger: st });
-      gsap.to(`.${styles.paneR}`, { xPercent: 12, yPercent: 6, scrollTrigger: st });
-      gsap.to(`.${styles.content}`, { y: -120, autoAlpha: 0, scrollTrigger: { ...st, end: '70% top' } });
-      gsap.to(`.${styles.photo}`, { y: 80, scale: 1.06, scrollTrigger: st });
-      gsap.to(stageRef.current, { scale: 0.92, borderRadius: 40, scrollTrigger: st });
     });
 
     return () => ctx.revert();
   }, [ready]);
 
-  // Parallax: follows the mouse on desktop. On phones it follows the phone's tilt where the browser allows that
-  // without a permission prompt (Android); until a tilt reading arrives the photo drifts slowly on its own.
+  // Scroll: the broken pieces drift apart and the stage recedes
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !ready) return;
+    const ctx = gsap.context(() => {
+      const st = { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.8 };
+      root.querySelectorAll<HTMLElement>(`.${styles.layer}`).forEach((el, i) => {
+        const [xPercent, yPercent] = pieces[i]?.scroll ?? [0, 0];
+        gsap.to(el, { xPercent, yPercent, scrollTrigger: st });
+      });
+      gsap.to(`.${styles.content}`, { y: -120, autoAlpha: 0, scrollTrigger: { ...st, end: '70% top' } });
+      gsap.to(`.${styles.photo}`, { y: 80, scale: 1.06, scrollTrigger: st });
+      gsap.to(stageRef.current, { scale: 0.92, scrollTrigger: st });
+    }, root);
+    return () => ctx.revert();
+  }, [ready, pieces]);
+
+  // Cut each layer to its piece's rounded shape, in the card's real pixels so the corners stay round
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const tall = kind === 'tall';
+    const apply = () => {
+      const w = Math.round(stage.offsetWidth);
+      const h = Math.round(stage.offsetHeight);
+      if (!w || !h) return;
+      stage.querySelectorAll<HTMLElement>(`.${styles.layer}`).forEach((el, i) => {
+        if (!pieces[i]) return;
+        const mask = pieceMask(w, h, pieces[i].pts, tall ? 8 : 12, tall ? 5 : 8);
+        el.style.setProperty('mask-image', mask);
+        el.style.setProperty('-webkit-mask-image', mask);
+      });
+    };
+    const ro = new ResizeObserver(apply);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, [kind, pieces]);
+
+  // The pieces follow the mouse, each by a different amount (and the near ones tilt), like loose glass.
+  // On phones they follow the phone's tilt where the browser allows it without a prompt (Android), and
+  // drift slowly on their own until a tilt reading arrives.
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const photo = stage.querySelector(`.${styles.photoInner}`);
-    const panes = stage.querySelector(`.${styles.panes}`);
-    const qx = gsap.quickTo(photo, 'x', { duration: 0.8, ease: 'power3' });
-    const qy = gsap.quickTo(photo, 'y', { duration: 0.8, ease: 'power3' });
-    const px = gsap.quickTo(panes, 'x', { duration: 1, ease: 'power3' });
-    const py = gsap.quickTo(panes, 'y', { duration: 1, ease: 'power3' });
+    const layers = [...stage.querySelectorAll<HTMLElement>(`.${styles.layer}`)];
+    const movers = layers.map((el) => ({
+      x: gsap.quickTo(el, 'x', { duration: 0.9, ease: 'power3' }),
+      y: gsap.quickTo(el, 'y', { duration: 0.9, ease: 'power3' }),
+      r: gsap.quickTo(el, 'rotation', { duration: 1.1, ease: 'power3' }),
+    }));
+    // The whole card also tilts in 3D toward the pointer, like a pane of glass held in the hand
+    gsap.set(stage, { transformPerspective: 1400 });
+    const tiltX = gsap.quickTo(stage, 'rotationX', { duration: 1, ease: 'power3' });
+    const tiltY = gsap.quickTo(stage, 'rotationY', { duration: 1, ease: 'power3' });
+    // Each piece follows the pointer by its depth, tilts by its spin, and while the pointer is over the card
+    // the pieces also ease apart from the middle, so the gaps between them open up
+    const push = pieces.map((p) => {
+      const [cx, cy] = centre(p.pts);
+      const dx = cx - 600;
+      const dy = (cy - 350) * (12 / 7);
+      const len = Math.hypot(dx, dy) || 1;
+      const k = p.tint === 'glass' ? 1.6 : 1;
+      return [(dx / len) * k, (dy / len) * k];
+    });
+    let last: Pt = [0, 0];
+    let spread = 0;
     const apply = (nx: number, ny: number) => {
-      qx(nx * 26);
-      qy(ny * 18);
-      px(nx * -14);
-      py(ny * -10);
+      last = [nx, ny];
+      movers.forEach((m, i) => {
+        const p = pieces[i];
+        if (!p) return;
+        m.x(nx * 30 * p.depth + push[i][0] * 12 * spread);
+        m.y(ny * 22 * p.depth + push[i][1] * 12 * spread);
+        m.r(nx * p.spin);
+      });
+      tiltY(nx * 9);
+      tiltX(-ny * 7);
     };
 
     if (!window.matchMedia('(hover: none)').matches) {
       const onMove = (e: PointerEvent) => {
         const r = stage.getBoundingClientRect();
+        spread = 1;
         apply((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
       };
+      const onEnter = () => {
+        spread = 1;
+        apply(...last);
+      };
+      const onLeave = () => {
+        spread = 0;
+        apply(0, 0);
+      };
       stage.addEventListener('pointermove', onMove);
-      return () => stage.removeEventListener('pointermove', onMove);
+      stage.addEventListener('pointerenter', onEnter);
+      stage.addEventListener('pointerleave', onLeave);
+      return () => {
+        stage.removeEventListener('pointermove', onMove);
+        stage.removeEventListener('pointerenter', onEnter);
+        stage.removeEventListener('pointerleave', onLeave);
+      };
     }
 
     stage.classList.add(styles.drift);
@@ -108,7 +229,7 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
         base = { b: e.beta, g: e.gamma };
         stage.classList.remove(styles.drift);
       }
-      // Slowly re-centre so the photo settles whichever way the phone is held
+      // Slowly re-centre so the pieces settle whichever way the phone is held
       base.b += (e.beta - base.b) * 0.01;
       base.g += (e.gamma - base.g) * 0.01;
       apply(clamp((e.gamma - base.g) / 40), clamp((e.beta - base.b) / 40));
@@ -118,72 +239,60 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
       window.removeEventListener('deviceorientation', onTilt);
       stage.classList.remove(styles.drift);
     };
-  }, []);
+  }, [pieces]);
 
   return (
     <section id="home" className={styles.hero} ref={rootRef}>
       <div className={styles.stage} ref={stageRef}>
-        {/* Glass shards. Their edges run above and beside the text, never through it. */}
-        <svg className={styles.panes} viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+        {/* Shared glass gradients for all the pieces */}
+        <svg className={styles.defs} aria-hidden="true">
           <defs>
-            <linearGradient id="pTop" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#2a4a78" stopOpacity="0.75" />
-              <stop offset="1" stopColor="#101a2c" stopOpacity="0.35" />
+            <linearGradient id="heroDark" x1="0" y1="0" x2="1" y2="0.6">
+              <stop offset="0" stopColor="#16284a" stopOpacity="0.95" />
+              <stop offset="1" stopColor="#0a101c" stopOpacity="0.9" />
             </linearGradient>
-            <linearGradient id="pL" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#14223c" stopOpacity="0.92" />
-              <stop offset="1" stopColor="#070b13" stopOpacity="0.8" />
+            <linearGradient id="heroSheen" x1="0" y1="0" x2="0.7" y2="1">
+              <stop offset="0" stopColor="#e0f2fe" stopOpacity="0.1" />
+              <stop offset="0.45" stopColor="#e0f2fe" stopOpacity="0" />
             </linearGradient>
-            <linearGradient id="pM" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#24406a" stopOpacity="0.7" />
-              <stop offset="1" stopColor="#0c1424" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="pR" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#13254a" stopOpacity="0.9" />
-              <stop offset="1" stopColor="#0a1420" stopOpacity="0.55" />
-            </linearGradient>
-            <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#fff" stopOpacity="0.4" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0.04" />
-            </linearGradient>
-            <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#7dd3fc" stopOpacity="0" />
-              <stop offset="0.5" stopColor="#dbeafe" stopOpacity="1" />
-              <stop offset="1" stopColor="#a5b4fc" stopOpacity="0" />
+            <linearGradient id="heroGlass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#bae6fd" stopOpacity="0.2" />
+              <stop offset="1" stopColor="#7dd3fc" stopOpacity="0.04" />
             </linearGradient>
           </defs>
-          <g className={`${styles.pane} ${styles.paneL}`}>
-            <polygon points="0,150 330,0 690,0 630,700 0,700" fill="url(#pL)" stroke="url(#edge)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-          </g>
-          <g className={`${styles.pane} ${styles.paneTop}`}>
-            <polygon points="0,0 300,0 0,135" fill="url(#pTop)" stroke="url(#edge)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-          </g>
-          <g className={`${styles.pane} ${styles.paneM}`}>
-            <polygon points="712,0 960,0 700,330" fill="url(#pM)" stroke="url(#edge)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-          </g>
-          <g className={`${styles.pane} ${styles.paneR}`}>
-            <polygon points="985,0 1200,0 1200,700 655,700 705,365" fill="url(#pR)" stroke="url(#edge)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-          </g>
-          <path
-            className={styles.streak}
-            d="M 640 700 C 760 600, 860 470, 980 400 S 1150 300, 1240 280"
-            fill="none"
-            stroke="url(#streak)"
-            strokeWidth="2.2"
-            strokeDasharray="1400"
-            vectorEffect="non-scaling-stroke"
-          />
         </svg>
 
-        <div className={styles.photoWrap}>
-          <div className={styles.photoInner}>
-            <div className={styles.aura} />
-            <img src={profile.portrait} alt={`Portrait of ${profile.name}`} className={styles.photo} />
-            <div className={styles.halo} />
-            <div className={styles.photoShine} />
-            <div className={styles.photoFade} />
-          </div>
-        </div>
+        {/* The broken glass card: each piece is a full copy of the scene cut to its own rounded shape,
+            so it can move on its own. The photo shifting between pieces reads as refraction. */}
+        {pieces.map((p, i) => {
+          const pts = p.pts.map(([x, y]) => `${x},${y}`).join(' ');
+          const [cx, cy] = centre(p.pts);
+          return (
+            <div
+              key={`${kind}-${i}`}
+              className={styles.layer}
+              style={{ transformOrigin: `${(cx / 12).toFixed(1)}% ${(cy / 7).toFixed(1)}%` }}
+              aria-hidden={!p.face}
+            >
+              <div className={styles.layerBg} />
+              {p.tint === 'dark' && (
+                <svg className={styles.layerSvg} viewBox="0 0 1200 700" preserveAspectRatio="none">
+                  <polygon points={pts} fill="url(#heroDark)" />
+                  <polygon points={pts} fill="url(#heroSheen)" />
+                </svg>
+              )}
+              <div className={styles.photoWrap}>
+                <img src={profile.portrait} alt={p.face ? `Portrait of ${profile.name}` : ''} className={styles.photo} />
+                <div className={styles.photoFade} />
+              </div>
+              <svg className={`${styles.layerSvg} ${styles.layerTop}`} viewBox="0 0 1200 700" preserveAspectRatio="none">
+                {p.tint === 'glass' && <polygon points={pts} fill="url(#heroGlass)" />}
+                <polygon className={styles.rim} points={pts} pathLength={1} />
+              </svg>
+              <div className={styles.glint} />
+            </div>
+          );
+        })}
 
         <div className={styles.content}>
           <span className={`${styles.eyebrow} ${styles.fade}`}>

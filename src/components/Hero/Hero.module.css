@@ -60,9 +60,9 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
-  -webkit-mask-image: radial-gradient(ellipse 48% 75% at 62% 45%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 48% 75% at 62% 45%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
-  filter: saturate(1.05) contrast(1.05);
+  -webkit-mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
+  filter: saturate(0.9) contrast(1.06) brightness(0.95);
 }
 
 .aura {
@@ -77,10 +77,66 @@
   animation: breathe 6s ease-in-out infinite;
 }
 
+/* Icy glow wrapped around the portrait (the reference's smoke halo, in the site's ice palette) */
+.halo {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.halo::before,
+.halo::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(34px);
+}
+
+.halo::before {
+  left: 14%;
+  top: 4%;
+  width: 76%;
+  height: 92%;
+  background: radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(56, 189, 248, 0.34) 58%, rgba(125, 211, 252, 0.12) 74%, transparent 86%);
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.halo::after {
+  left: 6%;
+  top: 30%;
+  width: 40%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(165, 180, 252, 0.28), transparent 65%);
+  animation: wisp 11s ease-in-out infinite;
+}
+
+@keyframes wisp {
+  50% {
+    transform: translate(18%, -14%) scale(1.15);
+    opacity: 0.55;
+  }
+}
+
+/* Recolour the photo background to the ice palette (face left untouched), then darken its edges.
+   Masked like the photo so it never shows a hard rectangle edge. */
 .photoShine {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(7, 9, 14, 0.7) 0%, rgba(7, 9, 14, 0) 22%);
+  background: radial-gradient(ellipse var(--face-rx, 17%) var(--face-ry, 25%) at var(--face-x, 47%) var(--face-y, 42%), transparent 62%, #2563eb 100%);
+  mix-blend-mode: hue;
+  opacity: 0.85;
+  -webkit-mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
+}
+
+.photoFade {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 78% at 52% 45%, #000 40%, rgba(0, 0, 0, 0.5) 64%, transparent 100%);
+  background: radial-gradient(ellipse 30% 46% at var(--face-x, 47%) var(--face-y, 42%), transparent 50%, rgba(4, 10, 22, 0.5) 100%),
+    linear-gradient(0deg, rgba(7, 9, 14, 0.85) 0%, rgba(7, 9, 14, 0) 26%);
 }
 
 @keyframes breathe {
@@ -215,246 +271,6 @@
   }
 }
 
-/* ---------- Mission control ---------- */
-
-/* Boot terminal */
-.boot {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(120% 90% at 50% 40%, #0a1424 0%, #04070d 70%);
-  visibility: hidden;
-  cursor: pointer;
-}
-
-.boot::after {
-  /* scanlines */
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(125, 211, 252, 0.05) 0 1px, transparent 1px 3px);
-  pointer-events: none;
-}
-
-.bootBox {
-  width: min(560px, 86%);
-  font-family: var(--font-mono);
-  font-size: clamp(0.72rem, 1.4vw, 0.92rem);
-  line-height: 1.9;
-  color: #bae6fd;
-  text-shadow: 0 0 12px rgba(125, 211, 252, 0.55);
-}
-
-.bootLine {
-  display: flex;
-  gap: 1rem;
-  justify-content: space-between;
-  white-space: nowrap;
-  border-bottom: 1px dashed rgba(125, 211, 252, 0.12);
-}
-
-.bootLine em {
-  font-style: normal;
-  color: #e0f2fe;
-}
-
-.bootLine:last-of-type em {
-  color: var(--lavender);
-}
-
-.bootSkip {
-  display: block;
-  margin-top: 1.4rem;
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  text-shadow: none;
-}
-
-/* Target lock around the face */
-.lock {
-  position: absolute;
-  left: 30%;
-  top: 20%;
-  width: 32%;
-  height: 39%;
-}
-
-.lock i {
-  position: absolute;
-  width: 26px;
-  height: 26px;
-  border-color: #7dd3fc;
-  border-style: solid;
-  border-width: 0;
-  filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.9));
-}
-
-.lock i:nth-of-type(1) { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
-.lock i:nth-of-type(2) { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
-.lock i:nth-of-type(3) { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; }
-.lock i:nth-of-type(4) { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
-
-.scan {
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  top: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.9), transparent);
-  box-shadow: 0 0 14px rgba(125, 211, 252, 0.8);
-  animation: scan 3.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
-}
-
-@keyframes scan {
-  0%,
-  100% {
-    top: 2%;
-    opacity: 0;
-  }
-  10%,
-  90% {
-    opacity: 1;
-  }
-  50% {
-    top: 96%;
-  }
-}
-
-.lockLabel {
-  position: absolute;
-  left: 0;
-  top: calc(100% + 10px);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.6rem;
-  border: 1px solid rgba(125, 211, 252, 0.45);
-  border-radius: 4px;
-  background: rgba(4, 7, 13, 0.6);
-  backdrop-filter: blur(6px);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #e0f2fe;
-  white-space: nowrap;
-}
-
-.lockLabel b,
-.hud b {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #7dd3fc;
-  box-shadow: 0 0 8px #7dd3fc;
-  animation: blink 1.2s steps(2, start) infinite;
-}
-
-@keyframes blink {
-  to {
-    visibility: hidden;
-  }
-}
-
-/* RGB-split glitch on the name, a short burst every few seconds */
-.name::before,
-.name::after {
-  content: attr(data-text);
-  position: absolute;
-  left: 0;
-  top: 0;
-  padding: 0.04em 0 0.06em;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.name::before {
-  color: #7dd3fc;
-}
-
-.name::after {
-  color: #c4b5fd;
-}
-
-.glitchOn::before {
-  animation: glitchA 5.5s steps(1) infinite;
-}
-
-.glitchOn::after {
-  animation: glitchB 5.5s steps(1) infinite;
-}
-
-@keyframes glitchA {
-  0%, 90%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
-  91% { opacity: 0.85; transform: translate(-6px, 1px); clip-path: inset(10% 0 62% 0); }
-  93% { opacity: 0.85; transform: translate(5px, -2px); clip-path: inset(55% 0 20% 0); }
-  95% { opacity: 0.85; transform: translate(-3px, 0); clip-path: inset(30% 0 45% 0); }
-  97% { opacity: 0; }
-}
-
-@keyframes glitchB {
-  0%, 90%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
-  92% { opacity: 0.8; transform: translate(6px, -1px); clip-path: inset(68% 0 6% 0); }
-  94% { opacity: 0.8; transform: translate(-5px, 2px); clip-path: inset(22% 0 50% 0); }
-  96% { opacity: 0.8; transform: translate(3px, 0); clip-path: inset(80% 0 2% 0); }
-  98% { opacity: 0; }
-}
-
-/* HUD readouts in the stage corners */
-.hud {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  pointer-events: none;
-}
-
-.hud span {
-  color: #bae6fd;
-}
-
-.hudTL {
-  left: 1.4rem;
-  top: 1.2rem;
-}
-
-.hudTR {
-  right: 1.4rem;
-  top: 1.2rem;
-}
-
-.hudBR {
-  right: 1.4rem;
-  bottom: 1.3rem;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.3rem;
-}
-
-.hudCoords {
-  color: var(--text-3) !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scan,
-  .glitchOn::before,
-  .glitchOn::after,
-  .lockLabel b,
-  .hud b {
-    animation: none;
-  }
-}
-
 @media (max-width: 900px) {
   .hero {
     height: auto;
@@ -472,14 +288,29 @@
     top: 0;
     bottom: auto;
   }
-  .photo {
-    object-position: 50% 25%;
-    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-  }
+  .photo,
   .photoShine,
+  .photoFade {
+    object-position: 50% 25%;
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 96%);
+    mask-image: linear-gradient(180deg, #000 45%, transparent 96%);
+  }
+  .photoWrap {
+    --face-x: 47%;
+    --face-y: 37%;
+    --face-rx: 32%;
+    --face-ry: 26%;
+  }
+  /* Only the top shard on narrow screens: stretched tall, the other edges would cut through the photo and text */
+  .paneL,
+  .paneM,
+  .paneR,
   .streak {
     display: none;
+  }
+  .halo::before {
+    left: 10%;
+    width: 80%;
   }
   .aura {
     left: 15%;
@@ -491,19 +322,6 @@
     top: auto;
     translate: none;
     padding: 46svh 1.5rem 4.5rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .lock {
-    left: 25%;
-    top: 11%;
-    width: 38%;
-    height: 50%;
-  }
-  .hudTR,
-  .hudBR {
-    display: none;
   }
 }
 
@@ -539,25 +357,6 @@
   }
   .photo {
     object-position: 50% 20%;
-  }
-  .lock {
-    left: 26%;
-    top: 7%;
-    width: 48%;
-    height: 37%;
-  }
-  .lock i {
-    width: 20px;
-    height: 20px;
-  }
-  .lockLabel {
-    font-size: 0.56rem;
-    letter-spacing: 0.12em;
-  }
-  .hudTL {
-    left: 1rem;
-    top: 0.9rem;
-    font-size: 0.56rem;
   }
   .content {
     padding: 38svh 1.25rem 1.4rem;
@@ -600,16 +399,27 @@
   }
 }
 
-/* Short phones (e.g. iPhone SE): keep the lock clear of the text */
-@media (max-width: 600px) and (max-height: 720px) {
-  .lock {
-    top: 5%;
-    height: 32%;
+@media (prefers-reduced-motion: reduce) {
+  .aura,
+  .halo::before,
+  .halo::after,
+  .drift .photoInner {
+    animation: none;
   }
-  .lockLabel {
-    display: none;
+}
+
+/* Narrow phones (360px class): keep the eyebrow on one line */
+@media (max-width: 400px) {
+  .eyebrow {
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
   }
-  .content {
-    padding-top: 34svh;
+}
+
+/* Side-by-side layout: size the name so it always ends before the photo */
+@media (min-width: 901px) {
+  .name {
+    font-size: clamp(3.6rem, 8.5vw, 9.5rem);
   }
 }

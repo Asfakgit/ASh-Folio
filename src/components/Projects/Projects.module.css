@@ -187,6 +187,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  /* Keep the chips clear of the big outlined number behind the arrow */
+  padding-right: 4rem;
 }
 
 .open {
@@ -309,6 +311,9 @@
   }
   .number {
     font-size: 5.5rem;
+  }
+  .tech {
+    padding-right: 3rem;
   }
   .featured {
     grid-column: span 1;

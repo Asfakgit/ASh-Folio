@@ -36,13 +36,22 @@ const About: React.FC = () => {
         scrollTrigger: small ? { ...cardTrigger, start: 'top 80%' } : { trigger: el, start: 'top 65%' },
       });
       // Frame drops in and settles on its string
+      // (a shorter, faded drop on phones, so the frame never floats over the section above)
       gsap.from(`.${styles.hanger}`, {
-        y: -420,
-        rotate: 18,
+        y: small ? -140 : -420,
+        rotate: small ? 10 : 18,
         duration: 1.8,
         ease: 'elastic.out(1, 0.45)',
-        scrollTrigger: { trigger: el, start: 'top 70%' },
+        scrollTrigger: small ? { trigger: `.${styles.hanger}`, start: 'top 85%' } : { trigger: el, start: 'top 70%' },
       });
+      if (small) {
+        gsap.from(`.${styles.hanger}`, {
+          opacity: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: `.${styles.hanger}`, start: 'top 85%' },
+        });
+      }
     }, el);
     return () => ctx.revert();
   }, []);

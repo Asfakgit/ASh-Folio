@@ -8,63 +8,34 @@ import styles from './Hero.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Mission-control boot lines (facts from the site only)
-const BOOT_LINES = [
-  ['> ashfak.sys', 'boot'],
-  ['> modules', 'react · capacitor · nllb-200'],
-  ['> offline sync', 'ok'],
-  ['> products online', '5'],
-  ['> locating developer', 'target acquired'],
-];
-
-const pad = (n: number, len = 2) => String(n).padStart(len, '0');
-
 const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
-  // Boot sequence, then the intro, then the target lock. Runs once the loader has finished.
+  // Intro once the loader has finished, then scroll-linked motion
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = gsap.context(() => {
-      gsap.set(
-        [`.${styles.pane}`, `.${styles.photoWrap}`, `.${styles.letter}`, `.${styles.fade}`, `.${styles.streak}`, `.${styles.hud}`, `.${styles.lock}`],
-        { autoAlpha: 0 },
-      );
+      gsap.set([`.${styles.pane}`, `.${styles.photoWrap}`, `.${styles.letter}`, `.${styles.fade}`, `.${styles.streak}`], {
+        autoAlpha: 0,
+      });
     }, root);
     if (!ready) return () => ctx.revert();
 
-    let master: gsap.core.Timeline | null = null;
     ctx.add(() => {
-      const boot = gsap.timeline();
-      boot.set(`.${styles.boot}`, { autoAlpha: 1 });
-      root.querySelectorAll<HTMLElement>(`.${styles.bootLine}`).forEach((line) => {
-        const len = line.textContent?.length ?? 20;
-        boot.fromTo(
-          line,
-          { clipPath: 'inset(0 100% 0 0)' },
-          { clipPath: 'inset(0 0% 0 0)', duration: Math.min(0.32, len * 0.009), ease: `steps(${len})` },
-          '+=0.04',
-        );
-      });
-      boot
-        .to({}, { duration: 0.18 })
-        .to(`.${styles.boot}`, { clipPath: 'inset(0 0 100% 0)', duration: 0.5, ease: 'power3.inOut' })
-        .set(`.${styles.boot}`, { autoAlpha: 0 });
-
       const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
       intro
         .fromTo(
           `.${styles.pane}`,
-          { autoAlpha: 0, y: (i: number) => (i === 1 ? -120 : 120), rotate: (i: number) => (i - 1) * 4 },
-          { autoAlpha: 1, y: 0, rotate: 0, duration: 1.6, stagger: 0.12 },
+          { autoAlpha: 0, y: (i: number) => (i % 2 ? -120 : 120), rotate: (i: number) => (i - 1.5) * 3 },
+          { autoAlpha: 1, y: 0, rotate: 0, duration: 1.6, stagger: 0.1 },
         )
         .fromTo(
           `.${styles.photoWrap}`,
-          { autoAlpha: 0, scale: 1.15, filter: 'blur(20px)' },
-          { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 1.6 },
+          { autoAlpha: 0, scale: 1.12, filter: 'blur(20px)' },
+          { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 1.6, clearProps: 'filter' },
           0.2,
         )
         .fromTo(
@@ -76,86 +47,27 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
         .fromTo(`.${styles.fade}`, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.09 }, 0.75)
         .fromTo(
           `.${styles.streak}`,
-          { autoAlpha: 1, strokeDashoffset: 1600 },
+          { autoAlpha: 1, strokeDashoffset: 1400 },
           { autoAlpha: 1, strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' },
           0.6,
-        )
-        // Brackets sweep in from the edges and lock onto the photo
-        .fromTo(
-          `.${styles.lock}`,
-          { autoAlpha: 0, scale: 2.6 },
-          { autoAlpha: 1, scale: 1, duration: 1.1, ease: 'expo.inOut' },
-          0.7,
-        )
-        .fromTo(`.${styles.lock}`, { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: 'power1.inOut' })
-        .fromTo(`.${styles.lockLabel}`, { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.5 }, '<')
-        .fromTo(`.${styles.hud}`, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.08 }, 1.1)
-        .call(() => root.querySelector(`.${styles.name}`)?.classList.add(styles.glitchOn), [], 1.6);
-
-      master = gsap.timeline();
-      master.add(boot).addLabel('reveal').add(intro, 'reveal-=0.3');
-      if (reduced) master.progress(1);
+        );
+      if (reduced) intro.progress(1);
     });
-
-    // Click or any key skips the boot sequence
-    const skip = () => {
-      if (master && master.time() < (master.labels.reveal ?? 0)) master.seek('reveal');
-    };
-    const bootEl = root.querySelector(`.${styles.boot}`);
-    bootEl?.addEventListener('pointerdown', skip);
-    window.addEventListener('keydown', skip, { once: true });
 
     // Scroll: panes split apart and the stage recedes
     ctx.add(() => {
       const st = { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.8 };
-      gsap.to(`.${styles.paneL}`, { xPercent: -14, yPercent: 6, scrollTrigger: st });
+      gsap.to(`.${styles.paneTop}`, { yPercent: -30, scrollTrigger: st });
+      gsap.to(`.${styles.paneL}`, { xPercent: -10, yPercent: 6, scrollTrigger: st });
       gsap.to(`.${styles.paneM}`, { yPercent: -18, scrollTrigger: st });
-      gsap.to(`.${styles.paneR}`, { xPercent: 14, yPercent: 6, scrollTrigger: st });
+      gsap.to(`.${styles.paneR}`, { xPercent: 12, yPercent: 6, scrollTrigger: st });
       gsap.to(`.${styles.content}`, { y: -120, autoAlpha: 0, scrollTrigger: { ...st, end: '70% top' } });
       gsap.to(`.${styles.photo}`, { y: 80, scale: 1.06, scrollTrigger: st });
       gsap.to(stageRef.current, { scale: 0.92, borderRadius: 40, scrollTrigger: st });
     });
 
-    return () => {
-      bootEl?.removeEventListener('pointerdown', skip);
-      window.removeEventListener('keydown', skip);
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, [ready]);
-
-  // Live HUD readouts: local clock, uptime and pointer position
-  useEffect(() => {
-    const root = rootRef.current;
-    const stage = stageRef.current;
-    if (!root || !stage) return;
-    const clock = root.querySelector<HTMLElement>('[data-hud="clock"]');
-    const uptime = root.querySelector<HTMLElement>('[data-hud="uptime"]');
-    const coords = root.querySelector<HTMLElement>('[data-hud="coords"]');
-    const start = Date.now();
-    const tick = () => {
-      const d = new Date();
-      if (clock) clock.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-      const up = Math.floor((Date.now() - start) / 1000);
-      if (uptime) uptime.textContent = `${pad(Math.floor(up / 3600))}:${pad(Math.floor(up / 60) % 60)}:${pad(up % 60)}`;
-    };
-    tick();
-    const id = window.setInterval(tick, 1000);
-    let raf = 0;
-    const onMove = (e: PointerEvent) => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const r = stage.getBoundingClientRect();
-        if (coords) coords.textContent = `X ${pad(Math.round(e.clientX - r.left), 4)} · Y ${pad(Math.round(e.clientY - r.top), 4)}`;
-      });
-    };
-    stage.addEventListener('pointermove', onMove);
-    return () => {
-      window.clearInterval(id);
-      cancelAnimationFrame(raf);
-      stage.removeEventListener('pointermove', onMove);
-    };
-  }, []);
 
   // Parallax: follows the mouse on desktop. On phones it follows the phone's tilt where the browser allows that
   // without a permission prompt (Android); until a tilt reading arrives the photo drifts slowly on its own.
@@ -211,22 +123,27 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
   return (
     <section id="home" className={styles.hero} ref={rootRef}>
       <div className={styles.stage} ref={stageRef}>
+        {/* Glass shards. Their edges run above and beside the text, never through it. */}
         <svg className={styles.panes} viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
           <defs>
+            <linearGradient id="pTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#2a4a78" stopOpacity="0.75" />
+              <stop offset="1" stopColor="#101a2c" stopOpacity="0.35" />
+            </linearGradient>
             <linearGradient id="pL" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#16284a" stopOpacity="0.85" />
-              <stop offset="1" stopColor="#0c1017" stopOpacity="0.6" />
+              <stop offset="0" stopColor="#14223c" stopOpacity="0.92" />
+              <stop offset="1" stopColor="#070b13" stopOpacity="0.8" />
             </linearGradient>
             <linearGradient id="pM" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#1c2638" stopOpacity="0.9" />
-              <stop offset="1" stopColor="#0c1424" stopOpacity="0.5" />
+              <stop offset="0" stopColor="#24406a" stopOpacity="0.7" />
+              <stop offset="1" stopColor="#0c1424" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="pR" x1="1" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#13254a" stopOpacity="0.9" />
               <stop offset="1" stopColor="#0a1420" stopOpacity="0.55" />
             </linearGradient>
             <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#fff" stopOpacity="0.35" />
+              <stop offset="0" stopColor="#fff" stopOpacity="0.4" />
               <stop offset="1" stopColor="#fff" stopOpacity="0.04" />
             </linearGradient>
             <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
@@ -236,21 +153,24 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
             </linearGradient>
           </defs>
           <g className={`${styles.pane} ${styles.paneL}`}>
-            <polygon points="0,0 310,0 540,700 0,700" fill="url(#pL)" stroke="url(#edge)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+            <polygon points="0,150 330,0 690,0 630,700 0,700" fill="url(#pL)" stroke="url(#edge)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+          </g>
+          <g className={`${styles.pane} ${styles.paneTop}`}>
+            <polygon points="0,0 300,0 0,135" fill="url(#pTop)" stroke="url(#edge)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
           </g>
           <g className={`${styles.pane} ${styles.paneM}`}>
-            <polygon points="335,0 800,0 565,700" fill="url(#pM)" stroke="url(#edge)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+            <polygon points="712,0 960,0 700,330" fill="url(#pM)" stroke="url(#edge)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
           </g>
           <g className={`${styles.pane} ${styles.paneR}`}>
-            <polygon points="825,0 1200,0 1200,700 590,700" fill="url(#pR)" stroke="url(#edge)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+            <polygon points="985,0 1200,0 1200,700 655,700 705,365" fill="url(#pR)" stroke="url(#edge)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
           </g>
           <path
             className={styles.streak}
-            d="M -20 560 C 300 520, 560 420, 760 330 S 1100 140, 1240 90"
+            d="M 640 700 C 760 600, 860 470, 980 400 S 1150 300, 1240 280"
             fill="none"
             stroke="url(#streak)"
             strokeWidth="2.2"
-            strokeDasharray="1600"
+            strokeDasharray="1400"
             vectorEffect="non-scaling-stroke"
           />
         </svg>
@@ -259,17 +179,9 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
           <div className={styles.photoInner}>
             <div className={styles.aura} />
             <img src={profile.portrait} alt={`Portrait of ${profile.name}`} className={styles.photo} />
+            <div className={styles.halo} />
             <div className={styles.photoShine} />
-            <div className={styles.lock} aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-              <span className={styles.scan} />
-              <span className={styles.lockLabel}>
-                <b /> Target locked · {profile.name}
-              </span>
-            </div>
+            <div className={styles.photoFade} />
           </div>
         </div>
 
@@ -277,7 +189,7 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
           <span className={`${styles.eyebrow} ${styles.fade}`}>
             <span className={styles.pulse} /> {profile.eyebrow}
           </span>
-          <h1 className={styles.name} aria-label={profile.name} data-text={profile.name.toUpperCase()}>
+          <h1 className={styles.name} aria-label={profile.name}>
             {profile.name.toUpperCase().split('').map((c, i) => (
               <span key={i} className={styles.letterMask} aria-hidden="true">
                 <span className={styles.letter}>{c}</span>
@@ -295,31 +207,6 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
             <a href="#contact" className="btn btn--ghost" onClick={(e) => (e.preventDefault(), scrollToTarget('#contact'))}>
               Get In Touch
             </a>
-          </div>
-        </div>
-
-        <div className={`${styles.hud} ${styles.hudTL}`} aria-hidden="true">
-          <b /> SYS online · local <span data-hud="clock">00:00:00</span>
-        </div>
-        <div className={`${styles.hud} ${styles.hudTR}`} aria-hidden="true">
-          Status <span>Open to new projects</span>
-        </div>
-        <div className={`${styles.hud} ${styles.hudBR}`} aria-hidden="true">
-          Uptime <span data-hud="uptime">00:00:00</span>
-          <span className={styles.hudCoords} data-hud="coords">
-            X 0000 · Y 0000
-          </span>
-        </div>
-
-        <div className={styles.boot} aria-hidden="true">
-          <div className={styles.bootBox}>
-            {BOOT_LINES.map(([k, v]) => (
-              <p key={k} className={styles.bootLine}>
-                <span>{k}</span>
-                <em>{v}</em>
-              </p>
-            ))}
-            <span className={styles.bootSkip}>click, tap or press any key to skip</span>
           </div>
         </div>
 

@@ -117,11 +117,6 @@ section {
   white-space: nowrap;
 }
 
-.chip--gold {
-  color: var(--gold-light);
-  background: var(--gold-soft);
-  border-color: var(--gold-border);
-}
 
 .chip--muted {
   color: var(--text-2);
@@ -173,36 +168,13 @@ section {
   transform: translateY(-2px);
 }
 
-.serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-}
 
-.gold-text {
-  background: var(--gold-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 .mono {
   font-family: var(--font-mono);
 }
 
-.btn--gold {
-  background: transparent;
-  color: var(--gold-light);
-  border: 1px solid var(--gold-border);
-}
 
-.btn--gold:hover {
-  background: var(--gold-soft);
-  border-color: var(--gold);
-  transform: translateY(-2px);
-}
 
 .reveal {
   opacity: 0;

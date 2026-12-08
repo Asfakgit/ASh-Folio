@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Firebase deploy cache
+.firebase/
+
+# Headless Chrome profile created by tools/mockups/render.mjs
+tools/mockups/.chrome-profile/

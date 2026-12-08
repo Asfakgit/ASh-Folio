@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "ashfak-928ab"
+  },
+  "targets": {
+    "ashfak-928ab": {
+      "hosting": {
+        "ashfak": [
+          "ashfak"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

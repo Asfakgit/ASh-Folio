@@ -10,11 +10,14 @@ import styles from './FloatingAvatar.module.css';
  * phones it also stays out of the hero and slides away while scrolling down, so it never sits on top of what
  * you're reading; it comes back when you scroll up.
  */
+// Phones and tablets: the avatar would cover content in the corner, so it gets out of the way there
+const COMPACT = '(max-width: 1024px)';
+
 const FloatingAvatar: React.FC<{ visible: boolean }> = ({ visible }) => {
   const [nearContact, setNearContact] = useState(false);
   const [scrollingDown, setScrollingDown] = useState(false);
   // Phones: the hero already has a full-width "Get In Touch" button, and the avatar would sit on top of it
-  const [inHero, setInHero] = useState(() => window.matchMedia('(max-width: 768px)').matches && window.scrollY < window.innerHeight * 0.6);
+  const [inHero, setInHero] = useState(() => window.matchMedia(COMPACT).matches && window.scrollY < window.innerHeight * 0.6);
 
   useEffect(() => {
     const seen = new Set<Element>();
@@ -28,7 +31,7 @@ const FloatingAvatar: React.FC<{ visible: boolean }> = ({ visible }) => {
     const targets = [document.getElementById('contact'), document.querySelector('footer')].filter(Boolean) as Element[];
     targets.forEach((t) => io.observe(t));
 
-    const small = window.matchMedia('(max-width: 768px)');
+    const small = window.matchMedia(COMPACT);
     let lastY = window.scrollY;
     let raf = 0;
     const onScroll = () => {

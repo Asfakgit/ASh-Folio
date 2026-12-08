@@ -13,7 +13,6 @@ export const profile = {
   githubHandle: 'Asfakgit',
   portrait: '/ashfak-portrait.webp',
   avatar: '/ashfak-avatar.webp',
-  photo: '/Ashfak.png',
 };
 
 export const stats = [

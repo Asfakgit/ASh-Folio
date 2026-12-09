@@ -18,10 +18,63 @@ export const profile = {
 };
 
 export const stats = [
+  { value: 2, suffix: '', label: 'Years in ERP Software' },
   { value: 5, suffix: '', label: 'Products Built' },
   { value: 100, suffix: '+', label: 'Commits Shipped' },
   { value: 3, suffix: '', label: 'Platforms: Web · Android · Desktop' },
 ];
+
+/**
+ * Industry experience, shown in the Experience section (under Projects). Each point appears once.
+ * `icon` names map to icons in Experience.tsx.
+ */
+export const experience = {
+  role: 'Software Developer – ERP & Business Applications',
+  company: 'MYM Infotech',
+  companyInfo: 'ERP software company · Saudi Arabia',
+  duration: '2 Years',
+  summary: 'I work across the company’s three main products: integrations, responsive interfaces, reports, product content and app releases.',
+  products: [
+    {
+      name: 'BizMagnet ERP',
+      kind: 'Enterprise Resource Planning',
+      icon: 'erp',
+      points: [
+        { icon: 'print', text: 'Created report pages and reusable print templates' },
+        { icon: 'bell', text: 'Added push notifications' },
+        { icon: 'web', text: 'Designed the product website and wrote its content' },
+        { icon: 'book', text: 'Worked on the WordPress site and Knowledge Base' },
+        { icon: 'video', text: 'Made product demo and tutorial videos' },
+      ],
+    },
+    {
+      name: 'POS',
+      kind: 'Point of Sale',
+      icon: 'pos',
+      points: [
+        { icon: 'structure', text: 'Restructured the POS modules' },
+        { icon: 'responsive', text: 'Made the UI responsive for mobile phones and POS terminal tablets' },
+        { icon: 'table', text: 'Built table selection for restaurant orders' },
+      ],
+    },
+    {
+      name: 'BizConverse',
+      kind: 'Business Chat App',
+      icon: 'chat',
+      /** Shown first, marked as the main contribution */
+      highlight: { icon: 'webhook', text: 'Built the webhook integration' },
+      points: [
+        { icon: 'search', text: 'Developed global search and chat search' },
+      ],
+    },
+  ],
+  other: [
+    { icon: 'database', text: 'Worked with SQL databases across the products' },
+    { icon: 'play', text: 'Released Android apps on the Google Play Store' },
+    { icon: 'figma', text: 'Designed web app screens in Figma' },
+    { icon: 'bug', text: 'Debugging, testing and maintenance across all products' },
+  ],
+} as const;
 
 export type Project = {
   id: string;
@@ -173,13 +226,26 @@ export const projects: Project[] = [
   },
 ];
 
+/** About section. `icon` names map to icons in About.tsx. */
 export const about = {
+  fullName: 'Ashfak Ahmmed O',
+  intro: 'I’m a Full-Stack Developer who builds ERP, POS and business software that companies rely on every day.',
   paragraphs: [
-    'I’m Ashfak. I build apps people use every day, from a cloud kitchen’s billing system to a private AI translator.',
-    'My apps work offline, feel instant and run on web, Android and desktop from one codebase.',
+    'For the past 2 years I’ve been a Software Developer at MYM Infotech, a Saudi Arabia-based ERP company, working on BizMagnet ERP, a restaurant POS and the BizConverse chat app.',
+    'Outside work I build my own products: a money ledger with chat, a cloud kitchen’s billing system, a private AI translator, and offline-first apps for planning and personal documents.',
+    'I care about software that is fast, simple to use, and keeps working when the internet doesn’t.',
   ],
-  technologies: ['React', 'TypeScript', 'Python', 'NLLB-200', 'CTranslate2', 'Tesseract OCR', 'Capacitor', 'Firebase', 'Google Apps Script', 'Electron'],
-  focus: ['Full-Stack Development', 'On-Device AI', 'Offline-First Apps', 'Cross-Platform Mobile', 'Real-Time Chat'],
+  facts: [
+    { icon: 'role', label: 'Current role', value: 'Software Developer, MYM Infotech' },
+    { icon: 'focus', label: 'Specialty', value: 'ERP, POS & business apps' },
+    { icon: 'build', label: 'Also builds', value: 'Offline-first & on-device AI apps' },
+  ],
+  stack: [
+    { group: 'Frontend & Mobile', items: ['React', 'TypeScript', 'Capacitor', 'Electron'] },
+    { group: 'Backend & Data', items: ['Python', 'SQL', 'Firebase', 'Google Apps Script'] },
+    { group: 'AI & Documents', items: ['NLLB-200', 'CTranslate2', 'Tesseract OCR'] },
+    { group: 'Design & Content', items: ['Figma', 'WordPress'] },
+  ],
 };
 
 export const services = [
@@ -196,8 +262,13 @@ export const services = [
   },
   {
     title: 'POS & Business ERP Systems',
-    desc: 'Billing, stock, staff and reports for your business.',
-    example: 'Boxy POS',
+    desc: 'Billing, stock, staff, reports and print templates for your business.',
+    example: 'Boxy POS · BizMagnet ERP',
+  },
+  {
+    title: 'Webhook & API Integrations',
+    desc: 'Connect your apps so data and events flow between them.',
+    example: 'BizConverse',
   },
   {
     title: 'Offline-First Sync & Sheets Backends',
@@ -213,19 +284,26 @@ export const services = [
   {
     title: 'Real-Time Chat & Notifications',
     desc: 'Secure chat with read receipts and push alerts.',
-    example: 'Ash Flow',
+    example: 'Ash Flow · BizMagnet ERP',
+  },
+  {
+    title: 'UI/UX Design in Figma',
+    desc: 'Clear screens and flows, designed before they’re built.',
+    example: 'BizMagnet ERP · BizConverse',
   },
 ];
 
 export const skills = [
   { title: 'Frontend Development', tools: 'React · Vite · Tailwind · MUI', projects: 4 },
-  { title: 'Cross-Platform Mobile', tools: 'Capacitor · Android · iOS', projects: 4 },
+  { title: 'ERP & Business Apps', tools: 'BizMagnet ERP · BizConverse · POS', projects: 3 },
+  { title: 'Webhooks & Integrations', tools: 'Webhooks · BizConverse', projects: 1 },
+  { title: 'UI/UX Design', tools: 'Figma · Web App UI', projects: 2 },
+  { title: 'Cross-Platform Apps', tools: 'Capacitor · Android · iOS · Electron · Play Store', projects: 4 },
   { title: 'Offline-First Data & Sync', tools: 'IndexedDB · LocalStorage · Queues', projects: 3 },
   { title: 'Cloud Backends', tools: 'Google Apps Script · Firebase', projects: 2 },
   { title: 'AI & Machine Translation', tools: 'NLLB-200 · CTranslate2 · Transformers', projects: 1 },
   { title: 'Document AI & OCR', tools: 'Tesseract · PyMuPDF · HarfBuzz', projects: 1 },
-  { title: 'Real-Time & Push', tools: 'Firestore · Realtime DB · FCM', projects: 1 },
-  { title: 'Desktop Apps', tools: 'Electron', projects: 1 },
+  { title: 'Real-Time & Push', tools: 'Firestore · Realtime DB · FCM', projects: 2 },
 ];
 
 export const techStack = [
@@ -240,15 +318,19 @@ export const techStack = [
   'Android',
   'Electron',
   'Firebase',
+  'SQL',
   'Apps Script',
   'Sheets',
   'Gradio',
+  'Figma',
+  'WordPress',
   'Git',
   'GitHub',
 ] as const;
 
 export const navLinks = [
   { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
   { label: 'AI', href: '#ai' },
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },

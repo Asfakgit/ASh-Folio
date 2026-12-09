@@ -7,6 +7,7 @@ import Cursor from './components/Cursor/Cursor';
 import Navigation from './components/Navigation/Navigation';
 import Hero from './components/Hero/Hero';
 import Stats from './components/Stats/Stats';
+import Experience from './components/Experience/Experience';
 import Projects from './components/Projects/Projects';
 import AI from './components/AI/AI';
 import About from './components/About/About';
@@ -48,6 +49,9 @@ function App() {
         {/* Each section breaks through an ice sheet as it scrolls in */}
         <ShatterReveal>
           <Projects />
+        </ShatterReveal>
+        <ShatterReveal>
+          <Experience />
         </ShatterReveal>
         <ShatterReveal>
           <AI />

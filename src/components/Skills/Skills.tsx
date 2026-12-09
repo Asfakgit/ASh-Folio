@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { IconType } from 'react-icons';
+import { FaDatabase } from 'react-icons/fa';
 import {
   SiReact,
   SiJavascript,
@@ -17,6 +18,8 @@ import {
   SiGoogleappsscript,
   SiGooglesheets,
   SiGradio,
+  SiFigma,
+  SiWordpress,
   SiGit,
   SiGithub,
 } from 'react-icons/si';
@@ -38,9 +41,12 @@ const ICONS: Record<(typeof techStack)[number], { icon: IconType; color: string 
   Android: { icon: SiAndroid, color: '#3DDC84' },
   Electron: { icon: SiElectron, color: '#9FEAF9' },
   Firebase: { icon: SiFirebase, color: '#FFCA28' },
+  SQL: { icon: FaDatabase, color: '#7DD3FC' },
   'Apps Script': { icon: SiGoogleappsscript, color: '#4285F4' },
   Sheets: { icon: SiGooglesheets, color: '#34A853' },
   Gradio: { icon: SiGradio, color: '#FF7C00' },
+  Figma: { icon: SiFigma, color: '#F24E1E' },
+  WordPress: { icon: SiWordpress, color: '#21759B' },
   Git: { icon: SiGit, color: '#F05032' },
   GitHub: { icon: SiGithub, color: '#FFFFFF' },
 };

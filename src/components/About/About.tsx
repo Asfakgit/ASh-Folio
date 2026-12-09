@@ -1,11 +1,17 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SiGithub } from 'react-icons/si';
+import { ArrowUpRight, Briefcase, Rocket, Target, type LucideIcon } from 'lucide-react';
 import { about, profile } from '../../data/portfolio';
+import { scrollToTarget } from '../../hooks/useSmoothScroll';
 import SectionHeading from '../SectionHeading/SectionHeading';
 import styles from './About.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Icon names used in portfolio.ts → icons
+const FACT_ICONS: Record<string, LucideIcon> = { role: Briefcase, focus: Target, build: Rocket };
 
 const About: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
@@ -70,35 +76,71 @@ const About: React.FC = () => {
   return (
     <section id="about" className={styles.about} ref={ref}>
       <div className="container">
-        <SectionHeading eyebrow="Engineer · Developer · Builder" title="About Me" align="left" />
+        <SectionHeading eyebrow="Who I Am" title="About Me" align="left" />
         <div className={styles.layout}>
           <div className={`glass ${styles.card}`}>
-            {about.paragraphs.map((p, i) => (
-              <p key={i} className={i === 0 ? styles.lead : styles.text} data-item>
+            <span className={styles.cardEdge} aria-hidden="true" />
+
+            <p className={styles.hello} data-item>
+              Hello, I’m <strong>{about.fullName}</strong>
+            </p>
+            <p className={styles.lead} data-item>
+              {about.intro}
+            </p>
+            {about.paragraphs.map((p) => (
+              <p key={p} className={styles.text} data-item>
                 {p}
               </p>
             ))}
 
-            <h4 className={styles.sub} data-item>
-              Technologies
-            </h4>
-            <div className={styles.chips}>
-              {about.technologies.map((t) => (
-                <span key={t} className="chip" data-item>
-                  {t}
-                </span>
-              ))}
-            </div>
+            {/* Quick facts */}
+            <ul className={styles.facts}>
+              {about.facts.map((f) => {
+                const Icon = FACT_ICONS[f.icon];
+                return (
+                  <li key={f.label} className={styles.fact} data-item>
+                    <span className={styles.factIcon} aria-hidden="true">
+                      <Icon size={18} strokeWidth={1.8} />
+                    </span>
+                    <span>
+                      <span className={styles.factLabel}>{f.label}</span>
+                      <span className={styles.factValue}>{f.value}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
 
+            {/* Technologies, grouped */}
             <h4 className={styles.sub} data-item>
-              Areas of Focus
+              Technologies I use
             </h4>
-            <div className={styles.chips}>
-              {about.focus.map((t) => (
-                <span key={t} className="chip chip--muted" data-item>
-                  {t}
-                </span>
+            <dl className={styles.stack}>
+              {about.stack.map((g) => (
+                <div key={g.group} className={styles.stackRow} data-item>
+                  <dt>{g.group}</dt>
+                  <dd>
+                    {g.items.map((t) => (
+                      <span key={t} className="chip chip--muted">
+                        {t}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
               ))}
+            </dl>
+
+            <div className={styles.actions} data-item>
+              <a
+                href="#contact"
+                className="btn btn--primary"
+                onClick={(e) => (e.preventDefault(), scrollToTarget('#contact'))}
+              >
+                Get in touch <ArrowUpRight size={16} />
+              </a>
+              <a href={profile.github} className="btn btn--ghost" target="_blank" rel="noreferrer">
+                <SiGithub size={16} /> GitHub
+              </a>
             </div>
           </div>
 
@@ -117,7 +159,7 @@ const About: React.FC = () => {
                       <img src={profile.aboutPhoto} alt={`${profile.name} portrait`} loading="lazy" />
                     </div>
                     <div className={styles.plate}>
-                      <strong>{profile.name.toUpperCase()}</strong>
+                      <strong>{about.fullName}</strong>
                       <span>Full-Stack Developer</span>
                     </div>
                     <span className={styles.glare} />

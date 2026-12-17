@@ -3,15 +3,52 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { caseStudies, projects, type Project } from '../../data/portfolio';
+import { useAutoplay } from '../../hooks/useAutoplay';
 import SectionHeading from '../SectionHeading/SectionHeading';
 import ProjectView from './ProjectView';
 import styles from './Projects.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const Card: React.FC<{ project: Project; onOpen: (el: HTMLElement) => void }> = ({ project, onOpen }) => {
+/** The screens on a card. They move on by themselves: the fan swaps places, the big phone swipes. */
+const CardPhones: React.FC<{ shots: string[]; layout: 'wide' | 'tall'; paused: boolean }> = ({ shots, layout, paused }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const shots = project.featured ? caseStudies.find((c) => c.id === project.id)?.phones : undefined;
+  const onScreen = useRef(false);
+  const [turn, setTurn] = useState(0);
+  const n = shots.length;
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const io = new IntersectionObserver(([e]) => (onScreen.current = e.isIntersecting));
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  useAutoplay(
+    () => setTurn((t) => t + 1),
+    () => paused || !onScreen.current,
+  );
+
+  /** 0 is the screen in front, 1 the one that just left it. */
+  const place = (i: number) => (((turn - i) % n) + n) % n;
+  const images = (className: (i: number) => string | undefined) =>
+    shots.map((s, i) => <img key={s} src={s} alt="" loading="lazy" className={className(i)} />);
+
+  return (
+    <div className={styles.phones} ref={ref} aria-hidden="true">
+      {layout === 'wide' ? (
+        images((i) => styles[`phone${place(i)}`])
+      ) : (
+        <div className={`${styles.device} ${turn ? styles.moving : ''}`}>
+          {images((i) => [styles.shown, styles.left][place(i)])}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const Card: React.FC<{ project: Project; paused: boolean; onOpen: (el: HTMLElement) => void }> = ({ project, paused, onOpen }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const shots = caseStudies.find((c) => c.id === project.id)?.phones;
 
   const onMove = (e: React.PointerEvent) => {
     const el = ref.current;
@@ -39,7 +76,7 @@ const Card: React.FC<{ project: Project; onOpen: (el: HTMLElement) => void }> = 
           if (ref.current) onOpen(ref.current);
         }
       }}
-      className={`${styles.card} ${project.featured ? styles.featured : ''}`}
+      className={`${styles.card} ${project.layout ? styles[project.layout] : ''}`}
       style={{ '--accent': project.accent } as React.CSSProperties}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
@@ -68,13 +105,7 @@ const Card: React.FC<{ project: Project; onOpen: (el: HTMLElement) => void }> = 
         <p className={styles.summary}>{project.summary}</p>
       </div>
 
-      {shots && (
-        <div className={styles.phones} aria-hidden="true">
-          {shots.slice(0, 3).map((s, i) => (
-            <img key={s} src={s} alt="" loading="lazy" className={styles[`phone${i}`]} />
-          ))}
-        </div>
-      )}
+      {project.layout && shots && <CardPhones shots={shots} layout={project.layout} paused={paused} />}
 
       <div className={styles.cardFoot}>
         <div className={styles.tech}>
@@ -171,7 +202,7 @@ const Projects: React.FC = () => {
         <SectionHeading eyebrow="Featured Works" title="Projects" />
         <div className={styles.grid}>
           {projects.map((p) => (
-            <Card key={p.id} project={p} onOpen={(el) => open(p.id, el)} />
+            <Card key={p.id} project={p} paused={openId !== null} onOpen={(el) => open(p.id, el)} />
           ))}
         </div>
       </div>

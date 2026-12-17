@@ -93,8 +93,11 @@ export type Project = {
   gallery?: { src: string; caption: string; frame?: 'phone' | 'desktop' }[];
   live?: string;
   accent: string;
-  /** A wide card with three phone screens, taken from the project's case study. */
-  featured?: boolean;
+  /**
+   * Cards with screens from the project's case study: 'wide' fans out three phones,
+   * 'tall' is two rows high with one big phone. Others are small, without screens.
+   */
+  layout?: 'wide' | 'tall';
 };
 
 export const projects: Project[] = [
@@ -132,11 +135,44 @@ export const projects: Project[] = [
       { src: '/mockups/af-login.webp', caption: 'Animated sign-in for chosen members' },
     ],
     accent: '#7dd3fc',
-    featured: true,
+    layout: 'wide',
+  },
+  {
+    id: 'ash-maal',
+    number: '02',
+    name: 'Ash Maal',
+    category: 'Personal Finance · Income & Expenses',
+    summary: 'Record daily income and expenses, and always know your balance.',
+    description:
+      'A daily money diary for your bank and cash. It keeps working without internet, and loans you mark go straight to Ash Flow.',
+    logo: '/projects/ash-maal.webp',
+    status: 'Live',
+    platforms: ['Web (PWA)'],
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'IndexedDB', 'Service Worker', 'Google Apps Script'],
+    features: [
+      'Income and expenses in a few taps',
+      'Live totals for bank and cash',
+      'Works offline and syncs later',
+      'Loans sync to Ash Flow, and balances come back',
+      'Reports as PDF, Excel or CSV',
+      'PIN lock and OLED Black theme',
+    ],
+    live: 'https://ash-maal.vercel.app',
+    gallery: [
+      { src: '/mockups/am-home.webp', caption: 'Total, wallet, bank & today' },
+      { src: '/mockups/am-add.webp', caption: 'Add an expense in a few taps' },
+      { src: '/mockups/am-people.webp', caption: 'People & loans, linked with Ash Flow' },
+      { src: '/mockups/af-ashmaal.webp', caption: 'The connection, seen from Ash Flow' },
+      { src: '/mockups/am-activity.webp', caption: 'Every transaction, searchable' },
+      { src: '/mockups/am-reports.webp', caption: 'Reports you can export' },
+      { src: '/mockups/am-offline.webp', caption: 'OLED Black theme, working offline' },
+    ],
+    accent: '#f5d77f',
+    layout: 'tall',
   },
   {
     id: 'boxy',
-    number: '02',
+    number: '03',
     name: 'Boxy POS',
     category: 'Point of Sale · Kitchen ERP',
     summary: 'Billing, stock and profit for a real cloud kitchen.',
@@ -168,41 +204,6 @@ export const projects: Project[] = [
     accent: '#a5b4fc',
   },
   {
-    id: 'ash-maal',
-    number: '03',
-    name: 'Ash Maal',
-    category: 'Personal Finance · Income & Expenses',
-    summary: 'Record daily income and expenses, and always know your balance.',
-    description:
-      'A daily money diary for your bank and cash. It keeps working without internet, and loans you mark go straight to Ash Flow.',
-    logo: '/projects/ash-maal.webp',
-    status: 'Live',
-    platforms: ['Web (PWA)'],
-    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'IndexedDB', 'Service Worker', 'Google Apps Script'],
-    features: [
-      'Income and expenses in a few taps',
-      'Live totals for bank and cash',
-      'Works offline and syncs later',
-      'Loans sync to Ash Flow, and balances come back',
-      'Reports as PDF, Excel or CSV',
-      'PIN lock and OLED Black theme',
-    ],
-    live: 'https://ash-maal.vercel.app',
-    gallery: [
-      { src: '/mockups/am-d-home.webp', caption: 'Home: balance, today & cash flow', frame: 'desktop' },
-      { src: '/mockups/am-d-reports.webp', caption: 'Monthly report with savings rate', frame: 'desktop' },
-      { src: '/mockups/am-home.webp', caption: 'Total, wallet, bank & today' },
-      { src: '/mockups/am-add.webp', caption: 'Add an expense in a few taps' },
-      { src: '/mockups/am-people.webp', caption: 'People & loans, linked with Ash Flow' },
-      { src: '/mockups/af-ashmaal.webp', caption: 'The connection, seen from Ash Flow' },
-      { src: '/mockups/am-activity.webp', caption: 'Every transaction, searchable' },
-      { src: '/mockups/am-reports.webp', caption: 'Reports you can export' },
-      { src: '/mockups/am-offline.webp', caption: 'OLED Black theme, working offline' },
-    ],
-    accent: '#f5d77f',
-    featured: true,
-  },
-  {
     id: 'ash-trans',
     number: '04',
     name: 'Ash Trans',
@@ -222,6 +223,16 @@ export const projects: Project[] = [
       'Secure access from your phone',
     ],
     github: 'https://github.com/Asfakgit/Ash-Trans',
+    gallery: [
+      { src: '/mockups/at-text.webp', caption: 'English to Malayalam' },
+      { src: '/mockups/at-pages.webp', caption: 'A PDF before and after, same layout' },
+      { src: '/mockups/at-pdf.webp', caption: 'Translate a PDF and download it' },
+      { src: '/mockups/at-arabic.webp', caption: 'Arabic, right to left' },
+      { src: '/mockups/at-image.webp', caption: 'Photos into one PDF' },
+      { src: '/mockups/at-split.webp', caption: 'Split a PDF into parts' },
+      { src: '/mockups/at-manglish.webp', caption: 'Manglish: Malayalam in English letters' },
+      { src: '/mockups/at-hindi.webp', caption: 'Hindi, in the light theme' },
+    ],
     accent: '#38bdf8',
   },
   {
@@ -388,6 +399,7 @@ export type CaseStudy = {
   lead: string;
   accent: string;
   logo: string;
+  /** For the project's card: three for a 'wide' one, three or more for a 'tall' one. */
   phones: string[];
   metrics: { value: string; label: string }[];
   groups: { title: string; icon: 'chat' | 'shield' | 'chart' | 'bolt' | 'pos' | 'recipe' | 'team' | 'cloud' | 'link' | 'controls' | 'wallet'; points: string[] }[];
@@ -462,8 +474,57 @@ export const caseStudies: CaseStudy[] = [
     github: 'https://github.com/Asfakgit/Ash-flow',
   },
   {
+    id: 'ash-maal',
+    eyebrow: 'Case Study 02 · Personal Finance',
+    title: 'Ash Maal',
+    lead: 'Every rupee, in balance: daily income and expenses for bank and cash, online or off.',
+    accent: '#f5d77f',
+    logo: '/projects/ash-maal.webp',
+    phones: ['/mockups/am-home.webp', '/mockups/am-add.webp', '/mockups/am-people.webp', '/mockups/am-activity.webp', '/mockups/am-reports.webp'],
+    metrics: [
+      { value: '18', label: 'Ready-made categories' },
+      { value: '8,000', label: 'Entries tested offline' },
+      { value: '3', label: 'Export formats' },
+      { value: '3', label: 'Themes, with OLED Black' },
+    ],
+    groups: [
+      {
+        title: 'Quick daily entry',
+        icon: 'wallet',
+        points: [
+          'Amount, category, save',
+          'Remove and reorder categories your way',
+        ],
+      },
+      {
+        title: 'Works without internet',
+        icon: 'bolt',
+        points: [
+          'Opens, saves and reports while offline',
+          'Merges changes from your other devices',
+        ],
+      },
+      {
+        title: 'Connected to Ash Flow',
+        icon: 'link',
+        points: [
+          'Loans you mark are added to Ash Flow',
+          'Both apps show the same balances',
+        ],
+      },
+      {
+        title: 'Reports & privacy',
+        icon: 'shield',
+        points: [
+          'Reports as PDF, Excel or CSV',
+          'PIN lock and hidden balances',
+        ],
+      },
+    ],
+  },
+  {
     id: 'boxy',
-    eyebrow: 'Case Study 02 · Restaurant Tech',
+    eyebrow: 'Case Study 03 · Restaurant Tech',
     title: 'Boxy POS',
     lead: 'The billing and kitchen system that runs Boxy Cloud Kitchen every day.',
     accent: '#a5b4fc',
@@ -510,55 +571,6 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     github: 'https://github.com/Asfakgit/Boxy',
-  },
-  {
-    id: 'ash-maal',
-    eyebrow: 'Case Study 03 · Personal Finance',
-    title: 'Ash Maal',
-    lead: 'Every rupee, in balance: daily income and expenses for bank and cash, online or off.',
-    accent: '#f5d77f',
-    logo: '/projects/ash-maal.webp',
-    phones: ['/mockups/am-home.webp', '/mockups/am-add.webp', '/mockups/am-reports.webp'],
-    metrics: [
-      { value: '18', label: 'Ready-made categories' },
-      { value: '8,000', label: 'Entries tested offline' },
-      { value: '3', label: 'Export formats' },
-      { value: '3', label: 'Themes, with OLED Black' },
-    ],
-    groups: [
-      {
-        title: 'Quick daily entry',
-        icon: 'wallet',
-        points: [
-          'Amount, category, save',
-          'Remove and reorder categories your way',
-        ],
-      },
-      {
-        title: 'Works without internet',
-        icon: 'bolt',
-        points: [
-          'Opens, saves and reports while offline',
-          'Merges changes from your other devices',
-        ],
-      },
-      {
-        title: 'Connected to Ash Flow',
-        icon: 'link',
-        points: [
-          'Loans you mark are added to Ash Flow',
-          'Both apps show the same balances',
-        ],
-      },
-      {
-        title: 'Reports & privacy',
-        icon: 'shield',
-        points: [
-          'Reports as PDF, Excel or CSV',
-          'PIN lock and hidden balances',
-        ],
-      },
-    ],
   },
 ];
 

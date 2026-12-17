@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { caseStudies, projects, type CaseStudy, type Project } from '../../data/portfolio';
+import { useAutoplay } from '../../hooks/useAutoplay';
 import { getLenis } from '../../hooks/useSmoothScroll';
 import Scramble from '../Scramble/Scramble';
 import styles from './ProjectView.module.css';
@@ -98,33 +99,6 @@ const useWheelSwipe = (ref: React.RefObject<HTMLElement | null>, onStep: (dir: n
       window.clearTimeout(idle);
     };
   }, [ref]);
-};
-
-/**
- * Advances a carousel every AUTOPLAY_MS. Skips while busy (e.g. mid-drag), while the tab is hidden,
- * and for a short hold after the visitor interacts. Returns poke(), to call on any manual interaction.
- */
-const AUTOPLAY_MS = 1500;
-const HOLD_AFTER_INTERACTION_MS = 3000;
-const useAutoplay = (advance: () => void, busy: () => boolean) => {
-  const holdUntil = useRef(0);
-  const adv = useRef(advance);
-  const isBusy = useRef(busy);
-  useEffect(() => {
-    adv.current = advance;
-    isBusy.current = busy;
-  });
-  useEffect(() => {
-    if (reduced()) return;
-    const id = window.setInterval(() => {
-      if (document.hidden || isBusy.current() || performance.now() < holdUntil.current) return;
-      adv.current();
-    }, AUTOPLAY_MS);
-    return () => window.clearInterval(id);
-  }, []);
-  return useCallback(() => {
-    holdUntil.current = performance.now() + HOLD_AFTER_INTERACTION_MS;
-  }, []);
 };
 
 /** Did a pointer drag count as a swipe? Far enough, or a quick flick. */

@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Card: React.FC<{ project: Project; onOpen: (el: HTMLElement) => void }> = ({ project, onOpen }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const shots = project.id === 'ash-flow' ? caseStudies.find((c) => c.id === project.id)?.phones : undefined;
+  const shots = project.featured ? caseStudies.find((c) => c.id === project.id)?.phones : undefined;
 
   const onMove = (e: React.PointerEvent) => {
     const el = ref.current;
@@ -39,7 +39,7 @@ const Card: React.FC<{ project: Project; onOpen: (el: HTMLElement) => void }> = 
           if (ref.current) onOpen(ref.current);
         }
       }}
-      className={`${styles.card} ${project.id === 'ash-flow' ? styles.featured : ''}`}
+      className={`${styles.card} ${project.featured ? styles.featured : ''}`}
       style={{ '--accent': project.accent } as React.CSSProperties}
       onPointerMove={onMove}
       onPointerLeave={onLeave}

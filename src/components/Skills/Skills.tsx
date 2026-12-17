@@ -5,6 +5,7 @@ import type { IconType } from 'react-icons';
 import { FaDatabase } from 'react-icons/fa';
 import {
   SiReact,
+  SiNextdotjs,
   SiJavascript,
   SiTypescript,
   SiPython,
@@ -31,6 +32,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const ICONS: Record<(typeof techStack)[number], { icon: IconType; color: string }> = {
   React: { icon: SiReact, color: '#61DAFB' },
+  'Next.js': { icon: SiNextdotjs, color: '#FFFFFF' },
   JavaScript: { icon: SiJavascript, color: '#F7DF1E' },
   TypeScript: { icon: SiTypescript, color: '#3178C6' },
   Python: { icon: SiPython, color: '#4B8BBE' },

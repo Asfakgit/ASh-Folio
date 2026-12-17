@@ -19,7 +19,7 @@ export const profile = {
 
 export const stats = [
   { value: 2, suffix: '', label: 'Years in ERP Software' },
-  { value: 5, suffix: '', label: 'Products Built' },
+  { value: 6, suffix: '', label: 'Products Built' },
   { value: 100, suffix: '+', label: 'Commits Shipped' },
   { value: 3, suffix: '', label: 'Platforms: Web · Android · Desktop' },
 ];
@@ -93,6 +93,8 @@ export type Project = {
   gallery?: { src: string; caption: string; frame?: 'phone' | 'desktop' }[];
   live?: string;
   accent: string;
+  /** A wide card with three phone screens, taken from the project's case study. */
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
@@ -112,11 +114,12 @@ export const projects: Project[] = [
       'Lent, borrowed and partial payments with live balances',
       'Private and group chat with read receipts',
       'Push notifications and daily reminders',
-      'Settle one entry or a whole account in one tap',
+      'Loans marked in Ash Maal are added by themselves',
       'Audit trail for every change',
       'Reports with a Liquidity Health Score',
     ],
     github: 'https://github.com/Asfakgit/Ash-flow',
+    live: 'https://ash-flow.vercel.app',
     gallery: [
       { src: '/mockups/af-overview.webp', caption: 'Financial overview & person balances' },
       { src: '/mockups/af-reports.webp', caption: 'Reports with Neural Telemetry insights' },
@@ -125,8 +128,11 @@ export const projects: Project[] = [
       { src: '/mockups/af-features.webp', caption: 'Feature controls' },
       { src: '/mockups/af-settings.webp', caption: 'Themes, reminders & notifications' },
       { src: '/mockups/af-audit.webp', caption: 'Immutable audit history' },
+      { src: '/mockups/af-ashmaal.webp', caption: 'Connected with Ash Maal' },
+      { src: '/mockups/af-login.webp', caption: 'Animated sign-in for chosen members' },
     ],
     accent: '#7dd3fc',
+    featured: true,
   },
   {
     id: 'boxy',
@@ -162,8 +168,43 @@ export const projects: Project[] = [
     accent: '#a5b4fc',
   },
   {
-    id: 'ash-trans',
+    id: 'ash-maal',
     number: '03',
+    name: 'Ash Maal',
+    category: 'Personal Finance · Income & Expenses',
+    summary: 'Record daily income and expenses, and always know your balance.',
+    description:
+      'A daily money diary for your bank and cash. It keeps working without internet, and loans you mark go straight to Ash Flow.',
+    logo: '/projects/ash-maal.webp',
+    status: 'Live',
+    platforms: ['Web (PWA)'],
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'IndexedDB', 'Service Worker', 'Google Apps Script'],
+    features: [
+      'Income and expenses in a few taps',
+      'Live totals for bank and cash',
+      'Works offline and syncs later',
+      'Loans sync to Ash Flow, and balances come back',
+      'Reports as PDF, Excel or CSV',
+      'PIN lock and OLED Black theme',
+    ],
+    live: 'https://ash-maal.vercel.app',
+    gallery: [
+      { src: '/mockups/am-d-home.webp', caption: 'Home: balance, today & cash flow', frame: 'desktop' },
+      { src: '/mockups/am-d-reports.webp', caption: 'Monthly report with savings rate', frame: 'desktop' },
+      { src: '/mockups/am-home.webp', caption: 'Total, wallet, bank & today' },
+      { src: '/mockups/am-add.webp', caption: 'Add an expense in a few taps' },
+      { src: '/mockups/am-people.webp', caption: 'People & loans, linked with Ash Flow' },
+      { src: '/mockups/af-ashmaal.webp', caption: 'The connection, seen from Ash Flow' },
+      { src: '/mockups/am-activity.webp', caption: 'Every transaction, searchable' },
+      { src: '/mockups/am-reports.webp', caption: 'Reports you can export' },
+      { src: '/mockups/am-offline.webp', caption: 'OLED Black theme, working offline' },
+    ],
+    accent: '#f5d77f',
+    featured: true,
+  },
+  {
+    id: 'ash-trans',
+    number: '04',
     name: 'Ash Trans',
     category: 'AI Translation · PDF & OCR',
     summary: 'Translate text, PDFs and images in 7 languages, privately.',
@@ -185,7 +226,7 @@ export const projects: Project[] = [
   },
   {
     id: 'ash-do',
-    number: '04',
+    number: '05',
     name: 'Ash Do',
     category: 'Productivity · Focus · Diary',
     summary: 'Plan, focus and journal. Private and offline.',
@@ -207,7 +248,7 @@ export const projects: Project[] = [
   },
   {
     id: 'ash-vault',
-    number: '05',
+    number: '06',
     name: 'Ash Vault',
     category: 'Security · Digital Vault',
     summary: 'A private vault for documents, IDs and photos.',
@@ -232,7 +273,7 @@ export const about = {
   intro: 'I’m a Full-Stack Developer who builds ERP, POS and business software that companies rely on every day.',
   paragraphs: [
     'For the past 2 years I’ve been a Software Developer at MYM Infotech, a Saudi Arabia-based ERP company, working on BizMagnet ERP, a restaurant POS and the BizConverse chat app.',
-    'Outside work I build my own products: a money ledger with chat, a cloud kitchen’s billing system, a private AI translator, and offline-first apps for planning and personal documents.',
+    'Outside work I build my own products: a money ledger with chat, a daily income and expense tracker, a cloud kitchen’s billing system, a private AI translator, and offline-first apps for planning and personal documents.',
     'I care about software that is fast, simple to use, and keeps working when the internet doesn’t.',
   ],
   facts: [
@@ -241,7 +282,7 @@ export const about = {
     { icon: 'build', label: 'Also builds', value: 'Offline-first & on-device AI apps' },
   ],
   stack: [
-    { group: 'Frontend & Mobile', items: ['React', 'TypeScript', 'Capacitor', 'Electron'] },
+    { group: 'Frontend & Mobile', items: ['React', 'Next.js', 'TypeScript', 'Capacitor', 'Electron'] },
     { group: 'Backend & Data', items: ['Python', 'SQL', 'Firebase', 'Google Apps Script'] },
     { group: 'AI & Documents', items: ['NLLB-200', 'CTranslate2', 'Tesseract OCR'] },
     { group: 'Design & Content', items: ['Figma', 'WordPress'] },
@@ -252,7 +293,7 @@ export const services = [
   {
     title: 'Full-Stack Web Applications',
     desc: 'Fast web apps, from idea to launch.',
-    example: 'Ash Flow',
+    example: 'Ash Flow · Ash Maal',
     tag: 'Popular',
   },
   {
@@ -268,12 +309,12 @@ export const services = [
   {
     title: 'Webhook & API Integrations',
     desc: 'Connect your apps so data and events flow between them.',
-    example: 'BizConverse',
+    example: 'BizConverse · Ash Maal',
   },
   {
     title: 'Offline-First Sync & Sheets Backends',
     desc: 'Apps that work offline and sync when back online.',
-    example: 'Boxy POS · Ash Flow',
+    example: 'Boxy POS · Ash Maal',
   },
   {
     title: 'AI Translation, OCR & Document AI',
@@ -294,13 +335,13 @@ export const services = [
 ];
 
 export const skills = [
-  { title: 'Frontend Development', tools: 'React · Vite · Tailwind · MUI', projects: 4 },
+  { title: 'Frontend Development', tools: 'React · Next.js · Vite · Tailwind · MUI', projects: 5 },
   { title: 'ERP & Business Apps', tools: 'BizMagnet ERP · BizConverse · POS', projects: 3 },
-  { title: 'Webhooks & Integrations', tools: 'Webhooks · BizConverse', projects: 1 },
+  { title: 'Webhooks & Integrations', tools: 'Webhooks · BizConverse · Ash Flow link', projects: 2 },
   { title: 'UI/UX Design', tools: 'Figma · Web App UI', projects: 2 },
   { title: 'Cross-Platform Apps', tools: 'Capacitor · Android · iOS · Electron · Play Store', projects: 4 },
-  { title: 'Offline-First Data & Sync', tools: 'IndexedDB · LocalStorage · Queues', projects: 3 },
-  { title: 'Cloud Backends', tools: 'Google Apps Script · Firebase', projects: 2 },
+  { title: 'Offline-First Data & Sync', tools: 'IndexedDB · Service Workers · Queues', projects: 4 },
+  { title: 'Cloud Backends', tools: 'Google Apps Script · Firebase', projects: 3 },
   { title: 'AI & Machine Translation', tools: 'NLLB-200 · CTranslate2 · Transformers', projects: 1 },
   { title: 'Document AI & OCR', tools: 'Tesseract · PyMuPDF · HarfBuzz', projects: 1 },
   { title: 'Real-Time & Push', tools: 'Firestore · Realtime DB · FCM', projects: 2 },
@@ -308,6 +349,7 @@ export const skills = [
 
 export const techStack = [
   'React',
+  'Next.js',
   'JavaScript',
   'TypeScript',
   'Python',
@@ -348,8 +390,8 @@ export type CaseStudy = {
   logo: string;
   phones: string[];
   metrics: { value: string; label: string }[];
-  groups: { title: string; icon: 'chat' | 'shield' | 'chart' | 'bolt' | 'pos' | 'recipe' | 'team' | 'cloud'; points: string[] }[];
-  github: string;
+  groups: { title: string; icon: 'chat' | 'shield' | 'chart' | 'bolt' | 'pos' | 'recipe' | 'team' | 'cloud' | 'link' | 'controls' | 'wallet'; points: string[] }[];
+  github?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -362,7 +404,7 @@ export const caseStudies: CaseStudy[] = [
     logo: '/projects/ash-flow.webp',
     phones: ['/mockups/af-chat.webp', '/mockups/af-overview.webp', '/mockups/af-reports.webp'],
     metrics: [
-      { value: '59', label: 'Commits' },
+      { value: '64', label: 'Commits' },
       { value: '4', label: 'Platforms' },
       { value: '25', label: 'Members per group' },
       { value: '0 ms', label: 'Optimistic UI latency' },
@@ -400,6 +442,22 @@ export const caseStudies: CaseStudy[] = [
           'Web, Android, iOS and desktop',
         ],
       },
+      {
+        title: 'Linked with Ash Maal',
+        icon: 'link',
+        points: [
+          'Loans and repayments arrive by themselves',
+          'One tap in Ash Maal opens it as the same member',
+        ],
+      },
+      {
+        title: 'Admin controls',
+        icon: 'controls',
+        points: [
+          'Switch features on or off for each member',
+          'Choose who sees the animated sign-in',
+        ],
+      },
     ],
     github: 'https://github.com/Asfakgit/Ash-flow',
   },
@@ -412,7 +470,7 @@ export const caseStudies: CaseStudy[] = [
     logo: '/projects/boxy.webp',
     phones: ['/mockups/boxy-receipt.webp', '/mockups/boxy-dashboard.webp', '/mockups/boxy-pos.webp'],
     metrics: [
-      { value: '30', label: 'Commits' },
+      { value: '31', label: 'Commits' },
       { value: '12', label: 'Business modules' },
       { value: '100%', label: 'Works offline' },
       { value: '₹', label: 'INR-native' },
@@ -452,6 +510,55 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     github: 'https://github.com/Asfakgit/Boxy',
+  },
+  {
+    id: 'ash-maal',
+    eyebrow: 'Case Study 03 · Personal Finance',
+    title: 'Ash Maal',
+    lead: 'Every rupee, in balance: daily income and expenses for bank and cash, online or off.',
+    accent: '#f5d77f',
+    logo: '/projects/ash-maal.webp',
+    phones: ['/mockups/am-home.webp', '/mockups/am-add.webp', '/mockups/am-reports.webp'],
+    metrics: [
+      { value: '18', label: 'Ready-made categories' },
+      { value: '8,000', label: 'Entries tested offline' },
+      { value: '3', label: 'Export formats' },
+      { value: '3', label: 'Themes, with OLED Black' },
+    ],
+    groups: [
+      {
+        title: 'Quick daily entry',
+        icon: 'wallet',
+        points: [
+          'Amount, category, save',
+          'Remove and reorder categories your way',
+        ],
+      },
+      {
+        title: 'Works without internet',
+        icon: 'bolt',
+        points: [
+          'Opens, saves and reports while offline',
+          'Merges changes from your other devices',
+        ],
+      },
+      {
+        title: 'Connected to Ash Flow',
+        icon: 'link',
+        points: [
+          'Loans you mark are added to Ash Flow',
+          'Both apps show the same balances',
+        ],
+      },
+      {
+        title: 'Reports & privacy',
+        icon: 'shield',
+        points: [
+          'Reports as PDF, Excel or CSV',
+          'PIN lock and hidden balances',
+        ],
+      },
+    ],
   },
 ];
 
@@ -501,5 +608,11 @@ export const aiFeatures = [
     project: 'Boxy POS',
     desc: 'Each sale updates stock and warns before it runs out.',
     kind: 'Automation',
+  },
+  {
+    title: 'Self-Sorting Expenses',
+    project: 'Ash Maal',
+    desc: 'Puts payments in the right category and learns from your corrections.',
+    kind: 'Rules engine',
   },
 ];

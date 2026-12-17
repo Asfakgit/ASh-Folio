@@ -20,6 +20,7 @@ All text, projects, case studies, services and skills live in [`src/data/portfol
 
 `tools/mockups/` holds the HTML source for the app screenshots in `public/mockups/`.
 Re-render them with `node tools/mockups/render.mjs [ids...]` (needs Google Chrome).
+The `am-*`, `af-login` and `af-ashmaal` images are photos of the real Ash Maal and Ash Flow apps with made-up data.
 
 ## Deploy
 

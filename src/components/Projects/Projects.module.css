@@ -35,9 +35,13 @@
   color: inherit;
 }
 
-/* Row 1: featured (4) + 2. Row 2: 2 + 2 + 2 */
+/* Rows 1 and 2: featured (4) + 2. Row 3: the last two, 3 + 3 */
 .featured {
   grid-column: span 4;
+}
+
+.card:nth-last-child(-n + 2) {
+  grid-column: span 3;
 }
 
 .card:hover,
@@ -282,9 +286,11 @@
 @media (max-width: 1024px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
+    /* A small card moves up beside Boxy, so the second wide card leaves no gap */
+    grid-auto-flow: dense;
   }
   .card,
-  .featured {
+  .card:nth-last-child(-n + 2) {
     grid-column: span 1;
   }
   .featured {

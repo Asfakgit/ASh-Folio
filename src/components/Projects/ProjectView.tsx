@@ -10,12 +10,15 @@ import {
   ChevronLeft,
   ChevronRight,
   Cloud,
+  Link2,
   BarChart3,
   MessageCircle,
   MoveHorizontal,
   ShieldCheck,
   ShoppingCart,
+  SlidersHorizontal,
   Users,
+  Wallet,
   Zap,
 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
@@ -42,6 +45,9 @@ const groupIcons: Record<CaseStudy['groups'][number]['icon'], React.ElementType>
   recipe: ChefHat,
   team: Users,
   cloud: Cloud,
+  link: Link2,
+  controls: SlidersHorizontal,
+  wallet: Wallet,
 };
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -612,7 +618,7 @@ const ProjectView: React.FC<Props> = ({ projectId, origin, getOrigin, onNavigate
                     <FaGithub size={16} /> Source
                   </a>
                 ) : (
-                  <span className={styles.soon}>Source coming soon</span>
+                  !project.live && <span className={styles.soon}>Source coming soon</span>
                 )}
               </div>
             </div>

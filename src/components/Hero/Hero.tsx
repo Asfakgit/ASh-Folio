@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
@@ -23,8 +23,8 @@ type Piece = {
 };
 
 /** The broken glass card, in a 1200 × 700 box stretched over the hero card. Wide screens: a break beside the text
- *  and a V chipped off the top right. Phones: one break across the photo and a chip off the top corner.
- *  No break ever crosses the text. */
+ *  and a V chipped off the top right. Phones: one break across the photo and a chip off the top corner; the break's
+ *  real position comes from tallPieces once the text has been measured. No break ever crosses the text. */
 const PIECES: Record<'wide' | 'tall', Piece[]> = {
   wide: [
     { pts: [[0, 0], [394, 0], [700, 430], [558, 700], [0, 700]], tint: 'dark', depth: 0, spin: 0, scroll: [-6, 3] },
@@ -44,7 +44,29 @@ const PIECES: Record<'wide' | 'tall', Piece[]> = {
   ],
 };
 
-const NARROW = '(max-width: 900px)';
+/** Stacked layout: phones and tablets held upright. A phone on its side keeps the side-by-side layout. */
+const NARROW = '(max-width: 900px) and (orientation: portrait)';
+
+/** The card's size and where its text starts, in pixels */
+type Cut = { w: number; h: number; top: number };
+
+/** Phones: the break runs just above the first line of text, whatever the screen height, rising to the right.
+ *  The chip off the top corner scales with the photo above it, but never grows past a corner's worth on tall screens. */
+function tallPieces({ w, h, top }: Cut): Piece[] {
+  const leftPx = Math.max(top - 18, h * 0.2);
+  const rightPx = Math.max(leftPx - Math.min(w * 0.22, 120), leftPx * 0.55);
+  const box = (px: number) => (px / h) * 700;
+  const left = box(leftPx);
+  const right = box(rightPx);
+  const chip = box(Math.min(rightPx * 0.37, w * 0.27));
+  const notch = box(Math.min(rightPx * 0.6, w * 0.44));
+  const [face, dark, glass] = PIECES.tall;
+  return [
+    { ...face, pts: [[0, 0], [674, 0], [930, notch], [1200, chip], [1200, right], [0, left]] },
+    { ...dark, pts: [[0, left], [1200, right], [1200, 700], [0, 700]] },
+    { ...glass, pts: [[674, 0], [1200, 0], [1200, chip], [930, notch]] },
+  ];
+}
 
 /** Average of a piece's corners, in the 1200 × 700 box: the point it tilts around and pushes away from */
 const centre = (pts: Pt[]): Pt => [
@@ -65,11 +87,17 @@ function pieceMask(w: number, h: number, pts: Pt[], gap: number, round: number) 
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
+const [eyebrowMain, ...eyebrowRest] = profile.eyebrow.split(' · ');
+
 const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const [kind, setKind] = useState<'wide' | 'tall'>(() => (window.matchMedia(NARROW).matches ? 'tall' : 'wide'));
-  const pieces = PIECES[kind];
+  const [cut, setCut] = useState<Cut | null>(null);
+  // The pieces' outlines. Depth, spin and scroll drift never change with the outline, so the motion effects
+  // below read those from PIECES[kind] and don't restart on every resize.
+  const pieces = useMemo(() => (kind === 'tall' && cut ? tallPieces(cut) : PIECES[kind]), [kind, cut]);
 
   useEffect(() => {
     const mq = window.matchMedia(NARROW);
@@ -121,7 +149,7 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
     const ctx = gsap.context(() => {
       const st = { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.8 };
       root.querySelectorAll<HTMLElement>(`.${styles.layer}`).forEach((el, i) => {
-        const [xPercent, yPercent] = pieces[i]?.scroll ?? [0, 0];
+        const [xPercent, yPercent] = PIECES[kind][i]?.scroll ?? [0, 0];
         gsap.to(el, { xPercent, yPercent, scrollTrigger: st });
       });
       gsap.to(`.${styles.content}`, { y: -120, autoAlpha: 0, scrollTrigger: { ...st, end: '70% top' } });
@@ -129,28 +157,41 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
       gsap.to(stageRef.current, { scale: 0.92, scrollTrigger: st });
     }, root);
     return () => ctx.revert();
-  }, [ready, pieces]);
+  }, [ready, kind]);
 
-  // Cut each layer to its piece's rounded shape, in the card's real pixels so the corners stay round
+  // Measure the card and where its text starts (offsetTop ignores the GSAP transforms on both)
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage) return;
-    const tall = kind === 'tall';
-    const apply = () => {
+    const content = contentRef.current;
+    if (!stage || !content) return;
+    const measure = () => {
       const w = Math.round(stage.offsetWidth);
       const h = Math.round(stage.offsetHeight);
       if (!w || !h) return;
-      stage.querySelectorAll<HTMLElement>(`.${styles.layer}`).forEach((el, i) => {
-        if (!pieces[i]) return;
-        const mask = pieceMask(w, h, pieces[i].pts, tall ? 8 : 12, tall ? 5 : 8);
-        el.style.setProperty('mask-image', mask);
-        el.style.setProperty('-webkit-mask-image', mask);
-      });
+      const first = content.firstElementChild as HTMLElement | null;
+      const top = Math.round(content.offsetTop + (first?.offsetTop ?? 0));
+      setCut((c) => (c && c.w === w && c.h === h && c.top === top ? c : { w, h, top }));
     };
-    const ro = new ResizeObserver(apply);
+    const ro = new ResizeObserver(measure);
     ro.observe(stage);
+    ro.observe(content);
     return () => ro.disconnect();
-  }, [kind, pieces]);
+  }, []);
+
+  // Cut each layer to its piece's rounded shape, in the card's real pixels so the corners stay round.
+  // Phones: the photo also ends where the text starts.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !cut) return;
+    const tall = kind === 'tall';
+    stage.style.setProperty('--text-top', `${cut.top}px`);
+    stage.querySelectorAll<HTMLElement>(`.${styles.layer}`).forEach((el, i) => {
+      if (!pieces[i]) return;
+      const mask = pieceMask(cut.w, cut.h, pieces[i].pts, tall ? 8 : 12, tall ? 5 : 8);
+      el.style.setProperty('mask-image', mask);
+      el.style.setProperty('-webkit-mask-image', mask);
+    });
+  }, [kind, pieces, cut]);
 
   // The pieces follow the mouse, each by a different amount (and the near ones tilt), like loose glass.
   // On phones they follow the phone's tilt where the browser allows it without a prompt (Android), and
@@ -158,6 +199,7 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const loose = PIECES[kind];
     const layers = [...stage.querySelectorAll<HTMLElement>(`.${styles.layer}`)];
     const movers = layers.map((el) => ({
       x: gsap.quickTo(el, 'x', { duration: 0.9, ease: 'power3' }),
@@ -170,7 +212,7 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
     const tiltY = gsap.quickTo(stage, 'rotationY', { duration: 1, ease: 'power3' });
     // Each piece follows the pointer by its depth, tilts by its spin, and while the pointer is over the card
     // the pieces also ease apart from the middle, so the gaps between them open up
-    const push = pieces.map((p) => {
+    const push = loose.map((p) => {
       const [cx, cy] = centre(p.pts);
       const dx = cx - 600;
       const dy = (cy - 350) * (12 / 7);
@@ -183,7 +225,7 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
     const apply = (nx: number, ny: number) => {
       last = [nx, ny];
       movers.forEach((m, i) => {
-        const p = pieces[i];
+        const p = loose[i];
         if (!p) return;
         m.x(nx * 30 * p.depth + push[i][0] * 12 * spread);
         m.y(ny * 22 * p.depth + push[i][1] * 12 * spread);
@@ -239,7 +281,7 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
       window.removeEventListener('deviceorientation', onTilt);
       stage.classList.remove(styles.drift);
     };
-  }, [pieces]);
+  }, [kind]);
 
   return (
     <section id="home" className={styles.hero} ref={rootRef}>
@@ -294,9 +336,14 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
           );
         })}
 
-        <div className={styles.content}>
+        <div className={styles.content} ref={contentRef}>
           <span className={`${styles.eyebrow} ${styles.fade}`}>
-            <span className={styles.pulse} /> {profile.eyebrow}
+            <span className={styles.pulse} />
+            <span>
+              {eyebrowMain}
+              {/* Phones drop the rest: the line under the name already says it */}
+              {eyebrowRest.length > 0 && <span className={styles.eyebrowMore}> · {eyebrowRest.join(' · ')}</span>}
+            </span>
           </span>
           <h1 className={styles.name} aria-label={profile.name}>
             {profile.name.toUpperCase().split('').map((c, i) => (

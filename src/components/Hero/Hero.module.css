@@ -251,7 +251,9 @@
   }
 }
 
-@media (max-width: 900px) {
+/* Stacked layout (phones and tablets held upright): the photo fills the card down to where the text starts
+   (--text-top, measured in Hero.tsx), the break runs just above the text, and the text sits on the dark glass. */
+@media (max-width: 900px) and (orientation: portrait) {
   .hero {
     height: auto;
     min-height: 100svh;
@@ -261,17 +263,19 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+    /* The photo always gets at least this much room above the text; on short screens the card grows instead */
+    padding-top: clamp(240px, 36svh, 440px);
   }
   .photoWrap {
     width: 100%;
-    height: 62%;
+    height: var(--text-top, 60%);
     top: 0;
     bottom: auto;
   }
   .photo {
-    object-position: 50% 25%;
-    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 98%);
-    mask-image: linear-gradient(180deg, #000 55%, transparent 98%);
+    object-position: 46% 40%;
+    -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 70px), transparent 100%);
+    mask-image: linear-gradient(180deg, #000 calc(100% - 70px), transparent 100%);
   }
   .photoFade {
     display: none;
@@ -285,7 +289,7 @@
     left: auto;
     top: auto;
     translate: none;
-    padding: 46svh 1.5rem 4.5rem;
+    padding: 0 1.5rem 4.5rem;
   }
 }
 
@@ -317,29 +321,27 @@
   }
 }
 
-/* Phones: name, tagline and both buttons fit on the first screen */
-@media (max-width: 600px) {
+/* Phones: photo, name, tagline and both buttons fit on the first screen */
+@media (max-width: 600px) and (orientation: portrait) {
   .hero {
     padding: 80px 0.6rem 0.6rem;
   }
   .stage {
     min-height: calc(100svh - 90px);
     border-radius: 20px;
-  }
-  .photoWrap {
-    height: 60%;
-  }
-  .photo {
-    object-position: 50% 20%;
+    padding-top: clamp(200px, 32svh, 380px);
   }
   .content {
-    padding: 38svh 1.25rem 1.4rem;
+    padding: 0 1.25rem 1.4rem;
   }
   .eyebrow {
-    font-size: 0.58rem;
-    letter-spacing: 0.16em;
-    margin-bottom: 0.6rem;
-    gap: 0.45rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.65rem;
+    gap: 0.5rem;
+  }
+  .eyebrowMore {
+    display: none;
   }
   .name {
     font-size: 19vw;
@@ -380,18 +382,92 @@
   }
 }
 
-/* Narrow phones (360px class): keep the eyebrow on one line */
-@media (max-width: 400px) {
-  .eyebrow {
-    font-size: 0.54rem;
-    letter-spacing: 0.1em;
-    white-space: nowrap;
+/* Short phones (small screens, or tall ones with the browser bars showing): tighter type and buttons, so the
+   photo keeps its room and the buttons stay on the first screen */
+@media (max-width: 600px) and (orientation: portrait) and (max-height: 700px) {
+  .stage {
+    padding-top: 200px;
+  }
+  .name {
+    font-size: 17vw;
+  }
+  .role {
+    margin-top: 0.45rem;
+  }
+  .tagline {
+    margin-top: 0.45rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  .actions {
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .actions :global(.btn) {
+    padding-block: 0.72rem;
   }
 }
 
 /* Side-by-side layout: size the name so it always ends before the photo */
-@media (min-width: 901px) {
+@media (min-width: 901px), (orientation: landscape) {
   .name {
     font-size: clamp(3.6rem, 8.5vw, 9.5rem);
+  }
+}
+
+/* Phones on their side: the side-by-side layout, squeezed onto the short screen. The text sits in the flow, so the
+   card grows rather than letting it spill over the menu bar. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    padding: 72px 0.6rem 0.6rem;
+  }
+  .stage {
+    min-height: calc(100svh - 82px);
+    display: flex;
+    align-items: center;
+    border-radius: 20px;
+  }
+  .content {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    max-width: 62%;
+    padding: 1.1rem clamp(1.25rem, 5vw, 3rem);
+  }
+  .eyebrow {
+    margin-bottom: 0.5rem;
+  }
+  .eyebrowMore {
+    display: none;
+  }
+  .name {
+    font-size: min(8.5vw, 19svh);
+  }
+  .role {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+  }
+  .tagline {
+    margin-top: 0.4rem;
+    max-width: 380px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  .actions {
+    margin-top: 1rem;
+    gap: 0.6rem;
+  }
+  .actions :global(.btn) {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
+  }
+  .photo {
+    object-position: 46% 22%;
+  }
+  .scrollHint {
+    display: none;
   }
 }

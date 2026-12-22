@@ -116,7 +116,7 @@ export const projects: Project[] = [
     tech: ['React 19', 'Material UI', 'Firebase', 'Google Apps Script', 'Capacitor', 'Electron'],
     features: [
       'Lent, borrowed and partial payments with live balances',
-      'Settle up by UPI / GPay or cash',
+      'Settle up by UPI or cash',
       'Private and group chat with read receipts',
       'Loans sync both ways with Ash Maal',
       'Push notifications and daily reminders',
@@ -127,6 +127,7 @@ export const projects: Project[] = [
     live: 'https://ash-flow.vercel.app',
     gallery: [
       { src: '/mockups/af-overview.webp', caption: 'Financial overview & person balances' },
+      { src: '/mockups/af-settle.webp', caption: 'Settle up by UPI or cash' },
       { src: '/mockups/af-reports.webp', caption: 'Reports with Neural Telemetry insights' },
       { src: '/mockups/af-chatlist.webp', caption: 'Private & group chat' },
       { src: '/mockups/af-chat.webp', caption: 'Conversation with read status' },
@@ -167,6 +168,7 @@ export const projects: Project[] = [
       { src: '/mockups/af-ashmaal.webp', caption: 'The connection, seen from Ash Flow' },
       { src: '/mockups/am-activity.webp', caption: 'Every transaction, searchable' },
       { src: '/mockups/am-reports.webp', caption: 'Reports, with a wallet & bank view' },
+      { src: '/mockups/am-settings.webp', caption: 'Simple settings, preferences folded away' },
       { src: '/mockups/am-offline.webp', caption: 'OLED Black theme, working offline' },
     ],
     accent: '#f5d77f',

@@ -116,9 +116,10 @@ export const projects: Project[] = [
     tech: ['React 19', 'Material UI', 'Firebase', 'Google Apps Script', 'Capacitor', 'Electron'],
     features: [
       'Lent, borrowed and partial payments with live balances',
+      'Settle up by UPI / GPay or cash',
       'Private and group chat with read receipts',
+      'Loans sync both ways with Ash Maal',
       'Push notifications and daily reminders',
-      'Loans marked in Ash Maal are added by themselves',
       'Audit trail for every change',
       'Reports with a Liquidity Health Score',
     ],
@@ -145,7 +146,7 @@ export const projects: Project[] = [
     category: 'Personal Finance · Income & Expenses',
     summary: 'Record daily income and expenses, and always know your balance.',
     description:
-      'A daily money diary for your bank and cash. It keeps working without internet, and loans you mark go straight to Ash Flow.',
+      'A daily money diary for your bank and cash. It keeps working without internet, and loans stay in step with Ash Flow both ways.',
     logo: '/projects/ash-maal.webp',
     status: 'Live',
     platforms: ['Web (PWA)'],
@@ -154,9 +155,9 @@ export const projects: Project[] = [
       'Income and expenses in a few taps',
       'Live totals for bank and cash',
       'Works offline and syncs later',
-      'Loans sync to Ash Flow, and balances come back',
+      'Loans sync both ways with Ash Flow',
       'Reports as PDF, Excel or CSV',
-      'PIN lock and OLED Black theme',
+      'PIN lock, hidden balances and OLED Black',
     ],
     live: 'https://ash-maal.vercel.app',
     gallery: [
@@ -165,7 +166,7 @@ export const projects: Project[] = [
       { src: '/mockups/am-people.webp', caption: 'People & loans, linked with Ash Flow' },
       { src: '/mockups/af-ashmaal.webp', caption: 'The connection, seen from Ash Flow' },
       { src: '/mockups/am-activity.webp', caption: 'Every transaction, searchable' },
-      { src: '/mockups/am-reports.webp', caption: 'Reports you can export' },
+      { src: '/mockups/am-reports.webp', caption: 'Reports, with a wallet & bank view' },
       { src: '/mockups/am-offline.webp', caption: 'OLED Black theme, working offline' },
     ],
     accent: '#f5d77f',
@@ -321,7 +322,7 @@ export const services = [
   {
     title: 'Webhook & API Integrations',
     desc: 'Connect your apps so data and events flow between them.',
-    example: 'BizConverse · Ash Maal',
+    example: 'BizConverse · Ash Flow ↔ Ash Maal',
   },
   {
     title: 'Offline-First Sync & Sheets Backends',
@@ -417,7 +418,7 @@ export const caseStudies: CaseStudy[] = [
     logo: '/projects/ash-flow.webp',
     phones: ['/mockups/af-chat.webp', '/mockups/af-overview.webp', '/mockups/af-reports.webp'],
     metrics: [
-      { value: '64', label: 'Commits' },
+      { value: '69', label: 'Commits' },
       { value: '4', label: 'Platforms' },
       { value: '25', label: 'Members per group' },
       { value: '0 ms', label: 'Optimistic UI latency' },
@@ -459,7 +460,7 @@ export const caseStudies: CaseStudy[] = [
         title: 'Linked with Ash Maal',
         icon: 'link',
         points: [
-          'Loans and repayments arrive by themselves',
+          'Loans and repayments sync both ways',
           'One tap in Ash Maal opens it as the same member',
         ],
       },
@@ -467,7 +468,7 @@ export const caseStudies: CaseStudy[] = [
         title: 'Admin controls',
         icon: 'controls',
         points: [
-          'Switch features on or off for each member',
+          'Switch features and the Ash Maal link for each member',
           'Choose who sees the animated sign-in',
         ],
       },
@@ -509,8 +510,8 @@ export const caseStudies: CaseStudy[] = [
         title: 'Connected to Ash Flow',
         icon: 'link',
         points: [
-          'Loans you mark are added to Ash Flow',
-          'Both apps show the same balances',
+          'Loans sync both ways with Ash Flow',
+          'Each loan moves your wallet or bank',
         ],
       },
       {

@@ -17,9 +17,10 @@ export const profile = {
   avatar: '/ashfak-avatar.webp',
 };
 
+/** `short`: the label on the hero's floating cards on phones, where the full one is too long */
 export const stats = [
-  { value: 2, suffix: '', label: 'Years in ERP Software' },
-  { value: 6, suffix: '', label: 'Products Built' },
+  { value: 2, suffix: '', label: 'Years in ERP Software', short: 'Years in ERP' },
+  { value: 6, suffix: '', label: 'Products Built', short: 'Products Built' },
   { value: 100, suffix: '+', label: 'Commits Shipped' },
   { value: 3, suffix: '', label: 'Platforms: Web · Android · Desktop' },
 ];

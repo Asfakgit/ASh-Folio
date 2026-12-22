@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, ArrowDown } from 'lucide-react';
-import { profile } from '../../data/portfolio';
+import { ArrowUpRight, ArrowDown, MessageCircle } from 'lucide-react';
+import { profile, stats, techStack } from '../../data/portfolio';
+import { TECH_ICONS } from '../../data/techIcons';
 import { scrollToTarget } from '../../hooks/useSmoothScroll';
+import Scramble from '../Scramble/Scramble';
 import styles from './Hero.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -50,11 +52,17 @@ const NARROW = '(max-width: 900px) and (orientation: portrait)';
 /** The card's size and where its text starts, in pixels */
 type Cut = { w: number; h: number; top: number };
 
-/** Phones: the break runs just above the first line of text, whatever the screen height, rising to the right.
- *  The chip off the top corner scales with the photo above it, but never grows past a corner's worth on tall screens. */
-function tallPieces({ w, h, top }: Cut): Piece[] {
+/** Phones: where the break meets the card's left and right edges, in pixels from the top. It runs just above the
+ *  first line of text, whatever the screen height, rising to the right. */
+function crack({ w, h, top }: Cut): [number, number] {
   const leftPx = Math.max(top - 18, h * 0.2);
-  const rightPx = Math.max(leftPx - Math.min(w * 0.22, 120), leftPx * 0.55);
+  return [leftPx, Math.max(leftPx - Math.min(w * 0.22, 120), leftPx * 0.55)];
+}
+
+/** Phones: the pieces around that break. The chip off the top corner scales with the photo above it, but never
+ *  grows past a corner's worth on tall screens. */
+function tallPieces({ w, h, top }: Cut): Piece[] {
+  const [leftPx, rightPx] = crack({ w, h, top });
   const box = (px: number) => (px / h) * 700;
   const left = box(leftPx);
   const right = box(rightPx);
@@ -89,6 +97,14 @@ function pieceMask(w: number, h: number, pts: Pt[], gap: number, round: number) 
 
 const [eyebrowMain, ...eyebrowRest] = profile.eyebrow.split(' · ');
 
+/** Stacked layout: the line under the name cycles through every title, decoding each in turn */
+const ROLES = [...new Set([...profile.eyebrow.split(' · '), profile.fullTitle, profile.secondaryTitle])];
+/** Stacked layout: two figures from the Stats section float on glass cards beside the photo */
+const CHIPS = [
+  { ...stats[1], side: 'left' },
+  { ...stats[0], side: 'right' },
+] as const;
+
 const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -98,6 +114,15 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
   // The pieces' outlines. Depth, spin and scroll drift never change with the outline, so the motion effects
   // below read those from PIECES[kind] and don't restart on every resize.
   const pieces = useMemo(() => (kind === 'tall' && cut ? tallPieces(cut) : PIECES[kind]), [kind, cut]);
+  const tall = kind === 'tall';
+  const [roleIx, setRoleIx] = useState(0);
+
+  // Stacked layout: a new title every few seconds once the intro has played
+  useEffect(() => {
+    if (!tall || !ready) return;
+    const id = window.setInterval(() => setRoleIx((i) => (i + 1) % ROLES.length), 2800);
+    return () => window.clearInterval(id);
+  }, [tall, ready]);
 
   useEffect(() => {
     const mq = window.matchMedia(NARROW);
@@ -116,6 +141,7 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
         autoAlpha: 0,
       });
       gsap.set(`.${styles.rim}`, { strokeDashoffset: 1 });
+      gsap.set(root.querySelectorAll(`.${styles.chip}`), { autoAlpha: 0 });
     }, root);
     if (!ready) return () => ctx.revert();
 
@@ -135,7 +161,13 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
           { autoAlpha: 1, yPercent: 0, rotateX: 0, duration: 1.2, stagger: 0.06 },
           0.45,
         )
-        .fromTo(`.${styles.fade}`, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.09 }, 0.75);
+        .fromTo(`.${styles.fade}`, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.09 }, 0.75)
+        .fromTo(
+          root.querySelectorAll(`.${styles.chip}`),
+          { autoAlpha: 0, scale: 0.5 },
+          { autoAlpha: 1, scale: 1, duration: 0.9, stagger: 0.18, ease: 'back.out(1.7)' },
+          1.1,
+        );
       if (reduced) intro.progress(1);
     });
 
@@ -153,6 +185,8 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
         gsap.to(el, { xPercent, yPercent, scrollTrigger: st });
       });
       gsap.to(`.${styles.content}`, { y: -120, autoAlpha: 0, scrollTrigger: { ...st, end: '70% top' } });
+      const chips = root.querySelector(`.${styles.chips}`);
+      if (chips) gsap.to(chips, { y: -90, autoAlpha: 0, scrollTrigger: { ...st, end: '45% top' } });
       gsap.to(`.${styles.photo}`, { y: 80, scale: 1.06, scrollTrigger: st });
       gsap.to(stageRef.current, { scale: 0.92, scrollTrigger: st });
     }, root);
@@ -185,6 +219,9 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
     if (!stage || !cut) return;
     const tall = kind === 'tall';
     stage.style.setProperty('--text-top', `${cut.top}px`);
+    const [crackLeft, crackRight] = crack(cut);
+    stage.style.setProperty('--crack-left', `${Math.round(crackLeft)}px`);
+    stage.style.setProperty('--crack-right', `${Math.round(crackRight)}px`);
     stage.querySelectorAll<HTMLElement>(`.${styles.layer}`).forEach((el, i) => {
       if (!pieces[i]) return;
       const mask = pieceMask(cut.w, cut.h, pieces[i].pts, tall ? 8 : 12, tall ? 5 : 8);
@@ -205,6 +242,11 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
       x: gsap.quickTo(el, 'x', { duration: 0.9, ease: 'power3' }),
       y: gsap.quickTo(el, 'y', { duration: 0.9, ease: 'power3' }),
       r: gsap.quickTo(el, 'rotation', { duration: 1.1, ease: 'power3' }),
+    }));
+    // The floating cards sit nearest the viewer, so they move the most
+    const chipMovers = [...stage.querySelectorAll<HTMLElement>(`.${styles.chip}`)].map((el) => ({
+      x: gsap.quickTo(el, 'x', { duration: 1.1, ease: 'power3' }),
+      y: gsap.quickTo(el, 'y', { duration: 1.1, ease: 'power3' }),
     }));
     // The whole card also tilts in 3D toward the pointer, like a pane of glass held in the hand
     gsap.set(stage, { transformPerspective: 1400 });
@@ -230,6 +272,10 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
         m.x(nx * 30 * p.depth + push[i][0] * 12 * spread);
         m.y(ny * 22 * p.depth + push[i][1] * 12 * spread);
         m.r(nx * p.spin);
+      });
+      chipMovers.forEach((m, i) => {
+        m.x(nx * (44 + i * 14));
+        m.y(ny * (32 + i * 10));
       });
       tiltY(nx * 9);
       tiltX(-ny * 7);
@@ -336,34 +382,97 @@ const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
           );
         })}
 
+        {/* Stacked layout: figures on floating glass cards beside the face (the Stats section, just below, has them in full) */}
+        {tall && (
+          <div className={styles.chips} aria-hidden="true">
+            {CHIPS.map(({ value, suffix, label, short, side }) => (
+              <div key={label} className={`${styles.chip} ${side === 'left' ? styles.chipLeft : styles.chipRight}`}>
+                <strong>
+                  {String(value).padStart(2, '0')}
+                  {suffix}
+                </strong>
+                <small>{short ?? label}</small>
+              </div>
+            ))}
+          </div>
+        )}
+
         <div className={styles.content} ref={contentRef}>
           <span className={`${styles.eyebrow} ${styles.fade}`}>
             <span className={styles.pulse} />
-            <span>
-              {eyebrowMain}
-              {/* Phones drop the rest: the line under the name already says it */}
-              {eyebrowRest.length > 0 && <span className={styles.eyebrowMore}> · {eyebrowRest.join(' · ')}</span>}
-            </span>
+            {tall ? (
+              <span>Available for work</span>
+            ) : (
+              <span>
+                {eyebrowMain}
+                {/* Phones on their side drop the rest: the line under the name already says it */}
+                {eyebrowRest.length > 0 && <span className={styles.eyebrowMore}> · {eyebrowRest.join(' · ')}</span>}
+              </span>
+            )}
           </span>
           <h1 className={styles.name} aria-label={profile.name}>
             {profile.name.toUpperCase().split('').map((c, i) => (
               <span key={i} className={styles.letterMask} aria-hidden="true">
-                <span className={styles.letter}>{c}</span>
+                <span className={styles.letter} style={{ '--i': i } as React.CSSProperties}>
+                  {c}
+                </span>
               </span>
             ))}
           </h1>
-          <p className={`${styles.role} ${styles.fade}`}>
-            {profile.fullTitle} <span>/</span> {profile.secondaryTitle}
-          </p>
+          {tall ? (
+            <p className={`${styles.role} ${styles.roleLive} ${styles.fade}`}>
+              <span className={styles.srOnly}>{ROLES.join(', ')}</span>
+              <span className={styles.rolePrompt} aria-hidden="true">
+                &gt;
+              </span>
+              <span aria-hidden="true">
+                <Scramble text={ROLES[roleIx]} trigger="manual" play={roleIx} duration={700} />
+              </span>
+              <i className={styles.caret} aria-hidden="true" />
+            </p>
+          ) : (
+            <p className={`${styles.role} ${styles.fade}`}>
+              {profile.fullTitle} <span>/</span> {profile.secondaryTitle}
+            </p>
+          )}
           <p className={`${styles.tagline} ${styles.fade}`}>{profile.tagline}</p>
           <div className={`${styles.actions} ${styles.fade}`}>
             <a href="#projects" className="btn btn--primary" onClick={(e) => (e.preventDefault(), scrollToTarget('#projects'))}>
               Explore My Work <ArrowUpRight size={18} />
             </a>
-            <a href="#contact" className="btn btn--ghost" onClick={(e) => (e.preventDefault(), scrollToTarget('#contact'))}>
-              Get In Touch
+            <a
+              href="#contact"
+              className={`btn btn--ghost ${styles.contactBtn}`}
+              onClick={(e) => (e.preventDefault(), scrollToTarget('#contact'))}
+            >
+              <MessageCircle className={styles.contactIcon} size={20} aria-hidden="true" />
+              <span className={styles.contactLabel}>Get In Touch</span>
             </a>
           </div>
+
+          {/* Stacked layout: the tech stack scrolls past along the bottom of the card */}
+          {tall && (
+            <div className={`${styles.marquee} ${styles.fade}`} role="group" aria-label="Tech stack">
+              <div className={styles.track}>
+                {[0, 1].map((copy) =>
+                  techStack.map((name) => {
+                    const { icon: Icon, color } = TECH_ICONS[name];
+                    return (
+                      <span
+                        key={`${copy}-${name}`}
+                        className={styles.tech}
+                        style={{ '--c': color } as React.CSSProperties}
+                        aria-hidden={copy === 1 || undefined}
+                      >
+                        <Icon aria-hidden="true" />
+                        {name}
+                      </span>
+                    );
+                  }),
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         <button className={`${styles.scrollHint} ${styles.fade}`} onClick={() => scrollToTarget('#stats')} aria-label="Scroll down">

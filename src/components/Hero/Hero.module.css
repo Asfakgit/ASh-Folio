@@ -251,6 +251,204 @@
   }
 }
 
+/* Read out but not shown */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The round contact button's icon only shows on phones */
+.contactIcon {
+  display: none;
+}
+
+/* ---------- Stacked layout extras: floating figures, live title, tech strip ---------- */
+
+.chips {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* A figure on a small floating glass card: the number over a one-line label. Placed against the break (--crack-left / --crack-right, set in Hero.tsx)
+   so it never lands on the face or the text. The bob uses the separate translate property, so it adds to the
+   GSAP tilt and intro. */
+.chip {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-radius: 14px;
+  background: linear-gradient(150deg, rgba(30, 46, 72, 0.62), rgba(8, 13, 24, 0.7));
+  border: 1px solid rgba(186, 230, 253, 0.24);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  animation: bobChip 5s ease-in-out infinite;
+}
+
+.chip strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chip small {
+  font-size: 0.55rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.chipLeft {
+  left: 0.75rem;
+  top: calc(var(--crack-left, 260px) * 0.36);
+  rotate: -3deg;
+}
+
+.chipRight {
+  right: 0.75rem;
+  top: calc(var(--crack-right, 180px) - 78px);
+  rotate: 3deg;
+  animation-duration: 6.2s;
+  animation-delay: -2s;
+}
+
+@keyframes bobChip {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+/* The live title: a prompt, the title decoding in, and a blinking cursor */
+.roleLive {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--green-light);
+}
+
+.role.roleLive span {
+  margin: 0;
+  color: inherit;
+}
+
+.role.roleLive .rolePrompt {
+  font-family: var(--font-mono);
+  color: var(--green);
+  opacity: 0.8;
+}
+
+.caret {
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: -0.15rem;
+  border-radius: 1px;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green-glow);
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The tech stack, scrolling past with its brand colours. The list is in twice, so -50% loops seamlessly. */
+.marquee {
+  margin: 1.1rem -1.25rem 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+.tech {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 0.45rem;
+  padding: 0.38rem 0.7rem 0.38rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--divider-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+
+.tech svg {
+  font-size: 0.95rem;
+  color: var(--c);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 45%, transparent));
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* A band of light that sweeps across each letter of the name in turn */
+@keyframes shine {
+  0%,
+  100% {
+    background-position: 160% 0, 0 0;
+  }
+  22% {
+    background-position: -60% 0, 0 0;
+  }
+}
+
+/* Touch screens have no pointer to set off the glint, so it sweeps across the glass every few seconds */
+@keyframes glintLoop {
+  0% {
+    opacity: 1;
+    background-position: 100% 0;
+  }
+  16% {
+    opacity: 1;
+    background-position: 0% 0;
+  }
+  17%,
+  100% {
+    opacity: 0;
+    background-position: 0% 0;
+  }
+}
+
+@media (hover: none) {
+  .glint {
+    animation: glintLoop 7s var(--ease-out) 3s infinite;
+  }
+}
+
 /* Stacked layout (phones and tablets held upright): the photo fills the card down to where the text starts
    (--text-top, measured in Hero.tsx), the break runs just above the text, and the text sits on the dark glass. */
 @media (max-width: 900px) and (orientation: portrait) {
@@ -290,6 +488,19 @@
     top: auto;
     translate: none;
     padding: 0 1.5rem 4.5rem;
+  }
+  .letter {
+    background: linear-gradient(105deg, transparent 38%, rgba(224, 242, 254, 0.95) 50%, transparent 62%) no-repeat,
+      linear-gradient(180deg, #ffffff 0%, #e6e6eb 45%, #8e8e93 100%);
+    background-size: 260% 100%, 100% 100%;
+    background-position: 160% 0, 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shine 6s ease-in-out infinite;
+    animation-delay: calc(2.4s + var(--i, 0) * 90ms);
+  }
+  .marquee {
+    margin-inline: -1.5rem;
   }
 }
 
@@ -360,15 +571,37 @@
     font-size: 0.92rem;
     line-height: 1.5;
   }
+  /* Explore fills the row; Get In Touch becomes a round icon button beside it */
   .actions {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
     gap: 0.6rem;
     margin-top: 1.2rem;
   }
   .actions :global(.btn) {
     justify-content: center;
     padding-block: 0.85rem;
+  }
+  .actions .contactBtn {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .contactIcon {
+    display: block;
+    color: var(--green-light);
+  }
+  .contactLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .marquee {
+    margin: 1rem -1.25rem 0;
   }
   .scrollHint {
     display: none;
@@ -377,8 +610,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .stage:hover .glint,
-  .drift .layer {
+  .drift .layer,
+  .glint,
+  .chip,
+  .letter {
     animation: none;
+  }
+  .track {
+    animation-duration: 90s;
   }
 }
 
@@ -405,6 +644,33 @@
   }
   .actions :global(.btn) {
     padding-block: 0.72rem;
+  }
+  .actions .contactBtn {
+    width: 46px;
+    height: 46px;
+  }
+  .marquee {
+    margin-top: 0.8rem;
+  }
+}
+
+/* Narrow phones (360px class): the face is closer to the edges, so the floating cards slim down */
+@media (max-width: 380px) and (orientation: portrait) {
+  .chip {
+    padding: 0.45rem 0.6rem 0.5rem;
+  }
+  .chip strong {
+    font-size: 1.3rem;
+  }
+  .chip small {
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+  .chipLeft {
+    left: 0.5rem;
+  }
+  .chipRight {
+    right: 0.5rem;
   }
 }
 
